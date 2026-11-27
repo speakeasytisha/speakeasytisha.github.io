@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thanksgiving Dinner · SpeakEasyTisha</title>
+  <meta name="description" content="You are invited to our Thanksgiving dinner. Discover the true story of Thanksgiving, why gratitude matters, and play interactive games in English (French translation available)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1.2 3 3.6 4.4 6.4 3.6-.4 2.8 1 5 3.8 5.6-1.8 1.8-2 4.2-.6 6.6-2.6.2-4.2 1.8-4.6 4.4-2-1.4-4-1.4-5 .4V30h-.2v-7.4c-1-1.8-3-1.8-5-.4-.4-2.6-2-4.2-4.6-4.4 1.4-2.4 1.2-4.8-.6-6.6 2.8-.6 4.2-2.8 3.8-5.6C12.4 6.4 14.8 5 16 2z"/></svg>
+      <span>SpeakEasy<em>Tisha</em></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#evening">The evening</a>
+      <a href="#gratitude">Gratitude</a>
+      <a href="#story">The true story</a>
+      <a href="#traditions">Traditions</a>
+      <a href="#words">Words</a>
+      <a href="#games">Games</a>
+    </nav>
+    <div class="controls">
+      <button class="pill" id="toggleFr" aria-pressed="false" title="Afficher / masquer la traduction française">
+        <span class="pill-dot" aria-hidden="true"></span>FR
+      </button>
+      <div class="seg" role="group" aria-label="Accent">
+        <button class="seg-btn is-on" data-accent="en-US" aria-pressed="true">US</button>
+        <button class="seg-btn" data-accent="en-GB" aria-pressed="false">UK</button>
+      </div>
+      <button class="pill" id="toggleSlow" aria-pressed="false" title="Lecture lente / Slow audio">
+        <span class="pill-dot" aria-hidden="true"></span>Slow
+      </button>
+    </div>
+  </div>
+  <div class="scorebar" aria-live="polite">
+    <span>Your score <span class="fr-inline">· Ton score</span></span>
+    <strong id="globalScore">0 / 0</strong>
+    <span class="scorebar-track"><span id="globalBar"></span></span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ INVITATION ============ -->
+<section class="invite-hero">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <article class="invitation">
+    <div class="inv-frame">
+      <svg class="inv-ornament" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h44M74 12h44" stroke="currentColor" stroke-width="1"/><path d="M60 3c3 4 7 6 11 6-4 1-7 3-11 12-4-9-7-11-11-12 4 0 8-2 11-6z" fill="currentColor"/></svg>
+      <p class="inv-small">You are cordially invited to</p>
+      <p class="fr inv-fr">Vous êtes chaleureusement invités à</p>
+      <h1 class="inv-title"><span class="inv-script">our</span> Thanksgiving <span class="inv-line2">Dinner</span></h1>
+      <p class="inv-tag" data-speak>An evening of gratitude, good food and good company.</p>
+      <p class="fr inv-fr">Une soirée de gratitude, de bonne cuisine et de belle compagnie.</p>
+
+      <div class="inv-details">
+        <!-- The date and the address are filled in from the EVENT settings at the top of script.js -->
+        <div class="inv-detail" id="invDate" hidden><span class="inv-label">Date</span><span class="inv-value" id="invDateValue"></span></div>
+        <div class="inv-detail"><span class="inv-label">Arrival <span class="fr-inline">· Arrivée</span></span><span class="inv-value">7:30 pm</span><span class="fr inv-fr">19 h 30</span></div>
+        <div class="inv-detail" id="invPlace" hidden><span class="inv-label">Place <span class="fr-inline">· Lieu</span></span><span class="inv-value" id="invPlaceValue"></span></div>
+      </div>
+
+      <p class="inv-host">Hosted by <span class="inv-script">Tisha, Julien and Victorine</span></p>
+      <svg class="inv-ornament flip" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h44M74 12h44" stroke="currentColor" stroke-width="1"/><path d="M60 3c3 4 7 6 11 6-4 1-7 3-11 12-4-9-7-11-11-12 4 0 8-2 11-6z" fill="currentColor"/></svg>
+    </div>
+  </article>
+  <div class="hero-cta">
+    <a class="btn btn-gold" href="#evening">The evening</a>
+    <a class="btn btn-ghost" href="#story">The true story</a>
+    <a class="btn btn-ghost" href="#games">Games</a>
+  </div>
+  <p class="hero-tip">
+    Press <strong>FR</strong> for the French translation, choose a <strong>US</strong> or <strong>UK</strong> accent, then click any speaker to listen.
+    <span class="fr">Appuie sur <strong>FR</strong> pour la traduction, choisis l'accent <strong>US</strong> ou <strong>UK</strong>, puis clique sur un haut-parleur pour écouter.</span>
+  </p>
+</section>
+
+<!-- ============ THE EVENING ============ -->
+<section class="section section-dark" id="evening">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">The evening · <span class="fr-inline">La soirée</span></p>
+      <h2 data-speak>How our evening will unfold</h2>
+      <p class="fr sec-fr">Le déroulé de notre soirée</p>
+    </header>
+
+    <div class="evening">
+      <ol class="programme">
+        <li>
+          <span class="pg-time">7:30 pm</span>
+          <div>
+            <h3 data-speak>Welcome</h3><p class="fr card-fr">Accueil</p>
+            <p data-speak>Our guests arrive. Drinks, introductions and small talk: “Hi, I'm… Nice to meet you!”</p>
+            <p class="fr">Arrivée des invités. Apéritif, présentations et petites conversations : « Bonjour, je suis… Enchanté ! »</p>
+          </div>
+        </li>
+        <li>
+          <span class="pg-time">II</span>
+          <div>
+            <h3 data-speak>The gratitude circle</h3><p class="fr card-fr">Le cercle de gratitude</p>
+            <p data-speak>Before we eat, each guest says one thing they are thankful for: “This year, I'm thankful for…”</p>
+            <p class="fr">Avant de manger, chaque invité dit une chose pour laquelle il est reconnaissant : « Cette année, je suis reconnaissant pour… »</p>
+          </div>
+        </li>
+        <li>
+          <span class="pg-time">III</span>
+          <div>
+            <h3 data-speak>The starter</h3><p class="fr card-fr">L'entrée</p>
+            <p data-speak>We sit down together and enjoy a butternut squash soup with port.</p>
+            <p class="fr">Nous passons à table avec un velouté de butternut au porto.</p>
+          </div>
+        </li>
+        <li>
+          <span class="pg-time">IV</span>
+          <div>
+            <h3 data-speak>The main course</h3><p class="fr card-fr">Le plat principal</p>
+            <p data-speak>The turkey is carved and we pass the dishes around the table: “Could you pass the gravy, please?”</p>
+            <p class="fr">La dinde est découpée et les plats passent de main en main : « Could you pass the gravy, please? »</p>
+          </div>
+        </li>
+        <li>
+          <span class="pg-time">V</span>
+          <div>
+            <h3 data-speak>Dessert</h3><p class="fr card-fr">Le dessert</p>
+            <p data-speak>Three homemade pies, coffee and good conversation.</p>
+            <p class="fr">Deux tartes maison, un café et de bonnes conversations.</p>
+          </div>
+        </li>
+        <li>
+          <span class="pg-time">VI</span>
+          <div>
+            <h3 data-speak>Goodbye</h3><p class="fr card-fr">Au revoir</p>
+            <p data-speak>“Thank you so much for having us. Happy Thanksgiving!”</p>
+            <p class="fr">« Merci beaucoup de nous avoir reçus. Joyeux Thanksgiving ! »</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="menu-card">
+        <div class="menu-inner">
+          <p class="menu-top">Thanksgiving Dinner</p>
+          <h3 class="menu-title">Menu</h3>
+          <div class="menu-rule" aria-hidden="true"><span></span>✦<span></span></div>
+
+          <p class="menu-course">Starter <span class="fr-inline">· Entrée</span></p>
+          <p class="menu-dish" data-speak>Butternut squash soup with port</p>
+          <p class="fr menu-fr">Velouté de butternut au porto</p>
+
+          <p class="menu-course">Main course <span class="fr-inline">· Plat</span></p>
+          <p class="menu-dish" data-speak>“Blue Strawberry” drunken turkey</p>
+          <p class="fr menu-fr">La dinde ivre « Blue Strawberry »</p>
+          <p class="menu-dish" data-speak>Bread, sausage and herb stuffing</p>
+          <p class="fr menu-fr">Farce au pain, saucisse et herbes</p>
+          <p class="menu-dish" data-speak>Red wine gravy</p>
+          <p class="fr menu-fr">Sauce au vin rouge</p>
+
+          <p class="menu-course">Side dishes <span class="fr-inline">· Accompagnements</span></p>
+          <p class="menu-dish" data-speak>Buttery mashed potatoes</p>
+          <p class="fr menu-fr">Purée de pommes de terre au beurre</p>
+          <p class="menu-dish" data-speak>Green beans wrapped in bacon</p>
+          <p class="fr menu-fr">Fagots de haricots verts au bacon</p>
+          <p class="menu-dish" data-speak>Homemade cranberry sauce</p>
+          <p class="fr menu-fr">Sauce aux cranberries maison</p>
+
+          <p class="menu-course">Desserts</p>
+          <p class="menu-dish" data-speak>Pumpkin pie</p>
+          <p class="fr menu-fr">Tarte au potiron</p>
+          <p class="menu-dish" data-speak>Walnut and caramel tart</p>
+          <p class="fr menu-fr">Tarte aux noix et caramel</p>
+
+          <div class="menu-rule" aria-hidden="true"><span></span>✦<span></span></div>
+          <p class="menu-foot">Happy Thanksgiving</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title light center" data-speak>Useful phrases at the table</h3>
+    <p class="fr sub-fr center">Phrases utiles à table</p>
+    <ul class="phrases">
+      <li><p data-speak>Could you pass the potatoes, please?</p><p class="fr">Tu pourrais me passer les pommes de terre, s'il te plaît ?</p></li>
+      <li><p data-speak>This is delicious! Did you make it yourself?</p><p class="fr">C'est délicieux ! C'est toi qui l'as fait ?</p></li>
+      <li><p data-speak>Would you like some more turkey?</p><p class="fr">Tu veux encore un peu de dinde ?</p></li>
+      <li><p data-speak>This year, I'm thankful for my friends and family.</p><p class="fr">Cette année, je suis reconnaissant(e) pour mes amis et ma famille.</p></li>
+      <li><p data-speak>No more for me, thanks. I'm stuffed!</p><p class="fr">Plus rien pour moi, merci. Je n'en peux plus !</p></li>
+      <li><p data-speak>Cheers! Happy Thanksgiving!</p><p class="fr">Santé ! Joyeux Thanksgiving !</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GRATITUDE ============ -->
+<section class="section" id="gratitude">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">The heart of Thanksgiving · <span class="fr-inline">Le cœur de Thanksgiving</span></p>
+      <h2 data-speak>Why gratitude matters</h2>
+      <p class="fr sec-fr">Pourquoi la gratitude est si importante</p>
+    </header>
+
+    <div class="grat-intro">
+      <p class="grat-quote" data-speak>Thanksgiving is not only about turkey. It is about saying “thank you”, out loud, to the people around us.</p>
+      <p class="fr">Thanksgiving, ce n'est pas seulement la dinde. C'est dire « merci », à voix haute, aux personnes qui nous entourent.</p>
+      <p class="lead" data-speak>Our world can be difficult and stressful. We are busy, we hurry, and we rarely hear other people say how grateful they are. Yet a simple, sincere “thank you” can change someone's day, and our own.</p>
+      <p class="fr">Notre monde peut être difficile et stressant. Nous sommes pressés, et nous entendons rarement les autres dire à quel point ils sont reconnaissants. Pourtant, un simple « merci » sincère peut changer la journée de quelqu'un, et la nôtre.</p>
+      <p class="lead" data-speak>Psychologists have found that people who regularly say or write what they are thankful for often feel happier, less stressed and closer to others. Gratitude is like a muscle: the more we practise, the stronger it gets.</p>
+      <p class="fr">Des psychologues ont observé que les personnes qui disent ou écrivent régulièrement ce pour quoi elles sont reconnaissantes se sentent souvent plus heureuses, moins stressées et plus proches des autres. La gratitude est comme un muscle : plus on s'entraîne, plus elle se renforce.</p>
+    </div>
+
+    <div class="cards three">
+      <article class="card">
+        <span class="card-num">I</span>
+        <h3 data-speak>Say it out loud</h3><p class="fr card-fr">Le dire à voix haute</p>
+        <p data-speak>Don't just think it: tell people. Hearing “thank you” makes people feel seen and valued.</p>
+        <p class="fr">Ne te contente pas de le penser : dis-le. Entendre « merci » fait sentir aux gens qu'ils comptent.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">II</span>
+        <h3 data-speak>Be specific</h3><p class="fr card-fr">Être précis</p>
+        <p data-speak>Not just “thanks for everything”, but “Thank you for listening to me last week. It really helped.”</p>
+        <p class="fr">Pas seulement « merci pour tout », mais « Merci de m'avoir écouté la semaine dernière. Ça m'a vraiment aidé. »</p>
+      </article>
+      <article class="card">
+        <span class="card-num">III</span>
+        <h3 data-speak>Every day</h3><p class="fr card-fr">Chaque jour</p>
+        <p data-speak>Thanksgiving is once a year, but gratitude is for every day. Find three good things each evening.</p>
+        <p class="fr">Thanksgiving, c'est une fois par an, mais la gratitude, c'est tous les jours. Trouve trois bonnes choses chaque soir.</p>
+      </article>
+    </div>
+
+    <h3 class="sub-title center" data-speak>How to say thank you in English</h3>
+    <p class="fr sub-fr center">Comment dire merci en anglais</p>
+    <ul class="phrases light">
+      <li><p data-speak>I'm so grateful for your help.</p><p class="fr">Je te suis tellement reconnaissant(e) pour ton aide.</p></li>
+      <li><p data-speak>I really appreciate what you did for me.</p><p class="fr">J'apprécie vraiment ce que tu as fait pour moi.</p></li>
+      <li><p data-speak>Thank you for being there when I needed you.</p><p class="fr">Merci d'avoir été là quand j'avais besoin de toi.</p></li>
+      <li><p data-speak>I couldn't have done it without you.</p><p class="fr">Je n'aurais pas pu le faire sans toi.</p></li>
+      <li><p data-speak>You made my day!</p><p class="fr">Tu as illuminé ma journée !</p></li>
+      <li><p data-speak>I'm thankful to have you in my life.</p><p class="fr">Je suis reconnaissant(e) de t'avoir dans ma vie.</p></li>
+    </ul>
+
+    <div class="challenge">
+      <h3 data-speak>The 7-day gratitude challenge</h3>
+      <p class="fr sub-fr">Le défi gratitude de 7 jours</p>
+      <p class="game-help">Tick each day when you have done it. <span class="fr-inline">Coche chaque jour quand c'est fait.</span></p>
+      <ol class="challenge-list" id="challenge">
+        <li data-day="1"><p data-speak>Write down three good things that happened today.</p><p class="fr">Écris trois bonnes choses qui te sont arrivées aujourd'hui.</p></li>
+        <li data-day="2"><p data-speak>Thank someone you usually forget to thank.</p><p class="fr">Remercie quelqu'un que tu oublies d'habitude de remercier.</p></li>
+        <li data-day="3"><p data-speak>Send a message to a friend: “I'm grateful for you because…”</p><p class="fr">Envoie un message à un ami : « Je te suis reconnaissant(e) parce que… »</p></li>
+        <li data-day="4"><p data-speak>Say thank you to a shop assistant, a driver or a neighbour, and smile.</p><p class="fr">Dis merci à un vendeur, un chauffeur ou un voisin, avec le sourire.</p></li>
+        <li data-day="5"><p data-speak>Think of a difficult moment. What did it teach you?</p><p class="fr">Pense à un moment difficile. Qu'est-ce qu'il t'a appris ?</p></li>
+        <li data-day="6"><p data-speak>Tell a family member what you love about them.</p><p class="fr">Dis à un membre de ta famille ce que tu aimes chez lui.</p></li>
+        <li data-day="7"><p data-speak>Write a thank-you letter to someone who changed your life.</p><p class="fr">Écris une lettre de remerciement à quelqu'un qui a changé ta vie.</p></li>
+      </ol>
+    </div>
+
+    <div class="chain-block">
+      <h3 class="sub-title center" data-speak>The gratitude chain</h3>
+      <p class="fr sub-fr center">La chaîne de gratitude</p>
+      <form class="grat-form" id="gratForm" autocomplete="off">
+        <label for="gratInput">I'm thankful for…</label>
+        <div class="grat-row">
+          <input id="gratInput" maxlength="80" placeholder="my family, good food, my English class…" />
+          <button class="btn btn-gold" type="submit">Add a link</button>
+        </div>
+        <p class="fr">Je suis reconnaissant(e) pour… (écris en anglais, chaque phrase ajoute un maillon à la chaîne)</p>
+        <p class="grat-ideas">Ideas: <button type="button" class="chip-idea">my family</button><button type="button" class="chip-idea">my friends</button><button type="button" class="chip-idea">good health</button><button type="button" class="chip-idea">delicious food</button><button type="button" class="chip-idea">my home</button><button type="button" class="chip-idea">learning English</button></p>
+      </form>
+      <div class="chain" id="chain" aria-live="polite"></div>
+      <div class="chain-tools"><span id="chainCount">0 links</span><button class="btn-reset" id="chainClear" type="button">Clear the chain</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE TRUE STORY ============ -->
+<section class="section section-tint" id="story">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">The true story · <span class="fr-inline">La vraie histoire</span></p>
+      <h2 data-speak>1620 – 1621: the story behind Thanksgiving</h2>
+      <p class="fr sec-fr">1620 – 1621 : l'histoire derrière Thanksgiving</p>
+    </header>
+
+    <div class="reading">
+      <div class="reading-text">
+
+        <h3 class="chap"><span>1</span> Leaving home</h3>
+        <p class="fr chap-fr">Quitter sa maison</p>
+        <p data-speak>In England, a group of Christians called the Separatists were not free to practise their religion. Some of them went to live in Holland in 1608, but they were poor there and worried their children would forget their English roots. So they decided to leave everything behind and start a new life in America. Other passengers, called “Strangers”, joined them simply to find work and land.</p>
+        <p class="fr">En Angleterre, un groupe de chrétiens appelés les Séparatistes n'est pas libre de pratiquer sa religion. Certains partent vivre en Hollande en 1608, mais ils y sont pauvres et craignent que leurs enfants oublient leurs racines anglaises. Ils décident donc de tout quitter pour commencer une nouvelle vie en Amérique. D'autres passagers, appelés les « Étrangers », se joignent à eux simplement pour trouver du travail et des terres.</p>
+
+        <h3 class="chap"><span>2</span> A long and dangerous voyage</h3>
+        <p class="fr chap-fr">Une traversée longue et dangereuse</p>
+        <p data-speak>A second ship, the Speedwell, leaked so badly that they had to turn back twice. When the <b>Mayflower</b> finally left Plymouth, England, on September 16, 1620, it was already late in the year. 102 passengers, including about 30 children, lived for 66 days in a dark, cold and wet space below deck. Many were seasick. Violent storms cracked one of the main beams of the ship, and a young man, John Howland, fell into the ocean and was saved at the last moment.</p>
+        <p class="fr">Un deuxième navire, le Speedwell, prend tellement l'eau qu'ils doivent faire demi-tour deux fois. Quand le Mayflower quitte enfin Plymouth, en Angleterre, le 16 septembre 1620, la saison est déjà avancée. 102 passagers, dont une trentaine d'enfants, vivent 66 jours dans un espace sombre, froid et humide sous le pont. Beaucoup ont le mal de mer. De violentes tempêtes fendent une des poutres principales du navire, et un jeune homme, John Howland, tombe à la mer et est sauvé de justesse.</p>
+       
+
+        <h3 class="chap"><span>3</span> Arriving in the cold</h3>
+        <p class="fr chap-fr">Arriver dans le froid</p>
+        <p data-speak>On November 21, 1620, the ship anchored near <b>Cape Cod</b>, far north of where they had planned to go. Before going ashore, the men signed the <b>Mayflower Compact</b>, their first set of rules. In December, they chose a place to build their village: <b>Plymouth</b>. But winter had already arrived. It was much colder than in England, with snow, ice and freezing rain. It was too late to plant anything, they had no houses, and they were already weak and hungry after the voyage.</p>
+        <p class="fr">Le 21 novembre 1620, le navire jette l'ancre près de Cape Cod, bien au nord de leur destination prévue. Avant de débarquer, les hommes signent le Mayflower Compact, leur premier règlement. En décembre, ils choisissent l'endroit où bâtir leur village : Plymouth. Mais l'hiver est déjà là. Il fait bien plus froid qu'en Angleterre, avec de la neige, de la glace et des pluies glaciales. Il est trop tard pour planter quoi que ce soit, ils n'ont pas de maisons, et ils sont déjà affaiblis et affamés par la traversée.</p>
+
+        <h3 class="chap"><span>4</span> The Common House</h3>
+        <p class="fr chap-fr">La Common House, la maison commune</p>
+        <p data-speak>The first building they made was the <b>Common House</b>: a simple wooden house with a roof of dried grass. It was used to store food and tools, to shelter people, and soon as a hospital for the sick. In January 1621, its roof caught fire. Most families had to keep living on the cold, crowded Mayflower for the whole winter.</p>
+        <p class="fr">Le premier bâtiment qu'ils construisent est la Common House : une simple maison en bois au toit de chaume. Elle sert à stocker la nourriture et les outils, à abriter les gens, et bientôt d'hôpital pour les malades. En janvier 1621, son toit prend feu. La plupart des familles doivent continuer à vivre sur le Mayflower, froid et surpeuplé, pendant tout l'hiver.</p>
+
+        <h3 class="chap"><span>5</span> The terrible first winter</h3>
+        <p class="fr chap-fr">Le terrible premier hiver</p>
+        <p data-speak>That winter, a “general sickness” spread: cold, hunger, scurvy and lung infections. Sometimes two or three people died in one day. At the worst moment, only six or seven people were healthy enough to cook, keep the fires going and care for all the others. By spring, about half of the passengers had died: around 50 people out of 102. Of the 18 married women, only 4 survived.</p>
+        <p class="fr">Cet hiver-là, une « maladie générale » se répand : le froid, la faim, le scorbut et les infections pulmonaires. Parfois, deux ou trois personnes meurent le même jour. Au pire moment, seules six ou sept personnes sont assez en forme pour cuisiner, entretenir les feux et soigner tous les autres. Au printemps, environ la moitié des passagers sont morts : une cinquantaine de personnes sur 102. Sur les 18 femmes mariées, seules 4 survivent.</p>
+
+        <h3 class="chap"><span>6</span> The children left alone</h3>
+        <p class="fr chap-fr">Les enfants restés seuls</p>
+        <p data-speak>Many children lost their father, their mother, or both. Priscilla Mullins, about 18, lost her father, her mother and her brother. Mary Chilton and Elizabeth Tilley, both about 13, became orphans too. Other families took them in, and these children had to grow up very fast: they worked, cooked and looked after the younger ones. At the harvest celebration in 1621, many of the English people at the table were children and teenagers.</p>
+        <p class="fr">Beaucoup d'enfants perdent leur père, leur mère, ou les deux. Priscilla Mullins, environ 18 ans, perd son père, sa mère et son frère. Mary Chilton et Elizabeth Tilley, environ 13 ans chacune, deviennent elles aussi orphelines. D'autres familles les accueillent, et ces enfants doivent grandir très vite : ils travaillent, cuisinent et s'occupent des plus petits. Lors de la fête des récoltes de 1621, une grande partie des Anglais à table sont des enfants et des adolescents.</p>
+
+        <h3 class="chap"><span>7</span> Meeting the Wampanoag</h3>
+        <p class="fr chap-fr">La rencontre avec les Wampanoag</p>
+        <p data-speak>The land was not empty. The <b>Wampanoag</b> people had lived there for thousands of years. A few years before, an epidemic brought by European sailors had killed many of them, and the village where Plymouth was built had been abandoned. On March 16, 1621, a man named <b>Samoset</b> walked into Plymouth and said in English: “Welcome, Englishmen!”</p>
+        <p class="fr">La terre n'était pas vide. Le peuple wampanoag y vivait depuis des milliers d'années. Quelques années plus tôt, une épidémie apportée par des marins européens en avait tué beaucoup, et le village où Plymouth a été construit avait été abandonné. Le 16 mars 1621, un homme nommé Samoset entre dans Plymouth et dit en anglais : « Bienvenue, les Anglais ! »</p>
+        <p data-speak>On March 22, 1621, the Wampanoag leader <b>Massasoit</b> (Ousamequin) came with Samoset and <b>Squanto</b> (Tisquantum). He signed a treaty of peace and mutual help with the colonists. Squanto had been kidnapped years before and taken to Europe, where he learned English. He stayed with the colonists and, in the spring, taught them how to fish, hunt and plant corn with a fish in the ground as fertilizer. Without him, they might not have survived.</p>
+        <p class="fr">Le 22 mars 1621, le chef wampanoag Massasoit (Ousamequin) arrive avec Samoset et Squanto (Tisquantum). Il conclut avec les colons un traité de paix et d'entraide. Squanto avait été enlevé des années plus tôt et emmené en Europe, où il avait appris l'anglais. Il reste avec les colons et, au printemps, leur apprend à pêcher, chasser et planter le maïs avec un poisson enterré comme engrais. Sans lui, ils n'auraient peut-être pas survécu.</p>
+
+        <h3 class="chap"><span>8</span> The harvest of 1621</h3>
+        <p class="fr chap-fr">La récolte de 1621</p>
+        <p data-speak>In the autumn of 1621, thanks to their first good <b>harvest</b>, the survivors organised a celebration. About 50 colonists and around 90 Wampanoag men shared food and games for three days. The Wampanoag brought five deer. They also ate wild birds, corn and fish. At the time, nobody called it “Thanksgiving”: it was a harvest feast, by people who had lost so much and were grateful to be alive.</p>
+        <p class="fr">À l'automne 1621, grâce à leur première bonne récolte, les survivants organisent une fête. Environ 50 colons et quelque 90 hommes wampanoag partagent repas et jeux pendant trois jours. Les Wampanoag apportent cinq cerfs. On mange aussi des oiseaux sauvages, du maïs et du poisson. À l'époque, personne ne l'appelle « Thanksgiving » : c'est une fête des récoltes, celle de gens qui ont tant perdu et sont reconnaissants d'être en vie.</p>
+      </div>
+
+      <aside class="fact-card">
+        <p class="fact-title">In numbers</p>
+        <p class="fr fact-fr">En chiffres</p>
+        <dl>
+          <div><dt>102</dt><dd>passengers on the Mayflower <span class="fr">passagers sur le Mayflower</span></dd></div>
+          <div><dt>66</dt><dd>days at sea <span class="fr">jours en mer</span></dd></div>
+          <div><dt>1</dt><dd>passenger died during the voyage <span class="fr">passager mort pendant la traversée</span></dd></div>
+          <div><dt>≈ 50</dt><dd>died during the first winter <span class="fr">morts pendant le premier hiver</span></dd></div>
+          <div><dt>4</dt><dd>of the 18 married women survived <span class="fr">femmes mariées sur 18 ont survécu</span></dd></div>
+          <div><dt>6–7</dt><dd>healthy people at the worst moment <span class="fr">personnes en bonne santé au pire moment</span></dd></div>
+          <div><dt>3</dt><dd>days of harvest celebration in 1621 <span class="fr">jours de fête des récoltes en 1621</span></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <h3 class="sub-title" data-speak>From a harvest feast to a national holiday</h3>
+    <p class="fr sub-fr">D'une fête des récoltes à une fête nationale</p>
+    <ol class="timeline">
+      <li><span class="tl-year">1621</span><div><p data-speak>The Plymouth harvest feast: colonists and Wampanoag share a three-day celebration.</p><p class="fr">La fête des récoltes de Plymouth : colons et Wampanoag partagent trois jours de fête.</p></div></li>
+      <li><span class="tl-year">1789</span><div><p data-speak>President George Washington declares a national day of thanksgiving.</p><p class="fr">Le président George Washington proclame une journée nationale d'action de grâce.</p></div></li>
+      <li><span class="tl-year">1846–1863</span><div><p data-speak>Writer Sarah Josepha Hale, author of “Mary Had a Little Lamb”, writes letters for 17 years to ask for a national holiday.</p><p class="fr">L'écrivaine Sarah Josepha Hale, autrice de « Mary Had a Little Lamb », écrit des lettres pendant 17 ans pour demander une fête nationale.</p></div></li>
+      <li><span class="tl-year">1863</span><div><p data-speak>During the Civil War, Abraham Lincoln makes Thanksgiving a national holiday.</p><p class="fr">Pendant la guerre de Sécession, Abraham Lincoln fait de Thanksgiving une fête nationale.</p></div></li>
+      <li><span class="tl-year">1941</span><div><p data-speak>Congress fixes the date: the fourth Thursday of November.</p><p class="fr">Le Congrès fixe la date : le quatrième jeudi de novembre.</p></div></li>
+    </ol>
+
+    <div class="note-card">
+      <h3 data-speak>A fuller picture</h3>
+      <p class="fr sub-fr">Une histoire plus complète</p>
+      <p data-speak>For many Native Americans, the arrival of the colonists was the beginning of a very difficult history: land was taken and many lives were lost. Since 1970, some Native Americans gather in Plymouth on Thanksgiving Day for a “National Day of Mourning”. Remembering the whole story is also a way of showing respect.</p>
+      <p class="fr">Pour beaucoup d'Amérindiens, l'arrivée des colons marque le début d'une histoire très difficile : des terres ont été prises et de nombreuses vies perdues. Depuis 1970, des Amérindiens se réunissent à Plymouth le jour de Thanksgiving pour une « Journée nationale de deuil ». Se souvenir de toute l'histoire, c'est aussi une façon de montrer du respect.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRADITIONS ============ -->
+<section class="section" id="traditions">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">Today · <span class="fr-inline">Aujourd'hui</span></p>
+      <h2 data-speak>Thanksgiving traditions</h2>
+      <p class="fr sec-fr">Les traditions de Thanksgiving</p>
+      <p class="lead" data-speak>For many Americans, Thanksgiving is as important as Christmas: it is the biggest family reunion of the year. Millions of people travel across the country just to share one meal.</p>
+      <p class="fr">Pour beaucoup d'Américains, Thanksgiving est aussi important que Noël : c'est la plus grande réunion de famille de l'année. Des millions de personnes traversent le pays pour partager un seul repas.</p>
+    </header>
+
+    <div class="cards">
+      <article class="card">
+        <span class="card-num">01</span>
+        <h3 data-speak>The turkey</h3><p class="fr card-fr">La dinde</p>
+        <p data-speak>More than 40 million turkeys are eaten in the United States on Thanksgiving Day. That is why people call it “Turkey Day”.</p>
+        <p class="fr">Plus de 40 millions de dindes sont mangées aux États-Unis le jour de Thanksgiving. C'est pour ça qu'on l'appelle « Turkey Day ».</p>
+      </article>
+      <article class="card">
+        <span class="card-num">02</span>
+        <h3 data-speak>The parade</h3><p class="fr card-fr">Le défilé</p>
+        <p data-speak>Since 1924, giant balloons float down the streets of New York during the Macy's Parade, watched by millions on TV.</p>
+        <p class="fr">Depuis 1924, des ballons géants défilent dans les rues de New York pendant la parade Macy's, suivie par des millions de téléspectateurs.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">03</span>
+        <h3 data-speak>Football</h3><p class="fr card-fr">Le football américain</p>
+        <p data-speak>Many families watch American football together. The Detroit Lions have played on Thanksgiving since 1934.</p>
+        <p class="fr">Beaucoup de familles regardent le football américain ensemble. Les Detroit Lions jouent à Thanksgiving depuis 1934.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">04</span>
+        <h3 data-speak>The turkey pardon</h3><p class="fr card-fr">La grâce de la dinde</p>
+        <p data-speak>Every year, the President of the United States “pardons” a turkey. It will not be eaten and goes to live on a farm.</p>
+        <p class="fr">Chaque année, le président des États-Unis « gracie » une dinde. Elle ne sera pas mangée et part vivre dans une ferme.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">05</span>
+        <h3 data-speak>The wishbone</h3><p class="fr card-fr">Le bréchet</p>
+        <p data-speak>Two people pull the turkey's wishbone. The person who gets the bigger piece makes a wish!</p>
+        <p class="fr">Deux personnes tirent sur le bréchet de la dinde. Celle qui garde le plus gros morceau fait un vœu !</p>
+      </article>
+      <article class="card">
+        <span class="card-num">06</span>
+        <h3 data-speak>Helping others</h3><p class="fr card-fr">Aider les autres</p>
+        <p data-speak>Many people volunteer to serve meals to homeless or lonely people. Gratitude also means sharing.</p>
+        <p class="fr">Beaucoup de gens servent bénévolement des repas aux personnes sans abri ou isolées. La gratitude, c'est aussi partager.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">07</span>
+        <h3 data-speak>Leftovers</h3><p class="fr card-fr">Les restes</p>
+        <p data-speak>The next day, Americans eat turkey sandwiches with cranberry sauce. Leftovers are part of the fun!</p>
+        <p class="fr">Le lendemain, les Américains mangent des sandwichs à la dinde avec de la sauce aux cranberries. Les restes font partie du plaisir !</p>
+      </article>
+      <article class="card">
+        <span class="card-num">08</span>
+        <h3 data-speak>Black Friday</h3><p class="fr card-fr">Le Black Friday</p>
+        <p data-speak>The day after Thanksgiving is Black Friday, the first big shopping day before Christmas.</p>
+        <p class="fr">Le lendemain de Thanksgiving, c'est le Black Friday, la première grande journée de shopping avant Noël.</p>
+      </article>
+    </div>
+
+    <p class="aside-line" data-speak>In Canada, Thanksgiving is celebrated on the second Monday of October.</p>
+    <p class="fr aside-line">Au Canada, l'Action de grâce est célébrée le deuxième lundi d'octobre.</p>
+  </div>
+</section>
+
+<!-- ============ WORDS ============ -->
+<section class="section section-tint" id="words">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">Vocabulary · <span class="fr-inline">Vocabulaire</span></p>
+      <h2 data-speak>Thanksgiving words</h2>
+      <p class="fr sec-fr">Le vocabulaire de Thanksgiving</p>
+      <p class="lead" data-speak>Click a card to see the French word. Click the speaker to hear it.</p>
+      <p class="fr">Clique sur une carte pour voir le mot en français. Clique sur le haut-parleur pour l'entendre.</p>
+    </header>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+</section>
+
+<!-- ============ GAMES ============ -->
+<section class="section" id="games">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">Games · <span class="fr-inline">Jeux</span></p>
+      <h2 data-speak>Let's play!</h2>
+      <p class="fr sec-fr">À vous de jouer !</p>
+      <p class="lead" data-speak>Seven games to test what you know. Your points are added to the score at the top of the page.</p>
+      <p class="fr">Sept jeux pour tester tes connaissances. Tes points s'ajoutent au score en haut de la page.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button role="tab" class="tab is-on" aria-selected="true" data-tab="g-quiz">History quiz</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="g-order">Timeline</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="g-menu">Menu sort</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="g-gaps">Fill the gaps</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="g-match">Word match</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="g-talk">Table talk</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="g-bingo">Bingo</button>
+    </div>
+
+    <div class="panel is-on" id="g-quiz" role="tabpanel">
+      <div class="game-head">
+        <div>
+          <h3>History quiz</h3>
+          <p class="fr card-fr">Quiz d'histoire</p>
+          <p class="game-help">Choose the right answer. <span class="fr-inline">Choisis la bonne réponse.</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-quiz">0 / 0</span><button class="btn-reset" data-reset="quiz">Reset</button></div>
+      </div>
+      <div class="game-body" id="quizBox"></div>
+    </div>
+
+    <div class="panel" id="g-order" role="tabpanel" hidden>
+      <div class="game-head">
+        <div>
+          <h3>Put the story in order</h3>
+          <p class="fr card-fr">Remets l'histoire dans l'ordre</p>
+          <p class="game-help">Drag the cards into the timeline, or tap a card to add it. Tap a placed card to send it back. <span class="fr-inline">Glisse les cartes dans la frise, ou touche une carte pour l'ajouter. Touche une carte placée pour la renvoyer.</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-order">0 / 0</span><button class="btn-reset" data-reset="order">Reset</button></div>
+      </div>
+      <div class="game-body" id="orderBox"></div>
+    </div>
+
+    <div class="panel" id="g-menu" role="tabpanel" hidden>
+      <div class="game-head">
+        <div>
+          <h3>Build our menu</h3>
+          <p class="fr card-fr">Compose notre menu</p>
+          <p class="game-help">Drag each dish to the right course, or tap a dish then tap a course. <span class="fr-inline">Glisse chaque plat dans la bonne partie du repas, ou touche un plat puis une catégorie.</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-menu">0 / 0</span><button class="btn-reset" data-reset="menu">Reset</button></div>
+      </div>
+      <div class="game-body" id="menuBox"></div>
+    </div>
+
+    <div class="panel" id="g-gaps" role="tabpanel" hidden>
+      <div class="game-head">
+        <div>
+          <h3>Fill the gaps</h3>
+          <p class="fr card-fr">Texte à trous</p>
+          <p class="game-help">Choose the missing word in each gap. <span class="fr-inline">Choisis le mot qui manque dans chaque trou.</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-gaps">0 / 0</span><button class="btn-reset" data-reset="gaps">Reset</button></div>
+      </div>
+      <div class="game-body" id="gapsBox"></div>
+    </div>
+
+    <div class="panel" id="g-match" role="tabpanel" hidden>
+      <div class="game-head">
+        <div>
+          <h3>Word match</h3>
+          <p class="fr card-fr">Associe les mots</p>
+          <p class="game-help">Tap an English word, then its French translation. <span class="fr-inline">Touche un mot anglais, puis sa traduction française.</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-match">0 / 0</span><button class="btn-reset" data-reset="match">Reset</button></div>
+      </div>
+      <div class="game-body" id="matchBox"></div>
+    </div>
+
+    <div class="panel" id="g-talk" role="tabpanel" hidden>
+      <div class="game-head">
+        <div>
+          <h3>Table talk</h3>
+          <p class="fr card-fr">Parler à table</p>
+          <p class="game-help">What do you say at the Thanksgiving table? <span class="fr-inline">Que dis-tu à la table de Thanksgiving ?</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-talk">0 / 0</span><button class="btn-reset" data-reset="talk">Reset</button></div>
+      </div>
+      <div class="game-body" id="talkBox"></div>
+    </div>
+
+    <div class="panel" id="g-bingo" role="tabpanel" hidden>
+      <div class="game-head">
+        <div>
+          <h3>Thanksgiving bingo</h3>
+          <p class="fr card-fr">Le bingo de Thanksgiving</p>
+          <p class="game-help">Press “Call a word”: listen, then find the word on your card. Five in a row wins! <span class="fr-inline">Appuie sur « Call a word » : écoute, puis trouve le mot sur ta carte. Cinq sur une ligne, c'est gagné !</span></p>
+        </div>
+        <div class="game-tools"><span class="score-chip" id="score-bingo">0 / 0</span><button class="btn-reset" data-reset="bingo">New card</button></div>
+      </div>
+      <div class="game-body" id="bingoBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SONGS ============ -->
+<section class="section section-tint" id="songs">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="kicker">Songs · <span class="fr-inline">Chansons</span></p>
+      <h2 data-speak>Sing along</h2>
+      <p class="fr sec-fr">Chantons ensemble</p>
+    </header>
+    <div class="songs">
+      <article class="song">
+        <h3>Mr. Turkey</h3>
+        <p class="song-tag">Finger play · <span class="fr-inline">Jeu de doigts</span></p>
+        <div class="lyrics" data-speak>
+          I have a turkey, big and fat.<br>He spreads his tail and walks like that.<br>His daily corn he would not miss,<br>And when he talks, it sounds like this:<br><b>Gobble, gobble, gobble!</b>
+        </div>
+        <p class="fr">J'ai une dinde, grosse et grasse. / Elle déploie sa queue et marche comme ça. / Son maïs quotidien, elle ne le raterait pas, / Et quand elle parle, ça fait comme ça : glou, glou, glou !</p>
+      </article>
+      <article class="song">
+        <h3>Five Little Turkeys</h3>
+        <p class="song-tag">Counting song · <span class="fr-inline">Comptine pour compter</span></p>
+        <div class="lyrics" data-speak>
+          Five little turkeys by the barn door,<br>One flew away and then there were four.<br>Four little turkeys under a tree,<br>One flew away and then there were three.<br>Three little turkeys said “Gobble, goo!”<br>One flew away and then there were two.<br>Two little turkeys out in the sun,<br>One flew away and then there was one.<br>One little turkey, now we're done!
+        </div>
+        <p class="fr">Cinq petites dindes près de la porte de la grange, une s'envole et il en reste quatre… jusqu'à la dernière.</p>
+      </article>
+      <article class="song">
+        <h3>If You're Thankful and You Know It</h3>
+        <p class="song-tag">Action song · <span class="fr-inline">Chanson à gestes</span></p>
+        <div class="lyrics" data-speak>
+          If you're thankful and you know it, clap your hands!<br>If you're thankful and you know it, stomp your feet!<br>If you're thankful and you know it,<br>Then your face will surely show it.<br>If you're thankful and you know it, say “Thank you!”
+        </div>
+        <p class="fr">Si tu es reconnaissant et que tu le sais, tape dans tes mains ! … tape des pieds ! … dis « Merci ! »</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-brand">SpeakEasy<em>Tisha</em></p>
+    <p data-speak>Thank you for being part of our Thanksgiving. We are grateful for you!</p>
+    <p class="fr">Merci de faire partie de notre Thanksgiving. Nous vous sommes reconnaissants !</p>
+    <a class="btn btn-ghost light" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
