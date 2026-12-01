@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201939">
+  <title>Marine · LILATE IA Practice Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="toolkit.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#workspace" class="skip">Skip to the activity</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span><div><strong>Practice Studio</strong><small>LILATE IA · English</small></div></div>
+      <nav id="mode-nav" class="mode-nav" aria-label="Study mode">
+        <button data-mode="toolkit" aria-pressed="true">Communication toolkit</button>
+        <button data-mode="guided" aria-pressed="false">Guided scenarios</button>
+        <button data-mode="exam" aria-pressed="false">Timed mock</button>
+        <button data-mode="review" aria-pressed="false">My review</button>
+      </nav>
+      <div id="preferences" class="preferences">
+        <button id="french-toggle" aria-pressed="false" title="Show or hide French help">FR help</button>
+        <label class="sr-only" for="accent">Pronunciation accent</label><select id="accent" title="Accent for optional browser voice playback"><option value="en-GB">UK voice</option><option value="en-US" selected>US voice</option></select>
+      </div>
+    </div>
+  </header>
+  <div class="hero" id="hero">
+    <div class="hero-inner">
+      <div><p class="hero-label">English for insurance</p><h1>Marine’s LILATE IA practice</h1><p>Start with natural English for calls and introductions, then practise real workplace cases step by step.</p></div>
+      <div class="hero-progress"><div><span>Cases practised</span><strong id="case-progress">0 / 12</strong></div><progress id="guided-progress" max="12" value="0" aria-label="Guided cases practised"></progress></div>
+    </div>
+  </div>
+  <main id="workspace" class="shell" tabindex="-1"></main>
+  <footer id="site-footer"><span>Independent practice resource · Fictional case materials</span><button id="about-button" class="link-button">About this practice</button></footer>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <div class="dialog-detail">
+      <div class="dialog-mark" aria-hidden="true">≋</div>
+      <h2 id="welcome-title">Welcome to your practice studio</h2>
+      <p>This is an unofficial LILATE IA practice simulation. It uses fictional workplace cases and does not issue a certification or an official score.</p>
+      <p class="dialog-fr" lang="fr">Simulation d’entraînement non officielle. Les situations sont fictives.</p>
+      <div class="dialog-actions"><button id="start-guided" class="primary" autofocus>Start with the communication toolkit</button><button id="dismiss" class="secondary">Close</button></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="card">Enable JavaScript to use the practice studio.</p></noscript>
+</body>
+</html>
