@@ -4,171 +4,541 @@
   <meta charset="UTF-8" />
   <title>SpeakEasyTisha – Une immersion linguistique</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cours d’anglais sur-mesure pour adultes et jeunes, en ligne ou en présentiel en Vendée. Dialogues, vocabulaire, grammaire et leçons interactives avec Tisha." />
 
-  <!-- Google Fonts similar to your old site -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- Fonts (original look) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
 
-  <!-- Main stylesheet -->
-  <link rel="stylesheet" href="/css/speakeasy.css" />
-  <link rel="stylesheet" href="/css/nav.fixed.css" />
+  <!-- Owl Carousel + main CSS -->
+  <link rel="stylesheet" href="css/owl.carousel.min.css" />
+  <link rel="stylesheet" href="css/speakeasy.css" />
 </head>
+
 <body class="page-home">
 
-  <!--<div id="site-header"></div>-->
+  <!-- ===== Icon library (inline SVG). Keep this block: the icons below use it ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2 2 4-4"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5c4-2.2 7 2.2 14 0v9c-7 2.2-10-2.2-14 0"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="M16 10.5l5.5-3v9l-5.5-3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></symbol>
+    </defs>
+  </svg>
 
-  <!-- ========== MAIN CONTENT ========== -->
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#top" class="brand" aria-label="SpeakEasyTisha, retour en haut">
+        <span class="brand-script">SpeakEasy</span><span class="brand-caps">Tisha</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#audiences">Cours</a></li>
+        <li><a href="#themes">Thèmes</a></li>
+        <li><a href="#rendezvous">Rendez-vous</a></li>
+        <li class="nav-cta-item"><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main>
+
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="sub-heading">Une immersion linguistique</span>
+          <h1 class="hero-title">SpeakEasyTisha</h1>
+          <span class="fly-line"></span>
+          <p class="hero-tagline">English that feels natural — for real life, work, travel & exams.</p>
+          <p class="hero-description">
+            Cours d’anglais sur-mesure, interactifs et motivants. Dialogues, vocabulaire, grammaire,
+            jeux de rôle et entraînements (CLOE, LevelTel, TOEIC…).
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="#themes">Voir les thèmes</a>
+            <a class="btn btn-outline" href="#rendezvous">Prendre rendez-vous</a>
+            <a class="btn btn-outline" href="#contact">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card floating" aria-label="Exemple de leçon interactive">
+            <p class="hero-card-label">Leçons interactives</p>
+            <div class="hero-card-image" role="img" aria-label="Aperçu de leçon"></div>
+            <p class="hero-card-caption">
+              Vocabulaire + quiz + audio + activités. Pensé pour iPad & Mac (Safari).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#about">SCROLL</a>
+    </section>
+      
 
     <!-- ABOUT -->
     <section id="about" class="section section-about">
       <div class="section-inner">
-        <h2 class="section-title">ABOUT</h2>
+        <div class="section-heading">
+          <span class="sub-heading">Bienvenue</span>
+          <h2 class="large-heading">À propos</h2>
+          <span class="fly-line"></span>
+        </div>
+
         <p>
           Je suis Tisha, formatrice d’anglais bilingue (français / anglais) installée en Vendée.
-          J’aide les apprenants à gagner en confiance pour <strong>réserver</strong>, 
-          <strong>sortir</strong>, <strong>se repérer</strong>, <strong>téléphoner</strong>, 
+          J’aide les apprenants à gagner en confiance pour <strong>réserver</strong>,
+          <strong>sortir</strong>, <strong>se repérer</strong>, <strong>téléphoner</strong>,
           <strong>organiser des réunions</strong> ou encore <strong>rédiger</strong> en anglais,
           grâce à des cours contextualisés, ludiques et interactifs.
         </p>
         <p>
-          This site is where I create and share interactive lessons for my learners: vocabulary, grammar, dialogues, quizzes, and paragraph builders tailored to their real needs.
-
-You can click a lesson below to open it. Each lesson works directly on the page with instant feedback & score..
+          This site is where I create and share interactive lessons for my learners: vocabulary, grammar,
+          dialogues, quizzes, and paragraph builders tailored to their real needs.
+          Click a lesson theme below to open it.
         </p>
       </div>
     </section>
 
-    <!-- Adultes & Jeunes -->
+    <!-- AUDIENCES -->
     <section id="audiences" class="section section-audiences">
-      <div class="section-inner audience-grid">
-        <article class="audience-card" id="adultes">
-          <img src="img/adultes.jpg" alt="Cours d’anglais pour adultes" class="audience-image" />
-          <div class="audience-body">
-            <h2 class="section-title-small">Adultes</h2>
-            <p>
-              Réserver un hôtel, commander au restaurant, participer à une visioconférence,
-              organiser une réunion, écrire un e-mail professionnel… Choisissez vos priorités
-              et nous créons les dialogues, fiches de vocabulaire et activités adaptées.
-            </p>
-            <ul class="audience-list">
-              <li>Programmes sur-mesure (CLOE, LevelTel, TOEIC, etc.)</li>
-              <li>Dialogues guidés + quiz interactifs</li>
-              <li>Supports téléchargeables et réutilisables</li>
-            </ul>
-          </div>
-        </article>
+      <div class="section-inner">
 
-        <article class="audience-card" id="jeunes">
-          <img src="img/jeunes.jpg" alt="Cours d’anglais pour jeunes" class="audience-image" />
-          <div class="audience-body">
-            <h2 class="section-title-small">Jeunes</h2>
-            <p>
-              Donner l’envie d’apprendre l’anglais grâce à des thèmes concrets :
-              voyages, sorties, restaurants, loisirs… Activités ludiques, dialogues,
-              cartes mentales, jeux de rôle et préparation aux projets scolaires.
-            </p>
-            <ul class="audience-list">
-              <li>Compréhension & expression orale</li>
-              <li>Vocabulaire utile pour les voyages</li>
-              <li>Jeux de rôles et mini-présentations</li>
-            </ul>
-          </div>
-        </article>
+        <div class="section-heading">
+          <span class="sub-heading">Cours sur mesure</span>
+          <h2 class="large-heading">Adultes &amp; Jeunes</h2>
+          <span class="fly-line"></span>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card" id="adultes">
+            <img src="img/adultes.jpg" alt="Cours d’anglais pour adultes" class="audience-image" />
+            <div class="audience-body">
+              <h3 class="section-title-small">Adultes</h3>
+              <p>
+                Réserver un hôtel, commander au restaurant, participer à une visioconférence,
+                organiser une réunion, écrire un e-mail professionnel… Choisissez vos priorités
+                et nous créons les dialogues, fiches de vocabulaire et activités adaptées.
+              </p>
+              <ul class="audience-list">
+                <li>Programmes sur-mesure (CLOE, LevelTel, TOEIC…)</li>
+                <li>Dialogues guidés + quiz interactifs</li>
+                <li>Supports réutilisables</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="audience-card" id="jeunes">
+            <img src="img/jeunes.jpg" alt="Cours d’anglais pour jeunes" class="audience-image" />
+            <div class="audience-body">
+              <h3 class="section-title-small">Jeunes</h3>
+              <p>
+                Donner l’envie d’apprendre l’anglais grâce à des thèmes concrets : voyages, sorties,
+                loisirs… Activités ludiques, jeux de rôle et préparation aux projets scolaires.
+              </p>
+              <ul class="audience-list">
+                <li>Compréhension &amp; expression orale</li>
+                <li>Vocabulaire utile</li>
+                <li>Mini-présentations</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
       </div>
     </section>
 
-    <!-- Thèmes principaux (comme sur la page Accueil du Google Site) -->
+    <!-- THEMES -->
     <section id="themes" class="section section-themes">
       <div class="section-inner">
-        <h2 class="section-title">Choisissez votre thème</h2>
+
+        <div class="section-heading">
+          <span class="sub-heading">Choisissez votre thème</span>
+          <h2 class="large-heading">Thèmes</h2>
+          <span class="fly-line"></span>
+        </div>
+
         <p class="section-intro">
           Apprenez l’anglais à partir de situations réelles : se repérer, demander,
           commander, réserver, acheter, réviser, organiser, téléphoner, rédiger…
         </p>
 
-        <div class="themes-grid">
-          <article class="theme-card">
-            <img src="img/theme-se-reperer.jpg" alt="Se repérer en anglais" class="theme-image" />
-            <h3>Se repérer</h3>
-            <p>Comprendre les directions, lire les panneaux, se déplacer en ville ou à l’étranger.</p>
-          </article>
+        <div class="themes-carousel owl-carousel owl-theme" aria-label="Carrousel de thèmes">
 
-          <article class="theme-card">
-            <img src="img/theme-demander.jpg" alt="Demander en anglais" class="theme-image" />
-            <h3>Demander</h3>
-            <p>Polite questions, demandes d’information, reformulations et expressions utiles.</p>
-          </article>
+          <a class="theme-item item" href="lessons/directions.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-se-reperer.jpg" alt="Se repérer en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Se repérer</h3>
+              <p class="theme-desc">Comprendre les directions, lire les panneaux, se déplacer en ville.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-commander.jpg" alt="Commander en anglais" class="theme-image" />
-            <h3>Commander</h3>
-            <p>Restaurants, cafés, commerces : menus, commandes, réclamations et solutions.</p>
-          </article>
+          <a class="theme-item item" href="lessons/asking.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-demander.jpg" alt="Demander en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Demander</h3>
+              <p class="theme-desc">Polite questions, demandes d’information, reformulations.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-reserver.jpg" alt="Réserver en anglais" class="theme-image" />
-            <h3>Réserver</h3>
-            <p>Hôtels, trains, avions, sorties : réservations, confirmations, modifications.</p>
-          </article>
+          <a class="theme-item item" href="lessons/ordering.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-commander.jpg" alt="Commander en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Commander</h3>
+              <p class="theme-desc">Menus, commandes, réclamations, solutions.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-acheter.jpg" alt="Acheter en anglais" class="theme-image" />
-            <h3>Acheter</h3>
-            <p>Faire des achats, comparer, négocier, retourner un article, exprimer son avis.</p>
-          </article>
+          <a class="theme-item item" href="lessons/reservations.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-reserver.jpg" alt="Réserver en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Réserver</h3>
+              <p class="theme-desc">Hôtels, transports, sorties : confirmer, modifier, annuler.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-reviser.jpg" alt="Réviser en anglais" class="theme-image" />
-            <h3>Réviser</h3>
-            <p>Comprendre, apprendre et s’entraîner avec des fiches de grammaire et de vocabulaire.</p>
-          </article>
+          <a class="theme-item item" href="lessons/shopping-spree.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-acheter.jpg" alt="Acheter en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Acheter</h3>
+              <p class="theme-desc">Comparer, payer, retourner un article, donner son avis.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-organiser.jpg" alt="Organiser en anglais" class="theme-image" />
-            <h3>Organiser</h3>
-            <p>Préparer des réunions, des visioconférences, des projets ou des voyages.</p>
-          </article>
+          <a class="theme-item item" href="cloe-exam-prep.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-reviser.jpg" alt="Réviser l’anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Réviser</h3>
+              <p class="theme-desc">Grammaire, vocabulaire, entraînements interactifs.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-telephoner.jpg" alt="Téléphoner en anglais" class="theme-image" />
-            <h3>Téléphoner</h3>
-            <p>Passer et recevoir des appels, laisser un message, fixer un rendez-vous.</p>
-          </article>
+          <a class="theme-item item" href="lessons/meetings-projects.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-organiser.jpg" alt="Organiser en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Organiser</h3>
+              <p class="theme-desc">Réunions, projets : planifier, relancer, suivre.</p>
+            </div>
+          </a>
 
-          <article class="theme-card">
-            <img src="img/theme-rediger.jpg" alt="Rédiger en anglais" class="theme-image" />
-            <h3>Rédiger</h3>
-            <p>Écrire des e-mails, des messages professionnels, des descriptions et rapports.</p>
-          </article>
+          <a class="theme-item item" href="lessons/phone-calls.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-telephoner.jpg" alt="Téléphoner en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Téléphoner</h3>
+              <p class="theme-desc">Appels, messages vocaux, rendez-vous.</p>
+            </div>
+          </a>
+
+          <a class="theme-item item" href="lessons/writing-emails.html">
+            <div class="theme-media" aria-hidden="true">
+              <img src="img/theme-rediger.jpg" alt="Rédiger en anglais" class="theme-img" loading="lazy" />
+            </div>
+            <div class="theme-text">
+              <h3 class="theme-title">Rédiger</h3>
+              <p class="theme-desc">E-mails pros, demandes, réponses, ton et formules.</p>
+            </div>
+          </a>
+
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section section-contact">
-      <div class="section-inner contact-inner">
-        <div>
-          <h2 class="section-title">Contactez-moi</h2>
-          <p>
-            Pour toute demande d’information, de cours ou de collaboration, écrivez-moi :
-          </p>
-          <p class="contact-email">
-            <a href="mailto:speakeasytisha@gmail.com">speakeasytisha@gmail.com</a>
-          </p>
+       <!-- ===================== RENDEZ-VOUS ===================== -->
+    <section id="rendezvous" class="section section-rdv">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="sub-heading">On commence quand ?</span>
+          <h2 class="large-heading">Rendez-vous</h2>
+          <span class="fly-line"></span>
         </div>
-        <div class="contact-social">
-          <p>Retrouvez-moi aussi sur :</p>
-          <ul>
-            <li>Instagram – <span>@SpeakEasyTisha</span> </li>
-            <li>LinkedIn – <span>SpeakEasyTisha</span></li>
+
+        <p class="section-intro">
+            Un parcours simple : on échange sur vos besoins, on fixe un rythme,
+          et on avance avec des situations réelles.
+        </p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="step-icon"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <h3>Premier échange</h3>
+            <p>15 à 20 minutes en visio pour définir vos objectifs et votre niveau.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="step-icon"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span>
+            <h3>Plan sur-mesure</h3>
+            <p>Thèmes, vocabulaire, grammaire et entraînements adaptés : examens, travail ou voyages.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="step-icon"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <h3>Pratique &amp; progrès</h3>
+            <p>Dialogues, activités interactives, retours immédiats et révisions régulières.</p>
+          </li>
+        </ol>
+
+        <div class="center-cta">
+          <a class="btn btn-gold" href="#contact">Demander un rendez-vous</a>
+          <a class="btn btn-line" href="#themes">Voir les thèmes</a>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section section-contact">
+      <div class="section-inner contact-grid">
+        <div class="contact-panel">
+          <div class="section-heading section-heading-left">
+            <span class="sub-heading">Parlons-en</span>
+            <h2 class="large-heading">Contact</h2>
+            <span class="fly-line"></span>
+          </div>
+          <p class="contact-lead">Pour toute demande d’information, de cours ou de collaboration :</p>
+
+          <a class="contact-line contact-email" href="mailto:speakeasytisha@gmail.com">
+            <span class="contact-ico"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            speakeasytisha@gmail.com
+          </a>
+
+          <ul class="contact-meta">
+            <li><span class="contact-ico"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span>Visio (Google Meet) ou présentiel selon le lieu</li>
+            <li><span class="contact-ico"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>Français / English</li>
+          </ul>
+
+          <p class="contact-social-label">Retrouvez-moi aussi sur</p>
+          <ul class="contact-social">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>@SpeakEasyTisha</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>SpeakEasyTisha</li>
           </ul>
         </div>
+
+        <form class="contact-form" id="contactForm" autocomplete="on" novalidate>
+          <div class="field-row">
+            <label>
+              <span>Nom</span>
+              <input name="name" type="text" placeholder="Votre nom" required />
+            </label>
+            <label>
+              <span>E-mail</span>
+              <input name="email" type="email" placeholder="votre@email.com" required />
+            </label>
+          </div>
+          <label>
+            <span>Sujet</span>
+            <input name="subject" type="text" placeholder="Ex. : cours adultes, préparation CLOE…" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="5" placeholder="Vos besoins, votre objectif, vos disponibilités…" required></textarea>
+          </label>
+          <button class="btn btn-gold btn-block" type="submit">
+            Envoyer
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+          <p class="form-note" id="formNote" role="status">L’envoi ouvre votre messagerie avec le message prêt à partir.</p>
+        </form>
       </div>
     </section>
+
+    <!-- PORTFOLIO -->
+    <!--<section id="portfolio" class="section section-portfolio">
+      <div class="section-inner">
+
+        <div class="section-heading">
+          <span class="sub-heading">Quelques exemples</span>
+          <h2 class="large-heading">Portfolio</h2>
+          <span class="fly-line"></span>
+        </div>
+
+        <p class="section-intro">
+          Une sélection de pages interactives (vocabulaire, quiz, builders, audio).
+        </p>
+
+        <div class="portfolio-filters" role="tablist" aria-label="Filtres portfolio">
+          <button class="pf-btn is-active" type="button" data-filter="all">Tout</button>
+          <button class="pf-btn" type="button" data-filter="travel">Voyage</button>
+          <button class="pf-btn" type="button" data-filter="work">Professionnel</button>
+          <button class="pf-btn" type="button" data-filter="exam">Exam</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <a class="portfolio-item" href="lessons/shopping-spree.html" data-cat="travel">
+            <img src="img/portfolio-shopping.jpg" alt="Shopping Spree lesson" loading="lazy">
+            <div class="portfolio-overlay">
+              <span class="portfolio-tag">Voyage</span>
+              <h3>Shopping Spree</h3>
+              <p>Vocab + dialogues + jeux + accents US/UK.</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="lessons/hotel-canada.html" data-cat="travel">
+            <img src="img/portfolio-hotel.jpg" alt="Hotel lesson" loading="lazy">
+            <div class="portfolio-overlay">
+              <span class="portfolio-tag">Voyage</span>
+              <h3>Hotel (Canada)</h3>
+              <p>Check-in, demandes polies, prepositions.</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="lessons/meetings-projects.html" data-cat="work">
+            <img src="img/portfolio-meetings.jpg" alt="Meetings lesson" loading="lazy">
+            <div class="portfolio-overlay">
+              <span class="portfolio-tag">Professionnel</span>
+              <h3>Meetings & Projects</h3>
+              <p>Planification, relances, mails.</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="lessons/customer-service.html" data-cat="work">
+            <img src="img/portfolio-cs.jpg" alt="Customer service lesson" loading="lazy">
+            <div class="portfolio-overlay">
+              <span class="portfolio-tag">Professionnel</span>
+              <h3>Customer Service</h3>
+              <p>Réponses, excuses, solutions.</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="cloe-exam-prep.html" data-cat="exam">
+            <img src="img/portfolio-cloe.jpg" alt="CLOE prep" loading="lazy">
+            <div class="portfolio-overlay">
+              <span class="portfolio-tag">Exam</span>
+              <h3>CLOE Exam Prep</h3>
+              <p>Simulations + timers + feedback.</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="lessons/present-perfect.html" data-cat="exam">
+            <img src="img/portfolio-grammar.jpg" alt="Grammar lesson" loading="lazy">
+            <div class="portfolio-overlay">
+              <span class="portfolio-tag">Exam</span>
+              <h3>Present Perfect</h3>
+              <p>Forme, usages, exercices interactifs.</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>-->
+
+    <!-- CONTACT -->
+    <!--<section id="contact" class="section section-contact">
+      <div class="section-inner">
+
+        <div class="section-heading section-heading-left">
+          <span class="sub-heading">Parlons-en</span>
+          <h2 class="large-heading">Contact</h2>
+          <span class="fly-line"></span>
+        </div>
+
+        <div class="contact-split">
+          <div class="contact-panel">
+            <p class="contact-lead">
+              Pour toute demande d’information, de cours ou de collaboration :
+            </p>
+
+            <p class="contact-email">
+              <a href="mailto:speakeasytisha@gmail.com">speakeasytisha@gmail.com</a>
+            </p>
+
+            <div class="contact-meta">
+              <p><strong>Formats :</strong> Visio (Google Meet) · Présentiel (selon lieu) · iPad/Mac friendly</p>
+              <p><strong>Langues :</strong> Français / English</p>
+            </div>
+
+            <div class="contact-social">
+              <p>Retrouvez-moi aussi sur :</p>
+              <ul>
+                <li>Instagram – <span>@SpeakEasyTisha</span></li>
+                <li>LinkedIn – <span>SpeakEasyTisha</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" autocomplete="on">
+            <label>
+              <span>Nom</span>
+              <input name="name" type="text" placeholder="Votre nom" required>
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="votre@email.com" required>
+            </label>
+
+            <label>
+              <span>Sujet</span>
+              <input name="subject" type="text" placeholder="Ex : Cours Adultes / Préparation CLOE" required>
+            </label>
+
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="6" placeholder="Dites-moi vos besoins, votre objectif, vos disponibilités…" required></textarea>
+            </label>
+
+            <button class="btn btn-gold" type="submit">Envoyer</button>
+            <p class="contact-note">
+              (Le formulaire ouvre votre application mail si aucun service de formulaire n’est configuré.)
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>-->
 
   </main>
 
-<div id="site-footer"></div>
-<script src= js/site-chrome.fixed.js defer></script>
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="#top" class="brand brand-small"><span class="brand-script">SpeakEasy</span><span class="brand-caps">Tisha</span></a>
+      <ul class="footer-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#audiences">Cours</a></li>
+        <li><a href="#themes">Thèmes</a></li>
+        <li><a href="#rendezvous">Rendez-vous</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© <span id="year">2026</span> SpeakEasyTisha</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: order matters (jQuery/bundle → Owl → home.js) -->
+  <script src="js/bundle.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/home.js"></script>
+
 </body>
 </html>
