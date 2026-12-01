@@ -1,6 +1,6 @@
 /* =========================================================
    SpeakEasyTisha – Homepage
-   home.js  (loaded after bundle.min.js and owl.carousel.min.js)
+   home.js  (no jQuery or plugin needed)
    ========================================================= */
 (function () {
   "use strict";
@@ -58,39 +58,98 @@
     });
   }
 
-  /* ---------- Owl: Themes carousel ---------- */
+  /* ---------- Themes carousel (no plugin needed) ---------- */
   (function () {
-    if (!window.jQuery || !jQuery.fn || !jQuery.fn.owlCarousel) {
-      console.warn("Owl Carousel: missing jQuery or owlCarousel plugin.");
-      return;
-    }
-    var $carousel = jQuery(".themes-carousel");
-    if (!$carousel.length || $carousel.hasClass("owl-loaded")) return;
+    var root = document.querySelector(".themes-carousel");
+    if (!root) return;
 
-    var chevron = function (dir) {
+    var items = Array.prototype.slice.call(root.children);
+    var track = document.createElement("div");
+    track.className = "themes-track";
+    items.forEach(function (it) { track.appendChild(it); });
+    root.appendChild(track);
+    root.classList.add("is-slider");
+
+    var icon = function (dir) {
       return '<svg class="ico" aria-hidden="true"><use href="#i-chevron-' + dir + '"/></svg>';
     };
+    var nav = document.createElement("div");
+    nav.className = "themes-nav";
+    nav.innerHTML =
+      '<button type="button" class="themes-btn prev" aria-label="Thèmes précédents">' + icon("left") + "</button>" +
+      '<button type="button" class="themes-btn next" aria-label="Thèmes suivants">' + icon("right") + "</button>";
+    var dots = document.createElement("div");
+    dots.className = "themes-dots";
+    dots.setAttribute("aria-hidden", "true");
+    root.appendChild(nav);
+    root.appendChild(dots);
 
-    $carousel.owlCarousel({
-      loop: true,
-      margin: 24,
-      nav: true,
-      dots: true,
-      autoplay: true,
-      autoplayTimeout: 5000,
-      autoplayHoverPause: true,
-      smartSpeed: 500,
-      navText: [chevron("left"), chevron("right")],
-      responsive: {
-        0: { items: 1 },
-        650: { items: 2 },
-        980: { items: 3 },
-        1250: { items: 4 }
+    function step() {
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return items[0].getBoundingClientRect().width + gap;
+    }
+    function perView() { return Math.max(1, Math.floor((track.clientWidth + 1) / step())); }
+    function pages() { return Math.max(1, items.length - perView() + 1); }
+    function index() { return Math.round(track.scrollLeft / step()); }
+    function goTo(i) {
+      var n = pages();
+      if (i >= n) i = 0;
+      if (i < 0) i = n - 1;
+      track.scrollTo({ left: i * step(), behavior: "smooth" });
+    }
+
+    function buildDots() {
+      dots.innerHTML = "";
+      for (var i = 0; i < pages(); i++) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.tabIndex = -1;
+        (function (k) { d.addEventListener("click", function () { goTo(k); }); })(i);
+        dots.appendChild(d);
       }
+      paint();
+    }
+    function paint() {
+      var cur = Math.min(index(), dots.children.length - 1);
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.classList.toggle("is-active", i === cur);
+      });
+      nav.style.display = dots.style.display = pages() > 1 ? "" : "none";
+    }
+
+    nav.querySelector(".prev").addEventListener("click", function () { goTo(index() - 1); });
+    nav.querySelector(".next").addEventListener("click", function () { goTo(index() + 1); });
+
+    var raf = false;
+    track.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = true;
+      requestAnimationFrame(function () { paint(); raf = false; });
+    }, { passive: true });
+
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(buildDots, 150);
     });
 
-    $carousel.find(".owl-prev").attr("aria-label", "Thèmes précédents");
-    $carousel.find(".owl-next").attr("aria-label", "Thèmes suivants");
+    // Gentle autoplay (5 s), paused on hover/touch/focus, off if reduced motion
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var timer = null, paused = false;
+    function play() {
+      if (reduce) return;
+      clearInterval(timer);
+      timer = setInterval(function () { if (!paused && !document.hidden) goTo(index() + 1); }, 5000);
+    }
+    ["mouseenter", "focusin", "touchstart"].forEach(function (ev) {
+      root.addEventListener(ev, function () { paused = true; }, { passive: true });
+    });
+    ["mouseleave", "focusout"].forEach(function (ev) {
+      root.addEventListener(ev, function () { paused = false; });
+    });
+
+    buildDots();
+    play();
   })();
 
   /* ---------- Contact form → opens the mail app ---------- */
