@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurélie | Lesson 03 · The International Fleet Challenge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="top">
+    <span>SPEAKEASY · CFL WELCOME · LESSON 03</span>
+    <div class="top-btns">
+      <button class="light" onclick="window.print()">🖨 Print / PDF</button>
+      <button class="light" onclick="resetAll()">↺ Reset lesson</button>
+    </div>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">ROOTED IN MOSELLE · CONNECTED TO THE WORLD</p>
+      <h1>The <em>International</em><br>Fleet Challenge.</h1>
+      <p class="lead">One working day at FIE. Five missions, six grammar tools, games to lock them in — and a VTEST-style lab to get you exam-ready.</p>
+      <div class="chips">
+        <span>📍 Stiring-Wendel → international teams</span>
+        <span>🚗 Fleet Accountant · FIE</span>
+        <span>🎯 VTEST · A2 → B1+</span>
+      </div>
+    </div>
+    <div class="route">
+      <div class="heritage-visual">
+        <svg role="img" aria-label="Moselle mining heritage connected to a global fleet network" viewBox="0 0 540 320"><circle cx="405" cy="100" r="75" fill="none" stroke="#eac587" stroke-width="3" opacity=".8"/><ellipse cx="405" cy="100" rx="34" ry="75" fill="none" stroke="#eac587" stroke-width="2"/><path d="M330 100H480M342 66H468M342 134H468" fill="none" stroke="#eac587" stroke-width="2"/><path d="M0 235 Q85 205 160 231 T320 218 T540 216 L540 320 H0Z" fill="#35676c"/><g fill="none" stroke="#efcd91" stroke-width="5"><path d="M86 80V258M174 80V258M65 80H195V94H65ZM86 80L174 258M174 80L86 258M86 164H174"/><circle cx="130" cy="60" r="23"/></g><g fill="#d1ab73"><path d="M195 266L263 223L333 266V320H195Z"/><path d="M0 285L60 246L125 285V320H0Z"/></g><path d="M160 220Q270 110 345 102" fill="none" stroke="#f5d393" stroke-dasharray="8 10" stroke-width="4"/><circle cx="344" cy="102" r="7" fill="#f5d393"/></svg>
+        <div class="visual-bottom"><span>YOUR ROOTS · MOSELLE</span><span>YOUR VOICE · INTERNATIONAL</span></div>
+      </div>
+      <div class="xp-card">
+        <div class="xp-top"><b>⭐ <span id="xpNum">0</span> XP</b><span id="levelName">Trainee</span></div>
+        <div class="xp-bar"><div id="xpFill"></div></div>
+        <div class="badges" id="badgeShelf" aria-label="Badges"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TOOLBAR ============ -->
+<div class="toolbar" role="group" aria-label="Lesson settings">
+  <label>🔊 Accent <select id="accent" data-save><option value="en-GB">🇬🇧 British</option><option value="en-US">🇺🇸 American</option></select></label>
+  <label>🐢 Speed <select id="speed" data-save><option value="0.92">Normal</option><option value="0.72">Slow</option></select></label>
+  <label><input type="checkbox" id="french" data-save checked> 🇫🇷 French help</label>
+  <label><input type="checkbox" id="transcript" data-save checked> 📄 Transcripts</label>
+  <label>Mode <select id="mode" data-save><option value="guided">🧭 Guided (hints + models)</option><option value="exam">⏱ Exam (no help, listen once)</option></select></label>
+  <span class="tb-score"><span id="streak"></span> <span id="score">0 / 0</span></span>
+</div>
+
+<main>
+
+<!-- ============ ROUTE MAP ============ -->
+<nav class="map" aria-label="Lesson map" id="routeMap">
+  <a href="#welcome" data-sec="welcome"><i>☕</i><span>01 Warm-up</span><em></em></a>
+  <a href="#words" data-sec="words"><i>🗂</i><span>02 Words & figures</span><em></em></a>
+  <a href="#grammar" data-sec="grammar"><i>🧰</i><span>03 Grammar studio</span><em></em></a>
+  <a href="#mission1" data-sec="mission1"><i>📨</i><span>04 Busy morning</span><em></em></a>
+  <a href="#mission2" data-sec="mission2"><i>🔍</i><span>05 Detective</span><em></em></a>
+  <a href="#mission3" data-sec="mission3"><i>📞</i><span>06 The call</span><em></em></a>
+  <a href="#mission4" data-sec="mission4"><i>🧾</i><span>07 Invoice</span><em></em></a>
+  <a href="#mission5" data-sec="mission5"><i>🎤</i><span>08 Briefing</span><em></em></a>
+  <a href="#vtest" data-sec="vtest"><i>🎯</i><span>09 VTEST lab</span><em></em></a>
+  <a href="#reflect" data-sec="reflect"><i>🏁</i><span>10 Review</span><em></em></a>
+</nav>
+<p class="map-note small">Each stop fills up as you answer. Collect XP ⭐ and badges 🏅 along the way. Your work is saved automatically on this device. <span class="frhelp">FR : votre travail est enregistré automatiquement sur cet appareil.</span></p>
+
+<!-- ============ 01 WARM-UP ============ -->
+<section class="panel" id="welcome" data-section="welcome">
+  <div class="heading"><span>01</span><div><p class="eyebrow">BRIDGE FROM LESSON 02</p><h2>From describing your company to solving problems</h2><p>Last time you introduced your role and your company. Today you use that English to <b>get things done</b>: check, compare, ask, explain, recommend.</p></div></div>
+
+  <div class="journey-grid">
+    <article class="stage"><span class="step-tag">YOU ALREADY CAN</span><h3>Describe your role</h3><p>“I work as a Fleet Accountant. I check invoices and update vehicle records.”</p><button class="secondary listen" data-say="I work as a fleet accountant. I check invoices and update vehicle records.">▶ Listen</button></article>
+    <article class="stage next"><span class="step-tag">TODAY YOU WILL</span><h3>Solve a real problem</h3><p>“I’ve noticed a difference in the figures. Could you help me check the latest report?”</p><button class="secondary listen" data-say="I've noticed a difference in the figures. Could you help me check the latest report?">▶ Listen</button></article>
+  </div>
+
+  <div class="game-box">
+    <div class="game-head"><h3>⚡ Quick-fire recap · Lesson 02</h3><span class="pill">5 questions · +10 XP each</span></div>
+    <p class="small">Click the best answer. Wrong? Try again — you still earn points.</p>
+    <div id="recapQ"></div>
+  </div>
+
+  <div class="callout"><b>ℹ️ Professional context:</b> FIE is your real company, but every vehicle, invoice, supplier, amount and person in today’s missions is a <b>fictional training example</b>, not a real FIE record or procedure.</div>
+
+  <div class="response-block">
+    <h3>🎙 Start speaking</h3>
+    <p>A new colleague in Germany asks: <i>“What does a normal working day look like for you?”</i> Say or write <b>3 connected sentences</b> with <b>usually</b>, <b>first</b> and <b>then</b>.</p>
+    <textarea id="warmup" data-save data-label="Warm-up: my working day" placeholder="I usually… First, I… Then, I…"></textarea>
+    <div class="button-row"><button class="secondary" onclick="toggleModel('warmupModel')">💡 A2 & B1+ models</button><button class="secondary" onclick="speakValue('warmup')">▶ Listen to my text</button><span class="wc" data-for="warmup"></span></div>
+    <div class="recorder" data-rec="warmup"></div>
+    <div id="warmupModel" class="models" hidden><article><b>A2</b><p>I usually check invoices and vehicle information. First, I open the system. Then, I answer my colleagues’ questions.</p></article><article><b>B1+</b><p>My day usually starts with checking fleet reports and invoices. I make sure the information is accurate and I contact colleagues when something needs clarification. After that, I follow up on outstanding requests.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ 02 WORDS & FIGURES ============ -->
+<section class="panel" id="words" data-section="words">
+  <div class="heading"><span>02</span><div><p class="eyebrow">THE WORDS THAT MAKE WORK EASIER</p><h2>Vocabulary, figures & a memory game</h2><p>Learn phrases, not isolated words. Study a category, then play to fix it in your memory.</p></div></div>
+
+  <div class="formline"><label>📂 Category <select id="category" aria-label="Vocabulary category"></select></label><button onclick="listenCategory()" class="secondary">▶ Listen to this category</button></div>
+  <div id="vocabCards" class="vocab-grid"></div>
+
+  <div class="game-box">
+    <div class="game-head"><h3>🃏 Memory Match · English ↔ French</h3><span class="pill">Find the 6 pairs · +30 XP</span></div>
+    <p class="small">Uses the category selected above. Turn over two cards: an English phrase and its French meaning. Fewer moves = better!</p>
+    <div class="mem-bar"><span>Moves: <b id="memMoves">0</b></span><span>Pairs: <b id="memPairs">0</b>/6</span><button class="secondary" onclick="startMemory()">↻ New game</button></div>
+    <div id="memoryGrid" class="memory-grid"></div>
+  </div>
+
+  <div class="rule figures">
+    <h3>🔢 Figures toolkit · English vs French</h3>
+    <p>As an accountant, numbers are <b>your</b> vocabulary. Watch out: English and French use the comma and the point the <b>opposite</b> way.</p>
+    <div class="num-compare">
+      <div><span class="flag">🇫🇷</span><b>1 250,50 €</b><small>espace pour les milliers · virgule pour les décimales</small></div>
+      <div><span class="flag">🇬🇧🇺🇸</span><b>€1,250.50</b><small>comma for thousands · point for decimals · € before the number</small></div>
+    </div>
+    <div class="num-table">
+      <p><b>€420</b> → four hundred <span class="and">and</span> twenty euros <button class="mini listen" data-say="four hundred and twenty euros">▶</button></p>
+      <p><b>€1,250.50</b> → one thousand two hundred and fifty euros fifty <button class="mini listen" data-say="one thousand, two hundred and fifty euros fifty">▶</button></p>
+      <p><b>13 vs 30</b> → thir<u>TEEN</u> vs <u>THIR</u>ty — the stress tells you! <button class="mini listen" data-say="thirteen. thirty. fourteen. forty. fifteen. fifty.">▶</button></p>
+      <p><b>17/11/2026</b> → 🇬🇧 the seventeenth of November · 🇺🇸 November seventeenth (written 11/17/2026!) <button class="mini listen" data-say="the seventeenth of November, twenty twenty-six">▶</button></p>
+      <p><b>FL-204</b> → F, L, two, oh, four <small>(“oh” or “zero”)</small> <button class="mini listen" data-say="F, L, two, oh, four">▶</button></p>
+      <p><b>%</b> per cent · <b>VAT</b> TVA · <b>excl. / incl. VAT</b> HT / TTC · <b>a total of</b> un total de</p>
+    </div>
+    <p class="frhelp">FR : en anglais, <b>1,250</b> = mille deux cent cinquante (et non 1,25 !). Les Britanniques disent « and » après hundred ; les Américains le disent moins souvent.</p>
+  </div>
+
+  <div class="game-box">
+    <div class="game-head"><h3>📞 Figures Hotline · listen & type</h3><span class="pill">8 calls · +10 XP each</span></div>
+    <p class="small">Press ▶, listen, and type what you hear exactly as you would write it in the system (examples: <code>470</code>, <code>FL-204</code>, <code>1,250.50</code>). Replay as often as you like in Guided mode.</p>
+    <div id="numbersLab" class="numbers-lab"></div>
+  </div>
+
+  <div class="response-block">
+    <h3>✍ Build your own update</h3>
+    <p>Choose <b>three expressions</b> from the cards and use them in a short professional update. Connect your ideas with <b>first</b>, <b>however</b> or <b>so</b>.</p>
+    <textarea id="vocabWriting" data-save data-label="Vocabulary: my update" placeholder="First, I check… However, … So, …"></textarea>
+    <div class="button-row"><button class="secondary" onclick="speakValue('vocabWriting')">▶ Listen</button><span class="wc" data-for="vocabWriting"></span></div>
+  </div>
+</section>
+
+<!-- ============ 03 GRAMMAR STUDIO ============ -->
+<section class="panel" id="grammar" data-section="grammar">
+  <div class="heading"><span>03</span><div><p class="eyebrow">LEARN FIRST · PRACTISE SECOND · ONE RULE AT A TIME</p><h2>Your grammar studio</h2><p>Six tools for today’s missions. Open one tab, read the rule, listen to the scenarios — then practise <b>only that rule</b>. The mixed “Boss Battle” comes at the end.</p></div></div>
+
+  <div class="gtabs" role="tablist" aria-label="Grammar rules">
+    <button role="tab" data-tab="g1" class="active"><i>🔄</i>1 · Routine or now?<em></em></button>
+    <button role="tab" data-tab="g2"><i>✅</i>2 · What has changed?<em></em></button>
+    <button role="tab" data-tab="g3"><i>🙏</i>3 · Polite requests<em></em></button>
+    <button role="tab" data-tab="g4"><i>🔀</i>4 · If / when / unless<em></em></button>
+    <button role="tab" data-tab="g5"><i>🔗</i>5 · Reasons & contrast<em></em></button>
+    <button role="tab" data-tab="g6"><i>💡</i>6 · Recommendations<em></em></button>
+    <button role="tab" data-tab="boss" class="boss-tab"><i>🐉</i>Boss Battle<em></em></button>
+  </div>
+
+  <!-- RULE 1 -->
+  <article class="gpanel" id="g1" role="tabpanel">
+    <header class="g-head"><span class="g-icon">🔄</span><div><span class="step-tag">RULE 1 · PRESENT SIMPLE vs PRESENT CONTINUOUS</span><h3>Is it a routine… or is it happening now?</h3></div></header>
+    <div class="scenes">
+      <div class="scene c1"><b>📅 Routine / fact</b><p>“I <mark>check</mark> the fuel-card report <u>every Monday</u>.”</p><button class="mini listen" data-say="I check the fuel card report every Monday.">▶</button></div>
+      <div class="scene c2"><b>⏳ Happening now</b><p>“Sorry, <mark>I’m checking</mark> an invoice <u>right now</u>. Can I call you back?”</p><button class="mini listen" data-say="Sorry, I'm checking an invoice right now. Can I call you back?">▶</button></div>
+      <div class="scene c3"><b>🗓 Temporary</b><p>“<u>This week</u> <mark>I’m covering</mark> for a colleague in Germany.”</p><button class="mini listen" data-say="This week I'm covering for a colleague in Germany.">▶</button></div>
+    </div>
+    <svg class="timeline" viewBox="0 0 640 90" role="img" aria-label="Timeline: present simple repeats; present continuous surrounds now"><line x1="20" y1="45" x2="620" y2="45" stroke="#9fbfc1" stroke-width="3"/><g fill="#167a80"><circle cx="80" cy="45" r="8"/><circle cx="180" cy="45" r="8"/><circle cx="280" cy="45" r="8"/><circle cx="480" cy="45" r="8"/><circle cx="580" cy="45" r="8"/></g><rect x="335" y="30" width="110" height="30" rx="15" fill="#e6b85a" opacity=".85"/><line x1="390" y1="12" x2="390" y2="78" stroke="#163947" stroke-width="3" stroke-dasharray="4 4"/><text x="390" y="10" text-anchor="middle" font-size="13" font-weight="800" fill="#163947">NOW</text><text x="80" y="80" font-size="12" fill="#167a80" font-weight="700">every Monday… (simple)</text><text x="455" y="80" font-size="12" fill="#a8761c" font-weight="700">right now (-ing)</text></svg>
+    <div class="formula two">
+      <div class="fcol c1"><h4>Present simple</h4>
+        <p><span class="sign">+</span> I / you / we / they <b>check</b> · he / she / it <b>checks</b></p>
+        <p><span class="sign">−</span> I <b>don’t check</b> · she <b>doesn’t check</b></p>
+        <p><span class="sign">?</span> <b>Do</b> you <b>check</b>…? · <b>Does</b> she <b>check</b>…?</p>
+      </div>
+      <div class="fcol c2"><h4>Present continuous</h4>
+        <p><span class="sign">+</span> I <b>am</b> · he <b>is</b> · they <b>are</b> + <b>checking</b></p>
+        <p><span class="sign">−</span> I<b>’m not</b> · she <b>isn’t</b> · they <b>aren’t</b> checking</p>
+        <p><span class="sign">?</span> <b>Are</b> you checking…? · <b>Is</b> she checking…?</p>
+      </div>
+    </div>
+    <div class="keys"><span class="k c1">usually</span><span class="k c1">always</span><span class="k c1">every day / month</span><span class="k c1">on Mondays</span><span class="k c1">never</span><span class="k c2">now</span><span class="k c2">right now</span><span class="k c2">at the moment</span><span class="k c2">today</span><span class="k c2">this week</span><span class="k c2">currently</span></div>
+    <div class="traps">
+      <p>❌ She check the invoices. → ✅ She check<b>s</b> the invoices.</p>
+      <p>❌ Does she checks…? → ✅ Does she <b>check</b>…? <small>(the -s goes on “does”)</small></p>
+      <p>❌ I am knowing the answer. → ✅ I <b>know</b> the answer. <small>State verbs (know, need, want, understand, agree, mean) → simple only.</small></p>
+    </div>
+    <p class="frhelp">FR : habitude / vérité générale = présent simple. Action en cours ou temporaire = <b>be + verbe-ing</b>. Le français n’a qu’un présent ; l’anglais en a deux.</p>
+    <div class="practice"><h4>🎯 Practise rule 1 only</h4><div id="g1Q"></div>
+      <div class="sort-wrap"><h4>🧺 Sort game · which tense do these keywords call for?</h4><div id="g1Sort"></div></div></div>
+  </article>
+
+  <!-- RULE 2 -->
+  <article class="gpanel" id="g2" role="tabpanel" hidden>
+    <header class="g-head"><span class="g-icon">✅</span><div><span class="step-tag">RULE 2 · PRESENT PERFECT vs PAST SIMPLE</span><h3>A result that matters now… or a finished moment?</h3></div></header>
+    <div class="scenes">
+      <div class="scene c1"><b>⭐ Result now</b><p>“<mark>I’ve found</mark> a difference — look at this!”</p><button class="mini listen" data-say="I've found a difference. Look at this!">▶</button></div>
+      <div class="scene c1"><b>⏰ just / already / yet</b><p>“The supplier <mark>has just replied</mark>. <mark>Have</mark> you <mark>read</mark> it <u>yet</u>?”</p><button class="mini listen" data-say="The supplier has just replied. Have you read it yet?">▶</button></div>
+      <div class="scene c2"><b>📅 Finished time → past simple</b><p>“I <mark>sent</mark> the report <u>yesterday</u>.”</p><button class="mini listen" data-say="I sent the report yesterday.">▶</button></div>
+    </div>
+    <svg class="timeline" viewBox="0 0 640 90" role="img" aria-label="Timeline: present perfect connects past to now; past simple is a finished point"><line x1="20" y1="45" x2="620" y2="45" stroke="#9fbfc1" stroke-width="3"/><line x1="470" y1="12" x2="470" y2="78" stroke="#163947" stroke-width="3" stroke-dasharray="4 4"/><text x="470" y="10" text-anchor="middle" font-size="13" font-weight="800" fill="#163947">NOW</text><circle cx="120" cy="45" r="9" fill="#a8761c"/><text x="120" y="80" text-anchor="middle" font-size="12" fill="#a8761c" font-weight="700">yesterday = finished (past simple)</text><path d="M300 45 Q385 0 462 40" fill="none" stroke="#167a80" stroke-width="4" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#167a80"/></marker></defs><circle cx="300" cy="45" r="8" fill="#167a80"/><text x="385" y="80" text-anchor="middle" font-size="12" fill="#167a80" font-weight="700">done → result now (have + participle)</text><text x="520" y="50" font-size="20">⭐</text></svg>
+    <div class="formula two">
+      <div class="fcol c1"><h4>Present perfect · have/has + past participle</h4>
+        <p><span class="sign">+</span> I / we / they <b>have (’ve) sent</b> · she <b>has (’s) sent</b></p>
+        <p><span class="sign">−</span> I <b>haven’t received</b> it yet · he <b>hasn’t replied</b></p>
+        <p><span class="sign">?</span> <b>Have</b> you <b>checked</b> it? · <b>Has</b> she <b>paid</b>?</p>
+      </div>
+      <div class="fcol c2"><h4>Past simple · finished time</h4>
+        <p><span class="sign">+</span> I <b>sent</b> it yesterday · we <b>checked</b> it last week</p>
+        <p><span class="sign">−</span> I <b>didn’t send</b> it on Monday</p>
+        <p><span class="sign">?</span> <b>Did</b> you <b>send</b> it this morning?</p>
+      </div>
+    </div>
+    <div class="keys"><span class="k c1">already</span><span class="k c1">just</span><span class="k c1">yet</span><span class="k c1">ever / never</span><span class="k c1">since Monday</span><span class="k c1">for two weeks</span><span class="k c1">so far</span><span class="k c2">yesterday</span><span class="k c2">last week</span><span class="k c2">two days ago</span><span class="k c2">in 2024</span><span class="k c2">on 17 November</span></div>
+    <div class="irregular"><b>Irregular verbs you need today:</b>
+      <span>send → sent → <b>sent</b></span><span>find → found → <b>found</b></span><span>pay → paid → <b>paid</b></span><span>do → did → <b>done</b></span><span>see → saw → <b>seen</b></span><span>write → wrote → <b>written</b></span><span>get → got → <b>got</b> (🇺🇸 gotten)</span><span>speak → spoke → <b>spoken</b></span>
+      <button class="mini listen" data-say="send, sent, sent. find, found, found. pay, paid, paid. do, did, done. see, saw, seen. write, wrote, written. get, got, got. speak, spoke, spoken.">▶</button></div>
+    <div class="traps">
+      <p>❌ I have sent it yesterday. → ✅ I <b>sent</b> it yesterday. <small>(finished time = past simple)</small></p>
+      <p>❌ She have received… → ✅ She <b>has</b> received…</p>
+      <p>❌ I work here since 2019. → ✅ I<b>’ve worked</b> here <b>since</b> 2019. <small>(depuis = present perfect)</small></p>
+    </div>
+    <p class="frhelp">FR : « J’ai envoyé hier » → <b>I sent it yesterday</b> (pas de present perfect avec une date terminée). « Je travaille ici depuis 2019 » → <b>I’ve worked here since 2019</b>.</p>
+    <div class="practice"><h4>🎯 Practise rule 2 only</h4><div id="g2Q"></div>
+      <div class="sort-wrap"><h4>🧺 Sort game · present perfect or past simple?</h4><div id="g2Sort"></div></div></div>
+  </article>
+
+  <!-- RULE 3 -->
+  <article class="gpanel" id="g3" role="tabpanel" hidden>
+    <header class="g-head"><span class="g-icon">🙏</span><div><span class="step-tag">RULE 3 · POLITE REQUESTS</span><h3>Ask without sounding abrupt</h3></div></header>
+    <div class="ladder">
+      <div class="rung r0"><span>😬 Too direct</span><p>Send me the report.</p></div>
+      <div class="rung r1"><span>🙂 OK (friendly)</span><p>Can you send me the report?</p></div>
+      <div class="rung r2"><span>😊 Professional</span><p><b>Could you</b> send me the report, please?</p></div>
+      <div class="rung r3"><span>🤝 Very polite</span><p><b>Would you mind</b> send<b>ing</b> me the report?</p></div>
+      <div class="rung r4"><span>🎩 Extra soft</span><p><b>I was wondering if you could</b> send me the report.</p></div>
+      <button class="mini listen" data-say="Send me the report. Can you send me the report? Could you send me the report, please? Would you mind sending me the report? I was wondering if you could send me the report.">▶ Hear the ladder</button>
+    </div>
+    <div class="formula three">
+      <div class="fcol c1"><h4>Could you + <u>base verb</u>?</h4><p>Could you <b>confirm</b> the amount?</p><p>Could you <b>resend</b> the file?</p></div>
+      <div class="fcol c2"><h4>Would you mind + <u>verb-ing</u>?</h4><p>Would you mind <b>checking</b> it?</p><p>Would you mind <b>calling</b> me back?</p></div>
+      <div class="fcol c3"><h4>Could you tell me + <u>statement order</u>?</h4><p>Could you tell me <b>when the file was sent</b>?</p><p>Do you know <b>where the invoice is</b>?</p></div>
+    </div>
+    <div class="scenes">
+      <div class="scene c2"><b>⚠️ Careful with the answer!</b><p>“Would you mind checking it?” — “<mark>Not at all.</mark>” = <b>Yes, I’ll do it</b> (literally: it doesn’t bother me).</p><button class="mini listen" data-say="Would you mind checking it? Not at all, I'll do it now.">▶</button></div>
+      <div class="scene c3"><b>🚫 Saying no politely</b><p>“<mark>I’m afraid I can’t</mark> confirm the amount yet.”</p><button class="mini listen" data-say="I'm afraid I can't confirm the amount yet.">▶</button></div>
+    </div>
+    <div class="traps">
+      <p>❌ Could you <s>to</s> send…? → ✅ Could you <b>send</b>…?</p>
+      <p>❌ Would you mind <s>to check</s>…? → ✅ Would you mind <b>checking</b>…?</p>
+      <p>❌ Could you tell me where <s>is the file</s>? → ✅ Could you tell me where <b>the file is</b>?</p>
+    </div>
+    <p class="frhelp">FR : Could you… ? = Pourriez-vous… ? · Would you mind -ing… ? = Cela vous dérangerait-il de… ? → répondre <b>Not at all</b> pour dire « oui, bien sûr ».</p>
+    <div class="practice"><h4>🎯 Practise rule 3 only</h4><div id="g3Q"></div>
+      <div class="sort-wrap"><h4>🌡 Tone meter · professional or too direct?</h4><div id="g3Sort"></div></div></div>
+  </article>
+
+  <!-- RULE 4 -->
+  <article class="gpanel" id="g4" role="tabpanel" hidden>
+    <header class="g-head"><span class="g-icon">🔀</span><div><span class="step-tag">RULE 4 · IF / WHEN / UNLESS (FIRST CONDITIONAL)</span><h3>Explain the next action</h3></div></header>
+    <div class="flow">
+      <div class="fbox c1"><small>CONDITION</small><b>If + present</b><p>If the file <mark>arrives</mark> today,</p></div>
+      <div class="farrow">➜</div>
+      <div class="fbox c2"><small>RESULT</small><b>will + base verb</b><p><mark>I’ll check</mark> it this afternoon.</p></div>
+      <button class="mini listen" data-say="If the file arrives today, I'll check it this afternoon.">▶</button>
+    </div>
+    <div class="scenes">
+      <div class="scene c1"><b>❓ if = maybe</b><p>“<mark>If</mark> the amount is wrong, I’ll contact the supplier.”</p><button class="mini listen" data-say="If the amount is wrong, I'll contact the supplier.">▶</button></div>
+      <div class="scene c2"><b>📆 when = sure, it will happen</b><p>“<mark>When</mark> the corrected invoice arrives, I’ll approve it.”</p><button class="mini listen" data-say="When the corrected invoice arrives, I'll approve it.">▶</button></div>
+      <div class="scene c3"><b>🚧 unless = if… not</b><p>“We won’t pay <mark>unless</mark> the supplier corrects the invoice.”</p><button class="mini listen" data-say="We won't pay unless the supplier corrects the invoice.">▶</button></div>
+    </div>
+    <div class="formula three">
+      <div class="fcol c1"><h4><span class="sign">+</span> Positive</h4><p>If it <b>arrives</b>, I<b>’ll review</b> it.</p></div>
+      <div class="fcol c2"><h4><span class="sign">−</span> Negative</h4><p>If we <b>don’t receive</b> it, we <b>won’t close</b> the case.</p></div>
+      <div class="fcol c3"><h4><span class="sign">?</span> Question</h4><p>What <b>will</b> you <b>do</b> if it <b>happens</b> again?</p></div>
+    </div>
+    <div class="traps">
+      <p>❌ If the file <s>will arrive</s>… → ✅ If the file <b>arrives</b>… <small>(no “will” after if / when / unless)</small></p>
+      <p>❌ Unless we <s>don’t</s> receive it… → ✅ Unless we <b>receive</b> it… <small>(unless is already negative)</small></p>
+      <p>💡 The comma: <b>If …, result.</b> — but <b>Result if …</b> (no comma).</p>
+    </div>
+    <p class="frhelp">FR : comme en français, pas de futur après « si » : <b>If it arrives</b> = S’il arrive. Attention : « Quand il arrivera » → <b>When it arrives</b> (présent en anglais !).</p>
+    <div class="practice"><h4>🎯 Practise rule 4 only</h4><div id="g4Q"></div>
+      <div class="sort-wrap"><h4>🧺 Sort game · if, when or unless?</h4><div id="g4Sort"></div></div></div>
+  </article>
+
+  <!-- RULE 5 -->
+  <article class="gpanel" id="g5" role="tabpanel" hidden>
+    <header class="g-head"><span class="g-icon">🔗</span><div><span class="step-tag">RULE 5 · REASONS, RESULTS & CONTRAST</span><h3>Connect a clear explanation</h3></div></header>
+    <div class="connectors">
+      <div class="conn c1"><b>because</b><small>+ subject + verb</small><p>I called <b>because</b> <u>the invoice was unclear</u>.</p></div>
+      <div class="conn c1"><b>because of</b><small>+ noun</small><p>There was a delay <b>because of</b> <u>a missing reference</u>.</p></div>
+      <div class="conn c2"><b>so / therefore</b><small>result</small><p>The fee was wrong, <b>so</b> we waited. / <b>Therefore</b>, we waited.</p></div>
+      <div class="conn c3"><b>although</b><small>+ subject + verb</small><p><b>Although</b> <u>the total looks correct</u>, I’d like to check it.</p></div>
+      <div class="conn c3"><b>however</b><small>new sentence + comma</small><p>The total looks correct. <b>However,</b> the fee is unusual.</p></div>
+      <div class="conn c3"><b>whereas</b><small>compare two facts</small><p>The system shows €420, <b>whereas</b> the invoice shows €470.</p></div>
+      <button class="mini listen" data-say="I called because the invoice was unclear. There was a delay because of a missing reference. The fee was wrong, so we waited. Although the total looks correct, I'd like to check it. The total looks correct. However, the fee is unusual. The system shows four hundred and twenty euros, whereas the invoice shows four hundred and seventy.">▶ Listen to all</button>
+    </div>
+    <div class="legend"><span class="k c1">🟦 reason</span><span class="k c2">🟨 result</span><span class="k c3">🟪 contrast</span></div>
+    <div class="traps">
+      <p>❌ because of <s>the amount was wrong</s> → ✅ because <b>the amount was wrong</b> / because of <b>the wrong amount</b></p>
+      <p>❌ Although the total is correct, <s>but</s> I’ll check. → ✅ Although the total is correct, I’ll check. <small>(never although + but)</small></p>
+      <p>❌ The total is correct however I’ll check. → ✅ The total is correct. <b>However,</b> I’ll check.</p>
+    </div>
+    <p class="frhelp">FR : because = parce que · because of = à cause de · so / therefore = donc · although = bien que · however = cependant · whereas = alors que.</p>
+    <div class="practice"><h4>🎯 Practise rule 5 only</h4><div id="g5Q"></div>
+      <div class="sort-wrap"><h4>🧺 Sort game · reason, result or contrast?</h4><div id="g5Sort"></div></div></div>
+  </article>
+
+  <!-- RULE 6 -->
+  <article class="gpanel" id="g6" role="tabpanel" hidden>
+    <header class="g-head"><span class="g-icon">💡</span><div><span class="step-tag">RULE 6 · GENTLE RECOMMENDATIONS</span><h3>Suggest a solution</h3></div></header>
+    <div class="meter">
+      <div class="mstep m1"><b>might</b><small>a possibility</small><p>The supplier <b>might</b> call back today.</p></div>
+      <div class="mstep m2"><b>could</b><small>an option</small><p>We <b>could</b> compare both reports.</p></div>
+      <div class="mstep m3"><b>should</b><small>my advice</small><p>We <b>should</b> check the reference.</p></div>
+      <div class="mstep m4"><b>must / have to</b><small>an obligation</small><p>We <b>have to</b> close the month by Friday.</p></div>
+      <button class="mini listen" data-say="The supplier might call back today. We could compare both reports. We should check the reference. We have to close the month by Friday.">▶</button>
+    </div>
+    <div class="formula three">
+      <div class="fcol c1"><h4>should / could / might + <u>base verb</u></h4><p>We <b>should wait</b>. · We <b>shouldn’t approve</b> it yet.</p><p><span class="sign">?</span> <b>Should</b> we <b>call</b> them?</p></div>
+      <div class="fcol c2"><h4>Why don’t we + <u>base verb</u>?</h4><p><b>Why don’t we contact</b> the supplier?</p><p>How about <b>contacting</b> them? <small>(+ -ing)</small></p></div>
+      <div class="fcol c3"><h4>I recommend / suggest…</h4><p>I recommend <b>waiting</b>. <small>(+ -ing)</small></p><p>I suggest (that) we <b>wait</b>.</p></div>
+    </div>
+    <div class="traps">
+      <p>❌ We should <s>to</s> check. → ✅ We should <b>check</b>.</p>
+      <p>❌ I suggest <s>to wait</s>. → ✅ I suggest <b>waiting</b>. / I suggest <b>that we wait</b>.</p>
+      <p>❌ Why <s>not we</s> check? → ✅ <b>Why don’t we</b> check? / <b>Why not</b> check?</p>
+    </div>
+    <p class="frhelp">FR : might = il se peut que · could = on pourrait · should = on devrait · have to = on doit. « Je suggère de… » → <b>I suggest + -ing</b> (jamais « to »).</p>
+    <div class="practice"><h4>🎯 Practise rule 6 only</h4><div id="g6Q"></div>
+      <div class="sort-wrap"><h4>🧺 Sort game · possibility, option, advice?</h4><div id="g6Sort"></div></div></div>
+  </article>
+
+  <!-- BOSS -->
+  <article class="gpanel" id="boss" role="tabpanel" hidden>
+    <header class="g-head"><span class="g-icon">🐉</span><div><span class="step-tag">ALL 6 RULES · MIXED</span><h3>Boss Battle · beat the Invoice Dragon</h3></div></header>
+    <p>12 mixed questions, one at a time. You have <b>3 lives ❤️</b>. Every correct answer hits the dragon. Lose all your lives? Just try again — the questions change order.</p>
+    <div id="bossGame" class="boss"></div>
+  </article>
+</section>
+
+<!-- ============ MISSION 1 ============ -->
+<section class="panel" id="mission1" data-section="mission1">
+  <div class="heading"><span>04</span><div><p class="eyebrow">MISSION 01 · 09:00 · READING + WRITING</p><h2>📨 A busy morning at FIE</h2><p>Read your message, decide what is urgent and send a clear update.</p></div></div>
+  <div class="mission-steps"><span>1 · Understand</span><span>2 · Check</span><span>3 · Write</span><span>Tools: rules 1 · 2 · 4</span></div>
+  <div class="mail"><span class="mail-top">INTERNAL MESSAGE · FICTIONAL TRAINING SCENARIO</span><b>Subject: This morning’s priorities</b><p>Good morning,</p><p>Could you check the updated fleet report before 11:00? A colleague in Germany has asked about vehicle reference FL-204. We also need to confirm whether last week’s invoice has been received. Please send a short update when you have checked the information.</p><p>Thanks,<br>International Operations Team</p></div>
+  <div class="button-row"><button class="secondary listen" data-say="Good morning. Could you check the updated fleet report before eleven? A colleague in Germany has asked about vehicle reference F L two oh four. We also need to confirm whether last week's invoice has been received. Please send a short update when you have checked the information.">▶ Listen to message</button></div>
+  <p class="frhelp">FR : trois actions — contrôler un rapport, vérifier une référence véhicule, confirmer la réception d’une facture.</p>
+  <div class="grammar-spot"><b>🔎 Grammar spotting:</b> find <i>Could you check</i> (rule 3), <i>has asked</i> / <i>has been received</i> (rule 2) and <i>when you have checked</i> (rule 4 — no “will” after when!).</div>
+  <div id="morningQ"></div>
+  <div class="response-block">
+    <h3>✍ Write your update · 3–5 sentences</h3>
+    <p>Use <b>First</b>, <b>Then</b>, <b>Finally</b> and at least one present perfect (<i>I’ve already…</i>).</p>
+    <textarea id="morningAnswer" data-save data-label="Mission 1: my update" placeholder="Good morning. First, I’ll…"></textarea>
+    <div class="button-row"><button class="secondary" onclick="showHintText('morningHint')">💡 Hint</button><button class="secondary" onclick="toggleModel('morningModels')">📝 A2 & B1+ models</button><button class="secondary" onclick="speakValue('morningAnswer')">▶ Listen</button><span class="wc" data-for="morningAnswer"></span></div>
+    <p class="frhelp hint" id="morningHint" hidden>Structure : Thanks for your message → First, I’ll… → I’ve already… → I’ll update you before 11:00.</p>
+    <div class="models" id="morningModels" hidden><article><b>A2</b><p>Good morning. First, I will check the fleet report. Then, I will check vehicle FL-204. I have found last week’s invoice, but I need to confirm it. I will send an update before 11:00.</p></article><article><b>B1+</b><p>Good morning, and thanks for your message. First, I’ll review the updated fleet report and verify vehicle reference FL-204 with the relevant team. I’ve already located last week’s invoice, but I still need to confirm its status. Finally, I’ll send you a complete update before 11:00.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ MISSION 2 ============ -->
+<section class="panel" id="mission2" data-section="mission2">
+  <div class="heading"><span>05</span><div><p class="eyebrow">MISSION 02 · 10:15 · DETECTIVE WORK</p><h2>🔍 Spot the discrepancy</h2><p>Two records should match — but they don’t. Find the differences, then explain them <b>without accusing anyone</b>.</p></div></div>
+
+  <div class="game-box detective">
+    <div class="game-head"><h3>🕵️ Detective game · practice file FL-317</h3><span class="pill">Find 4 differences · +40 XP</span></div>
+    <p class="small">Warm-up file (different vehicle). Click the lines on the <b>supplier invoice</b> that do not match your system. Each time you find one, a model sentence appears — read it aloud!</p>
+    <div class="det-grid">
+      <div class="det-doc"><span class="doc-tag">🖥 YOUR SYSTEM · FIE</span><div id="detA"></div></div>
+      <div class="det-doc invoice"><span class="doc-tag">🧾 SUPPLIER INVOICE · LeaseCo (fictional)</span><div id="detB"></div></div>
+    </div>
+    <p class="det-status">Found: <b id="detFound">0</b> / 4 · Wrong clicks: <b id="detWrong">0</b></p>
+    <div id="detSentences" class="det-sentences"></div>
+  </div>
+
+  <h3 class="mt">Now the real case · vehicle FL-204</h3>
+  <div class="comparison"><div class="data-card"><span>SYSTEM A · TRAINING DATA</span><h3>Vehicle FL-204</h3><p>Monthly lease amount</p><strong>€420</strong><small>Last updated: 16 November</small></div><div class="vs">VS</div><div class="data-card alert"><span>SUPPLIER INVOICE · TRAINING DATA</span><h3>Vehicle FL-204</h3><p>Monthly lease amount</p><strong>€470</strong><small>Invoice received: 17 November</small></div></div>
+  <div class="rule"><h3>🗣 Neutral and professional phrases</h3><p>“I’ve noticed a <b>discrepancy between</b> the system and the invoice.”</p><p>“The system <b>shows</b> €420, <b>whereas</b> the invoice <b>lists</b> €470.”</p><p>“Could you <b>confirm which amount is correct</b>?”</p><p class="frhelp">FR : un écart entre / alors que / confirmer quel montant est correct. « Discrepancy » ne sous-entend aucune faute intentionnelle.</p><button class="secondary listen" data-say="I've noticed a discrepancy between the system and the invoice. The system shows four hundred and twenty euros, whereas the invoice lists four hundred and seventy euros. Could you confirm which amount is correct?">▶ Listen</button></div>
+  <div id="discrepancyQ"></div>
+  <div class="response-block">
+    <h3>🎙 Explain the discrepancy</h3>
+    <p>Describe → compare the two figures → ask a polite question. Start with “I’ve noticed…”</p>
+    <textarea id="discrepancyAnswer" data-save data-label="Mission 2: the discrepancy" placeholder="I’ve noticed… The system shows… whereas… Could you…?"></textarea>
+    <div class="button-row"><button class="secondary" onclick="showHintText('discrepancyHint')">💡 Hint</button><button class="secondary" onclick="toggleModel('discrepancyModels')">📝 A2 & B1+ models</button><button class="secondary" onclick="speakValue('discrepancyAnswer')">▶ Listen</button><span class="wc" data-for="discrepancyAnswer"></span></div>
+    <div class="recorder" data-rec="discrepancy"></div>
+    <p id="discrepancyHint" class="frhelp hint" hidden>Comparez : « The system shows X, whereas the invoice shows Y. » Terminez par une demande polie (Could you…?).</p>
+    <div class="models" id="discrepancyModels" hidden><article><b>A2</b><p>There is a difference. The system says €420, but the invoice says €470. Could you check the amount, please?</p></article><article><b>B1+</b><p>I’ve noticed a €50 discrepancy between our system and the supplier’s invoice for vehicle FL-204. Our records show €420, whereas the invoice lists €470. Could you please verify the amount and let me know which figure is correct?</p></article></div>
+  </div>
+</section>
+
+<!-- ============ MISSION 3 ============ -->
+<section class="panel" id="mission3" data-section="mission3">
+  <div class="heading"><span>06</span><div><p class="eyebrow">MISSION 03 · 11:00 · LISTENING + SPEAKING</p><h2>📞 An international call</h2><p>Listen to a colleague, clarify the details and keep the conversation moving.</p></div></div>
+  <div class="audio-stage"><div><span class="step-tag">LISTENING · NO AUTOPLAY</span><h3>A call from the international team</h3><p>Read the 3 questions below <b>first</b> (that’s the VTEST strategy!), then play the call. Two different voices: the colleague and you. In Exam mode you can listen only once.</p></div><div class="button-row"><button onclick="playListening()">▶ Play the call</button><button class="secondary" onclick="stopSpeech()">■ Stop</button><span id="playStatus" role="status"></span></div></div>
+  <div class="transcript" id="callTranscript"><b>Transcript</b><p><b>Colleague:</b> Hi, I’m calling about vehicle FL-204. Have you had a chance to check the invoice?</p><p><b>You:</b> Yes, I’ve checked it. There seems to be a difference between the invoice and the system.</p><p><b>Colleague:</b> I see. Could you email me the reference number and the two amounts?</p><p><b>You:</b> Of course. I’ll send the details this afternoon. Could you confirm the correct amount with the supplier?</p><p><b>Colleague:</b> Yes, I’ll get back to you tomorrow morning.</p></div>
+  <div id="listeningQ"></div>
+
+  <div class="rule"><h3>🛟 Keep a call alive</h3><div class="lifebuoys">
+    <p><b>Check understanding:</b> “So, if I understand correctly, …” <button class="mini listen" data-say="So, if I understand correctly, you need the two amounts by this afternoon.">▶</button></p>
+    <p><b>Ask for repetition:</b> “Sorry, could you repeat the reference number, please?” <button class="mini listen" data-say="Sorry, could you repeat the reference number, please?">▶</button></p>
+    <p><b>Ask for spelling:</b> “Could you spell that for me?” <button class="mini listen" data-say="Could you spell that for me, please?">▶</button></p>
+    <p><b>Buy time:</b> “Just a moment, I’m opening the file.” <button class="mini listen" data-say="Just a moment, I'm opening the file.">▶</button></p>
+    <p><b>Confirm next steps:</b> “Just to confirm, I’ll email the details today and you’ll reply tomorrow.” <button class="mini listen" data-say="Just to confirm, I'll email the details today, and you'll reply tomorrow.">▶</button></p>
+    <p><b>Close politely:</b> “Thanks for your help. Speak to you soon.” <button class="mini listen" data-say="Thanks for your help. Speak to you soon.">▶</button></p>
+  </div><p class="frhelp">FR : Si je comprends bien / pourriez-vous répéter / pourriez-vous épeler / un instant / pour confirmer / merci pour votre aide.</p></div>
+
+  <div class="game-box">
+    <div class="game-head"><h3>💬 Quick Reply game · what do you say next?</h3><span class="pill">8 rounds · VTEST Speaking part 1 style</span></div>
+    <p class="small">Listen to what the colleague says (▶), then click the best reply. In VTEST this task is called <b>“rejoinders”</b>.</p>
+    <div id="rejoinderQ"></div>
+  </div>
+
+  <div class="response-block">
+    <h3>🎭 Role-play · you lead the call</h3>
+    <p>Your colleague says: <i>“I’m not sure which record is correct.”</i> Reply in 4 steps: <b>acknowledge → explain → request → confirm</b>.</p>
+    <textarea id="callAnswer" data-save data-label="Mission 3: role-play" placeholder="I understand. The system shows… Could you…? Just to confirm…"></textarea>
+    <div class="button-row"><button class="secondary" onclick="showHintText('callHint')">💡 Hint</button><button class="secondary" onclick="toggleModel('callModels')">📝 A2 & B1+ models</button><button class="secondary" onclick="speakValue('callAnswer')">▶ Listen</button></div>
+    <div class="recorder" data-rec="call"></div>
+    <p id="callHint" class="frhelp hint" hidden>Essayez : « I understand. According to our system, … Could you check…? Just to confirm, …»</p>
+    <div class="models" id="callModels" hidden><article><b>A2</b><p>I understand. Our system says €420 and the invoice says €470. Could you ask the supplier? I will send you an email today.</p></article><article><b>B1+</b><p>I understand, thanks for checking. According to our system, the amount is €420, whereas the invoice shows €470. Would you mind confirming the correct figure with the supplier? Just to confirm, I’ll email you both references today, and we’ll follow up tomorrow morning.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ MISSION 4 ============ -->
+<section class="panel" id="mission4" data-section="mission4">
+  <div class="heading"><span>07</span><div><p class="eyebrow">MISSION 04 · 14:00 · READING + EMAIL</p><h2>🧾 Investigate an invoice</h2><p>Read a short update, understand what has happened and choose the next action.</p></div></div>
+  <div class="mail"><span class="mail-top">SUPPLIER UPDATE · FICTIONAL TRAINING SCENARIO</span><b>Subject: Re: FL-204 – monthly amount</b><p>Hello,</p><p>Thank you for your question. We have reviewed the invoice. The original lease amount was €420, but an additional €50 service fee was included this month. The supplier has confirmed that the fee was applied in error and will issue a corrected invoice tomorrow. Please do not approve the current invoice yet.</p><p>Kind regards,<br>Accounts Support</p></div>
+  <button class="secondary listen" data-say="Thank you for your question. We have reviewed the invoice. The original lease amount was four hundred and twenty euros, but an additional fifty euro service fee was included this month. The supplier has confirmed that the fee was applied in error and will issue a corrected invoice tomorrow. Please do not approve the current invoice yet.">▶ Listen</button>
+  <div class="game-box">
+    <div class="game-head"><h3>🧩 Read for action · WHO / WHAT / WHY / WHEN / NEXT</h3><span class="pill">+20 XP</span></div>
+    <p class="small">Don’t translate everything. Put each fact in the right box (click a card, then a box — or drag it).</p>
+    <div id="m4Sort"></div>
+  </div>
+  <div id="readingQ"></div>
+  <div class="response-block">
+    <h3>✍ Write a short professional email</h3>
+    <p>Reply to your colleague: explain the <b>cause</b>, say what <b>has been confirmed</b> and <b>recommend</b> the next step.</p>
+    <textarea id="invoiceAnswer" data-save data-label="Mission 4: my email" placeholder="Subject: Update on FL-204&#10;Hello,&#10;I’ve received confirmation that…"></textarea>
+    <div class="button-row"><button class="secondary" onclick="showHintText('invoiceHint')">💡 Hint</button><button class="secondary" onclick="toggleModel('invoiceModels')">📝 A2 & B1+ email models</button><button class="secondary" onclick="speakValue('invoiceAnswer')">▶ Listen</button><span class="wc" data-for="invoiceAnswer"></span></div>
+    <p id="invoiceHint" class="frhelp hint" hidden>Plan : cause → résultat confirmé → recommandation → formule de politesse. Utilisez « because », « has confirmed » et « should ».</p>
+    <div id="invoiceModels" class="models" hidden><article><b>A2</b><p>Subject: Invoice FL-204<br>Hello,<br>The supplier has checked the invoice. The extra €50 fee was a mistake. They will send a new invoice tomorrow. We should wait before we approve it.<br>Best regards</p></article><article><b>B1+</b><p>Subject: Update – invoice FL-204<br>Hello,<br>I’ve received confirmation that the additional €50 service fee was applied in error. The supplier has reviewed the case and will issue a corrected invoice tomorrow. We should therefore hold the current invoice until the revised document arrives. When it arrives, I’ll check the new amount and keep you updated.<br>Kind regards</p></article></div>
+  </div>
+</section>
+
+<!-- ============ MISSION 5 ============ -->
+<section class="panel" id="mission5" data-section="mission5">
+  <div class="heading"><span>08</span><div><p class="eyebrow">MISSION 05 · 16:30 · SPEAKING</p><h2>🎤 Present your solution</h2><p>Turn facts into a confident short update. This is where grammar and communication work together.</p></div></div>
+  <div class="steps-layout"><article class="mini-step"><span>1</span><h3>Situation</h3><p>“We noticed a difference between the two figures.”</p></article><article class="mini-step"><span>2</span><h3>Reason</h3><p>“This happened because an extra fee was applied.”</p></article><article class="mini-step"><span>3</span><h3>Action</h3><p>“The supplier has confirmed the error.”</p></article><article class="mini-step"><span>4</span><h3>Next step</h3><p>“We’ll review the corrected invoice tomorrow.”</p></article></div>
+  <div class="rule"><h3>⬆️ Upgrade a basic sentence</h3><p><span class="lvl">A2</span> The invoice is wrong. We will wait.</p><p><span class="lvl">B1</span> There is an incorrect fee on the invoice, <b>so</b> we will wait for a new one.</p><p><span class="lvl">B1+</span> <b>Although</b> the invoice looked correct at first, the supplier <b>has confirmed</b> that an extra fee was applied in error. We’ll review the corrected invoice <b>before approving</b> the payment.</p><p class="frhelp">FR : on ajoute un contraste (although), un résultat présent (has confirmed) et l’étape suivante (before + -ing).</p><button class="secondary listen" data-say="Although the invoice looked correct at first, the supplier has confirmed that an extra fee was applied in error. We'll review the corrected invoice before approving the payment.">▶ Listen to B1+</button></div>
+  <div class="game-box"><div class="game-head"><h3>🧱 Build it · put the briefing in order</h3><span class="pill">+20 XP</span></div><p class="small">Click the sentences in the right order to build a logical 4-step briefing.</p><div id="seqQ"></div></div>
+  <div class="game-box"><div class="game-head"><h3>🔤 Word order · sentence builder</h3><span class="pill">3 sentences</span></div><div id="orderQ"></div></div>
+  <div class="response-block">
+    <h3>🎙 Final mission · your 60-second briefing</h3>
+    <p>Situation → evidence → solution → next step. Use <b>two connectors</b> and <b>one polite recommendation</b>. Start the 60-second timer and record yourself — try once <b>without reading</b>.</p>
+    <textarea id="briefingAnswer" data-save data-label="Mission 5: my 60-second briefing" placeholder="I’d like to give you a quick update… First, we noticed… However… I suggest…"></textarea>
+    <div class="button-row"><button class="secondary" onclick="showHintText('briefingHint')">💡 Hint</button><button class="secondary" onclick="toggleModel('briefingModels')">📝 A2 & B1+ models</button><button class="secondary" onclick="speakValue('briefingAnswer')">▶ Listen</button><span class="wc" data-for="briefingAnswer"></span></div>
+    <div class="ptimer" data-prep="30" data-speak="60"></div>
+    <div class="recorder" data-rec="briefing"></div>
+    <p id="briefingHint" class="frhelp hint" hidden>PREP : Point (le problème) → Reason (la preuve) → Example (les chiffres) → Plan (l’action suivante).</p>
+    <div class="models" id="briefingModels" hidden><article><b>A2</b><p>We found a problem with an invoice. Our system says €420, but the invoice says €470. The supplier has confirmed a mistake. We should wait for the new invoice tomorrow.</p></article><article><b>B1+</b><p>I’d like to give you a quick update on vehicle FL-204. First, we identified a €50 discrepancy between our records and the invoice. After checking with the supplier, we learned that a service fee was applied in error. Although the issue has now been clarified, we shouldn’t approve the current invoice. I recommend waiting for the corrected version tomorrow and checking the figures again before we proceed.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ VTEST LAB ============ -->
+<section class="panel" id="vtest" data-section="vtest">
+  <div class="heading"><span>09</span><div><p class="eyebrow">VTEST GENERAL ENGLISH · TRAINING LAB</p><h2>🎯 Exam lab · the 4 skills, VTEST-style</h2><p>Built on the official VTEST structure: <b>Listening → Reading → Writing → Speaking</b>. Switch the toolbar to <b>⏱ Exam mode</b> for the real feeling: audio plays once, no hints.</p></div></div>
+  <div class="callout"><b>ℹ️ Honest note:</b> these are SpeakEasy training tasks that copy the VTEST <b>task types</b>; they are not official VTEST questions. The real test is adaptive (it gets harder as you succeed), and wrong answers cost nothing — <b>always answer, guessing is better than a blank</b>. <a href="https://www.vtest.com/products/vtest-general-english/" target="_blank" rel="noopener">Official VTEST information ↗</a></div>
+
+  <div class="vtabs" role="tablist">
+    <button data-vtab="vL" class="active">🎧 Listening</button><button data-vtab="vR">📖 Reading</button><button data-vtab="vW">✍ Writing</button><button data-vtab="vS">🎙 Speaking</button><button data-vtab="vX">🏆 My results</button>
+  </div>
+
+  <div class="vpanel" id="vL">
+    <div class="tipbar">🧠 <b>VTEST strategy:</b> read the questions and options <b>before</b> listening · each recording plays <b>once</b> · eliminate wrong options.</div>
+    <div class="lab-grid">
+      <article class="lab-card"><span class="step-tag">RECORDING 1 · ANNOUNCEMENT</span><button onclick="playLab(0)">▶ Play</button><div class="transcript"><p>The updated vehicle report is ready, but the finance team is still reviewing two invoices. Please send your questions before four o’clock so we can reply today.</p></div><div id="vL1"></div></article>
+      <article class="lab-card"><span class="step-tag">RECORDING 2 · VOICEMAIL</span><button onclick="playLab(1)">▶ Play</button><div class="transcript"><p>Hi, it’s Markus from the Frankfurt office. I’m calling about the driver change for vehicle FL-512. The new driver starts on the third of December, not the first. Could you update the record and send me the new contract number? Thanks.</p></div><div id="vL2"></div></article>
+      <article class="lab-card"><span class="step-tag">RECORDING 3 · MEETING EXTRACT</span><button onclick="playLab(2)">▶ Play</button><div class="transcript"><p><b>Woman:</b> Have we received all the fuel-card statements for November? <b>Man:</b> Almost. We’re still waiting for the Belgian one. <b>Woman:</b> OK. If it doesn’t arrive by Thursday, we’ll close the month without it and add it in December.</p></div><div id="vL3"></div></article>
+    </div>
+  </div>
+
+  <div class="vpanel" id="vR" hidden>
+    <div class="tipbar">🧠 <b>VTEST strategy:</b> read the question first · <b>skim</b> for the general idea · <b>scan</b> for the detail (numbers, dates, names).</div>
+    <div class="lab-grid">
+      <article class="lab-card"><span class="step-tag">TEXT 1 · NOTICE</span><div class="notice"><b>📢 Car park update</b><p>From Monday 1 December, the north car park will be reserved for electric vehicles while new charging points are installed. Staff with petrol or diesel company cars should use the south car park. The work is expected to last three weeks.</p></div><div id="vR1"></div></article>
+      <article class="lab-card"><span class="step-tag">TEXT 2 · EMAIL</span><div class="mail small-mail"><b>Subject: Mileage reports – reminder</b><p>Hi all, a quick reminder that November mileage reports are due this Friday. Several drivers have already submitted theirs, thank you! If you have changed vehicles this month, please include both registration numbers. Reports received after Friday will be processed in January. — Fleet Admin</p></div><div id="vR2"></div></article>
+    </div>
+  </div>
+
+  <div class="vpanel" id="vW" hidden>
+    <div class="tipbar">🧠 <b>VTEST writing has 3 parts:</b> (1) build sentences · (2) describe a picture + give your view · (3) a short personal essay with required points. Plan first, watch the word counter, then proofread.</div>
+    <h3>Part 1 · Sentence building</h3><p class="small">Click the words to rebuild each sentence. In the real test each sentence is timed.</p>
+    <div id="vW1"></div>
+    <h3 class="mt">Part 2 · Picture</h3>
+    <div class="pic-task"><figure class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="An electric company car charging in a car park while an employee checks a tablet"><rect width="400" height="250" fill="#dff0ee"/><rect y="175" width="400" height="75" fill="#9db6b5"/><g stroke="#fff" stroke-width="3"><line x1="40" y1="250" x2="70" y2="180"/><line x1="200" y1="250" x2="200" y2="180"/><line x1="360" y1="250" x2="330" y2="180"/></g><rect x="40" y="60" width="140" height="90" rx="6" fill="#c9dedc"/><rect x="52" y="72" width="34" height="26" fill="#fff"/><rect x="96" y="72" width="34" height="26" fill="#fff"/><rect x="140" y="72" width="30" height="26" fill="#fff"/><text x="110" y="135" font-size="14" font-weight="800" fill="#163947" text-anchor="middle">FIE</text><rect x="250" y="95" width="26" height="85" rx="5" fill="#167a80"/><rect x="255" y="104" width="16" height="14" rx="2" fill="#bff0e3"/><text x="263" y="140" font-size="16" text-anchor="middle">⚡</text><path d="M276 150 Q300 175 296 186" stroke="#163947" stroke-width="4" fill="none"/><path d="M200 210 Q205 175 240 170 L320 168 Q350 170 365 200 L365 215 L200 215Z" fill="#e6b85a"/><rect x="242" y="177" width="34" height="17" rx="3" fill="#d4eef0"/><rect x="282" y="177" width="34" height="17" rx="3" fill="#d4eef0"/><circle cx="235" cy="216" r="14" fill="#163947"/><circle cx="335" cy="216" r="14" fill="#163947"/><circle cx="130" cy="150" r="13" fill="#a36a45"/><rect x="117" y="163" width="26" height="45" rx="9" fill="#167a80"/><rect x="120" y="208" width="9" height="30" fill="#163947"/><rect x="131" y="208" width="9" height="30" fill="#163947"/><rect x="138" y="172" width="20" height="14" rx="2" fill="#163947" transform="rotate(-15 148 179)"/></svg><figcaption>Picture A (illustration)</figcaption></figure>
+      <div><p><b>Prompt 1:</b> Describe what you can see in the picture. <b>Prompt 2:</b> Would you like your company to switch to electric vehicles? Why / why not?</p><div class="ptimer" data-prep="60" data-speak="480" data-labels="Plan|Write"></div><textarea id="vW2" data-save data-label="VTEST Writing part 2: picture" data-min="80" placeholder="In the picture, I can see… In the foreground… I think…"></textarea><div class="button-row"><span class="wc" data-for="vW2"></span><button class="secondary" onclick="toggleModel('vW2Model')">📝 Model</button></div>
+      <div class="models" id="vW2Model" hidden><article><b>B1 model</b><p>In the picture, I can see a company car park in front of an office building. In the foreground, a yellow electric car is charging at a charging point. A woman is standing next to the building and she is checking something on a tablet. Personally, I would like my company to use more electric vehicles because they are better for the environment and cheaper to run. However, I think we should keep some diesel cars for long journeys, because charging can take a long time.</p></article></div></div></div>
+    <h3 class="mt">Part 3 · Short essay</h3>
+    <p><b>Statement:</b> “All company cars should be electric within five years.” Do you agree? In your essay, include: <b>① one advantage ② one disadvantage ③ your personal opinion with a reason.</b> Aim for 100–150 words.</p>
+    <div class="ptimer" data-prep="120" data-speak="900" data-labels="Plan|Write"></div>
+    <textarea id="vW3" data-save data-label="VTEST Writing part 3: essay" data-min="100" class="tall" placeholder="In my opinion… One advantage is… However, one disadvantage is… Overall…"></textarea>
+    <div class="essay-check" id="essayCheck"></div>
+    <div class="button-row"><span class="wc" data-for="vW3"></span><button class="secondary" onclick="toggleModel('vW3Model')">📝 B1+ model</button></div>
+    <div class="models" id="vW3Model" hidden><article><b>B1+ model (≈130 words)</b><p>In my opinion, switching all company cars to electric within five years is a good goal, but it might be difficult for every company. One clear advantage is the lower running cost: electricity is usually cheaper than diesel, and electric cars need less maintenance. They are also better for the environment, which is important for a company’s image. However, one disadvantage is the charging time. If a driver has to travel long distances, he or she will lose time at charging stations, and not all regions have enough charging points yet. Personally, I agree with the idea, but I think companies should change gradually. For example, they could start with city cars and keep a few diesel vehicles for long journeys until the charging network improves.</p></article></div>
+  </div>
+
+  <div class="vpanel" id="vS" hidden>
+    <div class="tipbar">🧠 <b>VTEST speaking:</b> use your preparation time to plan · speak for the <b>full 60 seconds</b> · answer every part of the question · silence is the only real mistake!</div>
+    <h3>Part 1 · Rejoinders</h3><p class="small">Listen and choose the best response (you practised this in Mission 3!).</p>
+    <div id="vS1"></div>
+    <h3 class="mt">Part 2 · Read aloud and discuss</h3>
+    <div class="read-aloud"><p>“Many companies now share their fleet data with international teams. This helps managers compare costs between countries and find savings. However, it also means that employees must communicate clearly in English, especially by email and on the phone.”</p><button class="secondary listen" data-say="Many companies now share their fleet data with international teams. This helps managers compare costs between countries and find savings. However, it also means that employees must communicate clearly in English, especially by email and on the phone.">▶ Hear a model reading</button></div>
+    <p class="small">💡 Read aloud: pause at commas and full stops · stress the key words (<i>compare, costs, savings, clearly</i>) · don’t rush.</p>
+    <div class="recorder" data-rec="readaloud"></div>
+    <div class="speak-q"><p><b>Q1 (about the text):</b> Why do companies share fleet data with international teams?</p><div class="ptimer" data-prep="20" data-speak="60"></div><div class="recorder" data-rec="sq1"></div></div>
+    <div class="speak-q"><p><b>Q2 (your opinion):</b> Do you think English is important in your job? Why?</p><div class="ptimer" data-prep="20" data-speak="60"></div><div class="recorder" data-rec="sq2"></div><button class="secondary" onclick="toggleModel('sq2Model')">📝 Model</button><div class="models" id="sq2Model" hidden><article><b>B1 model</b><p>Yes, I think English is very important in my job. I work for an international fleet company, so I often need to read emails and reports in English. Sometimes I also speak with colleagues in other countries on the phone. If I improve my English, I’ll be able to solve problems faster and feel more confident. For example, when there is a difference on an invoice, I can explain it clearly and ask for a correction.</p></article></div></div>
+    <h3 class="mt">Part 3 · Two pictures</h3>
+    <div class="two-pics">
+      <figure class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="An accountant at a desk comparing figures on two screens"><rect width="400" height="250" fill="#eef4f8"/><rect x="0" y="190" width="400" height="60" fill="#c7d6dc"/><rect x="60" y="170" width="280" height="14" rx="4" fill="#8a6b4c"/><rect x="80" y="80" width="110" height="75" rx="6" fill="#163947"/><rect x="88" y="88" width="94" height="58" fill="#e9f5f3"/><g fill="#167a80"><rect x="96" y="120" width="10" height="20"/><rect x="112" y="108" width="10" height="32"/><rect x="128" y="114" width="10" height="26"/><rect x="144" y="98" width="10" height="42"/></g><rect x="210" y="80" width="110" height="75" rx="6" fill="#163947"/><rect x="218" y="88" width="94" height="58" fill="#fff7e6"/><g fill="#a8761c" font-size="11" font-weight="700"><text x="226" y="106">€420</text><text x="226" y="124">€470 ⚠</text><text x="226" y="142">FL-204</text></g><rect x="128" y="155" width="14" height="15" fill="#163947"/><rect x="258" y="155" width="14" height="15" fill="#163947"/><circle cx="200" cy="200" r="16" fill="#a36a45"/><rect x="180" y="215" width="40" height="35" rx="12" fill="#e6b85a"/><text x="330" y="60" font-size="26">☕</text></svg><figcaption>Picture B · in the office</figcaption></figure>
+      <figure class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="A mechanic inspecting a company van in a garage"><rect width="400" height="250" fill="#e9e4dc"/><rect y="200" width="400" height="50" fill="#9a958c"/><path d="M60 200 L60 120 Q60 100 80 100 L250 100 Q280 100 300 130 L340 160 L340 200Z" fill="#fff"/><rect x="250" y="112" width="40" height="30" rx="4" fill="#cfe7ea"/><text x="130" y="160" font-size="20" font-weight="800" fill="#167a80">FIE</text><circle cx="110" cy="205" r="20" fill="#2b2b2b"/><circle cx="290" cy="205" r="20" fill="#2b2b2b"/><circle cx="360" cy="145" r="13" fill="#7a4e33"/><rect x="346" y="158" width="28" height="44" rx="8" fill="#2f5f8a"/><rect x="333" y="168" width="18" height="6" rx="3" fill="#7a4e33"/><text x="318" y="182" font-size="18">🔧</text><g fill="#b9b2a6"><rect x="20" y="30" width="60" height="8"/><rect x="100" y="30" width="60" height="8"/></g><text x="190" y="50" font-size="13" font-weight="700" fill="#5c5c5c">SERVICE · 30,000 km</text></svg><figcaption>Picture C · in the garage</figcaption></figure>
+    </div>
+    <div class="speak-q"><p><b>Q1:</b> Describe and compare the two pictures. <span class="frhelp">(In picture B… whereas in picture C… Both pictures show…)</span></p><div class="ptimer" data-prep="30" data-speak="60"></div><div class="recorder" data-rec="pq1"></div><button class="secondary" onclick="toggleModel('pq1Model')">📝 Model</button><div class="models" id="pq1Model" hidden><article><b>B1+ model</b><p>Both pictures show people who look after a company fleet, but in very different places. In picture B, a woman is working in an office. She is sitting at a desk and comparing figures on two screens — it looks like she has found a problem with an amount. In picture C, a mechanic is working in a garage. He is checking a white company van, maybe for its 30,000-kilometre service. So the first job is about numbers and documents, whereas the second one is practical and physical.</p></article></div></div>
+    <div class="speak-q"><p><b>Q2:</b> Which job would you prefer, and why?</p><div class="ptimer" data-prep="30" data-speak="60"></div><div class="recorder" data-rec="pq2"></div></div>
+    <div class="speak-q"><p><b>Q3:</b> In your opinion, what makes a fleet company successful?</p><div class="ptimer" data-prep="30" data-speak="60"></div><div class="recorder" data-rec="pq3"></div></div>
+  </div>
+
+  <div class="vpanel" id="vX" hidden>
+    <div id="vtestResults" class="results"></div>
+    <p class="small">Listening, reading, sentence building and rejoinders are scored automatically. Writing and speaking are reviewed together with your trainer — bring your recordings (⬇ download them) to the next session.</p>
+  </div>
+</section>
+
+<!-- ============ REFLECT ============ -->
+<section class="panel" id="reflect" data-section="reflect">
+  <div class="heading"><span>10</span><div><p class="eyebrow">YOU CAN SEE THE PROGRESS</p><h2>🏁 Reflect, review and send your work</h2></div></div>
+  <div class="journey-grid">
+    <article class="rule"><h3>✅ Today, I can…</h3>
+      <label class="check"><input id="canDo1" data-save type="checkbox"> explain my professional priorities</label>
+      <label class="check"><input id="canDo2" data-save type="checkbox"> describe a discrepancy neutrally</label>
+      <label class="check"><input id="canDo3" data-save type="checkbox"> ask a clear, polite question on a call</label>
+      <label class="check"><input id="canDo4" data-save type="checkbox"> summarise an invoice investigation by email</label>
+      <label class="check"><input id="canDo5" data-save type="checkbox"> present a solution with connectors</label>
+      <label class="check"><input id="canDo6" data-save type="checkbox"> say and understand figures, dates and references</label>
+    </article>
+    <article class="rule"><h3>🧭 My next step</h3><textarea id="myReview" data-save data-label="Reflection: my next step" placeholder="The most useful phrase today was… / Next time I want to practise…"></textarea><p class="frhelp">FR : notez une réussite concrète et un objectif précis pour la prochaine séance.</p></article>
+  </div>
+
+  <div class="results-strip">
+    <div><span>Auto-checked accuracy</span><strong id="accuracy">No answers checked yet</strong><div class="bar"><div id="progressFill"></div></div></div>
+    <div><span>Badges earned</span><div class="badges big" id="badgeShelf2"></div></div>
+  </div>
+
+  <div class="survey rule">
+    <h3>⭐ Your opinion on this lesson</h3><p class="small">Votre avis m’aide à améliorer les prochaines séances (évaluation de satisfaction).</p>
+    <div id="survey"></div>
+    <label class="block">💬 Comments / Commentaires<textarea id="surveyComment" data-save data-label="Satisfaction comment" placeholder="What did you like? What could be better? / Ce que j’ai aimé, ce qui pourrait être amélioré…"></textarea></label>
+  </div>
+
+  <div class="send-box">
+    <h3>📤 Send your work to Tisha</h3>
+    <p>One click creates a <b>simple text file</b> (opens with Notepad / any app) with all your answers, scores and opinion. Attach it to an email, or copy and paste.</p>
+    <div class="button-row"><button onclick="downloadTxt()">⬇ Download my work (.txt)</button><button class="secondary" onclick="copyWork()">📋 Copy my work</button></div>
+    <p class="frhelp">FR : le fichier .txt s’ouvre avec le Bloc-notes. Vos réponses restent aussi enregistrées dans ce navigateur.</p>
+  </div>
+
+  <details class="trainer"><summary>🔒 Trainer area · CFL Welcome reporting</summary>
+    <div class="trainer-grid"><label>Lesson URL<input id="lessonURL" data-save placeholder="https://speakeasytisha.github.io/..."></label><label>Session date<input id="sessionDate" data-save type="date"></label><label>Session hours<input id="sessionHours" data-save type="number" min="0" step="0.25" value="1.5"></label><label>Acquisition status<select id="acquisition" data-save><option>En cours d’acquisition</option><option>Acquis</option><option>Non acquis</option></select></label><label>Skills / scores<textarea id="skillsNotes" data-save placeholder="Listening, reading, speaking, writing, accuracy…"></textarea></label><label>Observations<textarea id="trainerNotes" data-save placeholder="Progress observed and areas to develop…"></textarea></label><label>Next steps<textarea id="nextSteps" data-save>Consolidate present perfect vs past simple and first conditional; more figures/dates listening; timed VTEST writing (picture + essay) and 60-second speaking answers.</textarea></label></div>
+    <div class="button-row"><button onclick="copyReport()">📋 Copy session report</button><button onclick="downloadTSV()">⬇ CFL spreadsheet row (.tsv → opens in Excel)</button><button class="secondary" onclick="exportBackup()">💾 Backup file</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">♻ Restore backup</button><input id="restoreFile" type="file" hidden accept=".json,application/json"></div>
+    <p class="small">The backup file (.json) is only for moving the learner’s saved work to another browser — use “Restore backup”, not double-click.</p>
+    <pre id="reportPreview"></pre>
+  </details>
+
+  <footer class="qualiopi">
+    <p class="motto">Small steps. Real progress. From your roots to your voice.</p>
+    <div class="q-grid">
+      <span><b>Organisme :</b> CFL Welcome</span><span><b>Formatrice :</b> Tisha Douty-Dosiere · SpeakEasyTisha</span><span><b>Apprenante :</b> Aurélie</span><span><b>Séance :</b> Leçon 03 · The International Fleet Challenge</span><span><b>Objectif :</b> anglais professionnel flotte & préparation VTEST (A2 → B1+)</span><span><b>Évaluation :</b> formative (auto-corrigée + retour formatrice)</span>
+    </div>
+    <p class="small">Fictional professional training scenarios. Independent preparation material, not an official VTEST exam. Illustrations are original.</p>
+  </footer>
+</section>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
