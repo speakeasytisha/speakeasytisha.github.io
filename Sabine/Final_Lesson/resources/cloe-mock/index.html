@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabine — Guided CLOE Mock Exam</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Guided CLOE Practice • Written + Oral • Built for you</p>
+        <h1>Sabine — Guided CLOE Mock Exam</h1>
+        <p class="lead">
+          This page gives you a realistic CLOE-style practice route with gentle support.
+          The exercises are separated by category so you can stay calm, understand the rule,
+          practise, and then check model answers.
+        </p>
+        <div class="top-actions">
+          <button id="frToggle" class="ghost" type="button">🇫🇷 French help: ON</button>
+          <button id="ukVoice" class="ghost" type="button">🔊 UK voice</button>
+          <button id="usVoice" class="ghost" type="button">🔊 US voice</button>
+          <button id="printBtn" class="ghost" type="button">🖨 Print</button>
+        </div>
+      </div>
+      <aside class="mission-card">
+        <h2>Mock exam route</h2>
+        <div class="route-item"><span>1</span> Vocabulary review</div>
+        <div class="route-item"><span>2</span> Written practice by category</div>
+        <div class="route-item"><span>3</span> Reading & email practice</div>
+        <div class="route-item"><span>4</span> Oral interview practice</div>
+        <div class="route-item"><span>5</span> Model answers & final review</div>
+        <div class="route-note">Written part target: 40 questions • Oral part target: 15 minutes</div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a href="#vocab">Vocabulary</a>
+      <a href="#written">Written mock</a>
+      <a href="#emails">Emails</a>
+      <a href="#oral">Oral</a>
+      <a href="#final">Final boost</a>
+    </div>
+  </nav>
+
+  <main class="wrap main-wrap">
+    <section id="vocab" class="section card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Vocabulary studio</p>
+          <h2>Review the words first</h2>
+          <p>Open one category at a time. Read the English, the French, and the example sentence.</p>
+        </div>
+        <div class="counter-pill">6 categories</div>
+      </div>
+      <div class="field">
+        <label for="vocabSelect">Vocabulary category</label>
+        <select id="vocabSelect"></select>
+      </div>
+      <div id="vocabList" class="vocab-grid"></div>
+    </section>
+
+    <section id="written" class="section">
+      <div class="section-intro card">
+        <p class="eyebrow">Written mock</p>
+        <h2>Separated practice by category</h2>
+        <p>
+          You do not need to mix everything together. First, review the rule. Then answer the questions.
+          Each section has hints, corrections, and a score.
+        </p>
+      </div>
+
+      <article class="card block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section A • Verbs & self-presentation</p>
+            <h3>Present simple for facts</h3>
+          </div>
+          <div class="counter-pill">6 questions</div>
+        </div>
+        <div class="rule-box">
+          <strong>Quick rule:</strong> Use the present simple for facts, routines, where you live, and what you do.<br>
+          <span class="fr">Utilisez le présent simple pour les faits, les habitudes, où vous habitez et ce que vous faites.</span><br>
+          <strong>Affirmative:</strong> I live / She lives<br>
+          <strong>Negative:</strong> I do not live / She does not live<br>
+          <strong>Question:</strong> Do you live…? / Does she work…?
+        </div>
+        <button class="mini-btn hint-toggle" type="button" data-target="verbHints">Show hints</button>
+        <div id="verbHints" class="hint-box hidden">
+          Keywords: usually, every week, on Mondays, in France, as a wedding planner.<br>
+          <span class="fr">Mots-clés : usually, every week, on Mondays, in France, as a wedding planner.</span>
+        </div>
+        <div id="verbsSection" class="exercise-list"></div>
+        <div class="actions-row">
+          <button class="primary check-section" data-section="verbs" type="button">Check section A</button>
+          <button class="secondary reset-section" data-section="verbs" type="button">Reset</button>
+        </div>
+        <div id="verbsFeedback" class="feedback"></div>
+        <div class="builder-card">
+          <h4>Drag & drop practice</h4>
+          <p>Build: <em>I live in Saint-Gilles-Croix-de-Vie and I work as a wedding planner.</em></p>
+          <div class="builder" data-builder="introBuilder"></div>
+        </div>
+      </article>
+
+      <article class="card block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section B • Articles</p>
+            <h3>a / an / the / no article</h3>
+          </div>
+          <div class="counter-pill">6 questions</div>
+        </div>
+        <div class="rule-box">
+          <strong>Quick rule:</strong> Use <strong>a/an</strong> for one thing in general, <strong>the</strong> for something specific, and sometimes no article for general plural/uncountable use.<br>
+          <span class="fr">Utilisez a/an pour une chose en général, the pour quelque chose de précis, et parfois aucun article pour un sens général.</span>
+        </div>
+        <button class="mini-btn hint-toggle" type="button" data-target="articleHints">Show hints</button>
+        <div id="articleHints" class="hint-box hidden">
+          a hotel • an email • the hotel near the station • breakfast is included<br>
+          <span class="fr">a hotel • an email • the hotel near the station • breakfast is included</span>
+        </div>
+        <div id="articlesSection" class="exercise-list"></div>
+        <div class="actions-row">
+          <button class="primary check-section" data-section="articles" type="button">Check section B</button>
+          <button class="secondary reset-section" data-section="articles" type="button">Reset</button>
+        </div>
+        <div id="articlesFeedback" class="feedback"></div>
+      </article>
+
+      <article class="card block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section C • Prepositions</p>
+            <h3>in / on / at / near / from / to</h3>
+          </div>
+          <div class="counter-pill">6 questions</div>
+        </div>
+        <div class="rule-box">
+          <strong>Quick rule:</strong> Use <strong>in</strong> for a city/country/month, <strong>on</strong> for a day/date, <strong>at</strong> for a time or exact place, <strong>from…to…</strong> for movement.<br>
+          <span class="fr">Utilisez in pour une ville/pays/mois, on pour un jour/une date, at pour une heure ou un lieu précis, from…to… pour un déplacement.</span>
+        </div>
+        <button class="mini-btn hint-toggle" type="button" data-target="prepHints">Show hints</button>
+        <div id="prepHints" class="hint-box hidden">
+          in France • on Monday • at 7:30 • near the hotel • from the station to the restaurant
+          <span class="fr">in France • on Monday • at 7:30 • près de l’hôtel • de la gare au restaurant</span>
+        </div>
+        <div id="prepositionsSection" class="exercise-list"></div>
+        <div class="actions-row">
+          <button class="primary check-section" data-section="prepositions" type="button">Check section C</button>
+          <button class="secondary reset-section" data-section="prepositions" type="button">Reset</button>
+        </div>
+        <div id="prepositionsFeedback" class="feedback"></div>
+      </article>
+
+      <article class="card block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section D • Adjectives, adverbs, comparatives, superlatives</p>
+            <h3>Describe and compare</h3>
+          </div>
+          <div class="counter-pill">8 questions</div>
+        </div>
+        <div class="rule-box">
+          <strong>Quick rule:</strong> Adjectives describe a noun. Adverbs describe a verb. Use <strong>-er</strong> or <strong>more</strong> for comparatives and <strong>the -est</strong> or <strong>the most</strong> for superlatives.<br>
+          <span class="fr">Les adjectifs décrivent un nom. Les adverbes décrivent un verbe. Utilisez -er / more pour le comparatif et the -est / the most pour le superlatif.</span>
+        </div>
+        <button class="mini-btn hint-toggle" type="button" data-target="adjHints">Show hints</button>
+        <div id="adjHints" class="hint-box hidden">
+          calm → calmer • easy → easier • more colourful • the most beautiful • speak clearly
+          <span class="fr">calm → calmer • easy → easier • more colourful • the most beautiful • parler clairement</span>
+        </div>
+        <div id="adjectivesSection" class="exercise-list"></div>
+        <div class="actions-row">
+          <button class="primary check-section" data-section="adjectives" type="button">Check section D</button>
+          <button class="secondary reset-section" data-section="adjectives" type="button">Reset</button>
+        </div>
+        <div id="adjectivesFeedback" class="feedback"></div>
+        <div class="builder-card">
+          <h4>Drag & drop practice</h4>
+          <p>Build: <em>Key West is more colourful than Nantucket.</em></p>
+          <div class="builder" data-builder="compareBuilder"></div>
+        </div>
+      </article>
+
+      <article class="card block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section E • Time, seasons, dates</p>
+            <h3>Say when clearly</h3>
+          </div>
+          <div class="counter-pill">6 questions</div>
+        </div>
+        <div class="rule-box">
+          <strong>Quick rule:</strong> Learn the order clearly: <strong>day → date → month → time</strong>. Example: <em>on Friday, 18 July, at 7:30 p.m.</em><br>
+          <span class="fr">Apprenez l’ordre clairement : jour → date → mois → heure.</span>
+        </div>
+        <div id="timeSection" class="exercise-list"></div>
+        <div class="actions-row">
+          <button class="primary check-section" data-section="time" type="button">Check section E</button>
+          <button class="secondary reset-section" data-section="time" type="button">Reset</button>
+        </div>
+        <div id="timeFeedback" class="feedback"></div>
+        <div class="travel-builder-grid">
+          <div class="field">
+            <label for="daySelect">Day of the week</label>
+            <select id="daySelect"></select>
+          </div>
+          <div class="field">
+            <label for="monthSelect">Month</label>
+            <select id="monthSelect"></select>
+          </div>
+          <div class="field">
+            <label for="dateSelect">Date</label>
+            <select id="dateSelect"></select>
+          </div>
+          <div class="field">
+            <label for="timeSelect">Time</label>
+            <select id="timeSelect"></select>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button id="buildDateLine" class="primary" type="button">Build my travel line</button>
+          <button id="speakDateLine" class="secondary" type="button">🔊 Listen</button>
+        </div>
+        <div id="dateLineResult" class="result-box">Your travel line appears here.</div>
+      </article>
+
+      <article class="card block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section F • Emails and reading</p>
+            <h3>Read, choose, and write</h3>
+          </div>
+          <div class="counter-pill">8 questions</div>
+        </div>
+        <div class="rule-box">
+          <strong>Quick rule:</strong> In a short email, start politely, ask one or two clear questions, and end politely.<br>
+          <span class="fr">Dans un e-mail court, commencez poliment, posez une ou deux questions claires et terminez poliment.</span>
+        </div>
+        <div id="emailsSection" class="exercise-list"></div>
+        <div class="actions-row">
+          <button class="primary check-section" data-section="emails" type="button">Check section F</button>
+          <button class="secondary reset-section" data-section="emails" type="button">Reset</button>
+        </div>
+        <div id="emailsFeedback" class="feedback"></div>
+        <div class="builder-card">
+          <h4>Drag & drop email opener</h4>
+          <p>Build: <em>Hello, I would like to book a double room for two nights.</em></p>
+          <div class="builder" data-builder="emailBuilder"></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="emails" class="section card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Guided writing</p>
+          <h2>Model emails at your level</h2>
+          <p>Read the frame first. Then open the model answer.</p>
+        </div>
+      </div>
+      <div class="writing-grid">
+        <article class="writing-card">
+          <h3>Email 1 · Hotel enquiry</h3>
+          <div class="rule-box small">
+            Goal: ask for a room, breakfast, and location near the station.
+          </div>
+          <div class="frame-box">
+            Subject: Room enquiry<br><br>
+            Hello,<br><br>
+            I would like to…<br>
+            Could you please tell me…<br>
+            Thank you very much.<br><br>
+            Best regards,<br>
+            Sabine
+          </div>
+          <button class="mini-btn reveal-btn" data-target="emailModel1">Show model answer</button>
+          <div id="emailModel1" class="reveal-box hidden">
+            Subject: Room enquiry<br><br>
+            Hello,<br><br>
+            I would like to book a double room for two nights. Could you please tell me if breakfast is included and if the hotel is near the station?<br><br>
+            Thank you very much for your help.<br><br>
+            Best regards,<br>
+            Sabine
+          </div>
+        </article>
+        <article class="writing-card">
+          <h3>Email 2 · Tell a friend about a trip</h3>
+          <div class="rule-box small">
+            Goal: use going to for a simple future plan.
+          </div>
+          <div class="frame-box">
+            Hello,…<br><br>
+            I am going to…<br>
+            We are going to…<br>
+            I think… because…<br><br>
+            See you soon,
+          </div>
+          <button class="mini-btn reveal-btn" data-target="emailModel2">Show model answer</button>
+          <div id="emailModel2" class="reveal-box hidden">
+            Hello Marie,<br><br>
+            I am going to plan a surprise trip for you. We are going to go to Boston and Provincetown next summer. We are going to stay in a nice hotel near the water and we are going to eat in a seafood restaurant. I think you are going to love this trip because it looks calm and beautiful.<br><br>
+            See you soon,<br>
+            Sabine
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="oral" class="section card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Oral interview</p>
+          <h2>Guided oral practice</h2>
+          <p>These cards are separated and calm. Read the prompt, use the key words, then open the model answer.</p>
+        </div>
+        <div class="counter-pill">3 parts • about 15 min</div>
+      </div>
+      <div class="oral-grid">
+        <article class="oral-card">
+          <h3>Part 1 · Self-presentation</h3>
+          <p><strong>Prompt:</strong> Introduce yourself. Say where you live and what you do.</p>
+          <div class="hint-box show-block">
+            <strong>Key words:</strong> my name, I live, I work, wedding planner, English, clients<br>
+            <span class="fr">Mots-clés : my name, I live, I work, wedding planner, English, clients</span>
+          </div>
+          <button class="mini-btn reveal-btn" data-target="oralModel1">Show model answer</button>
+          <button class="mini-btn speak-model" data-speech="Hello. My name is Sabine. I live in France and I work as a wedding planner. I use English for my work, especially with clients, venues, and suppliers.">🔊 Listen</button>
+          <div id="oralModel1" class="reveal-box hidden">Hello. My name is Sabine. I live in France and I work as a wedding planner. I use English for my work, especially with clients, venues, and suppliers.</div>
+        </article>
+        <article class="oral-card">
+          <h3>Part 2 · Hotel / restaurant situation</h3>
+          <p><strong>Prompt:</strong> You arrive at a hotel. Ask for your room, breakfast, and a restaurant recommendation.</p>
+          <div class="hint-box show-block">
+            <strong>Key words:</strong> reservation, breakfast included, near the hotel, recommend, restaurant<br>
+            <span class="fr">Mots-clés : reservation, breakfast included, near the hotel, recommend, restaurant</span>
+          </div>
+          <button class="mini-btn reveal-btn" data-target="oralModel2">Show model answer</button>
+          <button class="mini-btn speak-model" data-speech="Hello. I have a reservation under the name Sabine. Could you please tell me if breakfast is included? Could you also recommend a good restaurant near the hotel?">🔊 Listen</button>
+          <div id="oralModel2" class="reveal-box hidden">Hello. I have a reservation under the name Sabine. Could you please tell me if breakfast is included? Could you also recommend a good restaurant near the hotel?</div>
+        </article>
+        <article class="oral-card">
+          <h3>Part 3 · Surprise trip</h3>
+          <p><strong>Prompt:</strong> Tell a friend about a surprise trip you are planning.</p>
+          <div class="hint-box show-block">
+            <strong>Key words:</strong> going to, hotel, restaurant, visit, because, beautiful / calm / easy<br>
+            <span class="fr">Mots-clés : going to, hotel, restaurant, visit, because, beautiful / calm / easy</span>
+          </div>
+          <button class="mini-btn reveal-btn" data-target="oralModel3">Show model answer</button>
+          <button class="mini-btn speak-model" data-speech="I am going to plan a surprise trip for my friend. We are going to stay in a nice hotel, visit a beautiful place, and eat in a good restaurant. I think it is a lovely idea because the place looks calm and relaxing.">🔊 Listen</button>
+          <div id="oralModel3" class="reveal-box hidden">I am going to plan a surprise trip for my friend. We are going to stay in a nice hotel, visit a beautiful place, and eat in a good restaurant. I think it is a lovely idea because the place looks calm and relaxing.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="final" class="section card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Final boost</p>
+          <h2>What to remember before the exam</h2>
+        </div>
+      </div>
+      <div class="final-grid">
+        <div class="tip-box">
+          <h3>For the written part</h3>
+          <ul>
+            <li>Read the keywords first.</li>
+            <li>Look for the category: tense, article, preposition, email phrase.</li>
+            <li>Stay simple and accurate.</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <h3>For the oral part</h3>
+          <ul>
+            <li>Start with short clear sentences.</li>
+            <li>Use <em>I live… / I work… / I would like… / I am going to…</em></li>
+            <li>Use one reason with <em>because</em>.</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <h3>Safe sentence bank</h3>
+          <ul>
+            <li>I live in…</li>
+            <li>I work as a…</li>
+            <li>I would like to…</li>
+            <li>Could you please…?</li>
+            <li>I am going to…</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-note">
+        This is a guided mock built to practise the CLOE structure calmly. Use the hints first, then try again without them.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

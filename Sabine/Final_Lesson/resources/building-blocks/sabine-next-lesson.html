@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabine’s Wedding English Progress Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/sabine-next-lesson.css" />
+  <script defer src="js/sabine-next-lesson.js"></script>
+</head>
+<body class="snp-body fr-on" data-accent="UK">
+  <header class="snp-hero">
+    <div class="snp-hero__inner">
+      <p class="snp-kicker">SpeakEasyTisha · Wedding English · CLOE reinforcement</p>
+      <h1 class="snp-title">Sabine’s Wedding English Progress Studio</h1>
+      <p class="snp-subtitle">
+        Today you review your most useful wedding English, strengthen your speaking route for the CLOE exam,
+        and see how English is built with more than verbs: subjects, helper words, prepositions, question words, connectors, and useful details.
+      </p>
+      <div class="snp-toolbar">
+        <button id="frToggle" class="snp-btn snp-btn--light" type="button">FR help: ON</button>
+        <button id="accentToggle" class="snp-btn snp-btn--light" type="button">Voice: UK</button>
+        <button id="printBtn" class="snp-btn snp-btn--light" type="button">🖨️ Print</button>
+        <button id="resetBtn" class="snp-btn snp-btn--light" type="button">↺ Reset</button>
+      </div>
+      <div class="snp-badges">
+        <span class="snp-badge">💐 wedding planner vocabulary</span>
+        <span class="snp-badge">🎤 speaking fluency</span>
+        <span class="snp-badge">📧 CLOE writing</span>
+        <span class="snp-badge">📞 phone confidence</span>
+        <span class="snp-badge">🕰️ tense review</span>
+        <span class="snp-badge">🧱 sentence building blocks</span>
+        <span class="snp-badge">✨ present perfect bridge</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="snp-main">
+    <div id="statusBox" class="snp-status" hidden></div>
+
+    <nav class="snp-quicknav">
+      <a href="#map">1. Plan</a>
+      <a href="#vocab">2. Vocabulary</a>
+      <a href="#building">3. Building blocks</a>
+      <a href="#anchors">4. Time anchors</a>
+      <a href="#grammar">5. Grammar runway</a>
+      <a href="#speaking">6. Speaking ladder</a>
+      <a href="#studio">7. Same scenario studio</a>
+      <a href="#cloe">8. CLOE practice</a>
+      <a href="#boost">9. Final boost</a>
+    </nav>
+
+    <section id="map" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 1 · 5 minutes</p>
+          <h2>Lesson plan</h2>
+        </div>
+        <button class="snp-btn snp-btn--small snp-listen" type="button" data-listen="Today you review useful wedding English, practise short speaking routes, and build a clear bridge from present simple, present continuous, past simple, and be going to to a first present perfect structure.">🔊 Listen</button>
+      </div>
+      <p>
+        Start with what you can already say. Then add one small new structure only when the older ones feel clear.
+        Clear English is more important than difficult English.
+      </p>
+      <p class="snp-fr" data-fr>
+        Commence par ce que tu peux déjà dire. Ensuite, ajoute une seule petite nouvelle structure quand les anciennes sont claires.
+        Un anglais clair est plus important qu’un anglais compliqué.
+      </p>
+      <div class="snp-grid snp-grid--4">
+        <article class="snp-mini">
+          <h3>🧭 Route</h3>
+          <p>You review → you speak → you reuse the same scenario in different tasks.</p>
+        </article>
+        <article class="snp-mini">
+          <h3>💬 Oral goal</h3>
+          <p>You answer with short connected sentences and safe professional chunks.</p>
+        </article>
+        <article class="snp-mini">
+          <h3>📧 Written goal</h3>
+          <p>You write short clear follow-up messages with simple structure.</p>
+        </article>
+        <article class="snp-mini">
+          <h3>✨ New step</h3>
+          <p>You meet the present perfect only as a small useful bridge, not as a heavy grammar block.</p>
+        </article>
+      </div>
+      <div class="snp-highlight">
+        <strong>Safe route:</strong>
+        <span>Usually…</span>
+        <span>Right now…</span>
+        <span>Last week…</span>
+        <span>Next step…</span>
+        <span>Today / already…</span>
+      </div>
+    </section>
+
+    <section id="vocab" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 2 · 10 minutes</p>
+          <h2>Wedding vocabulary refresh</h2>
+        </div>
+        <select id="vocabFilter" class="snp-select">
+          <option value="all">All categories</option>
+          <option value="people">People</option>
+          <option value="places">Places</option>
+          <option value="actions">Actions</option>
+          <option value="documents">Documents</option>
+          <option value="communication">Communication</option>
+        </select>
+      </div>
+      <p>Tap a card. Read the English, the French, and the example. Reuse the same words in your speaking and writing tasks.</p>
+      <div id="vocabGrid" class="snp-grid snp-grid--cards"></div>
+    </section>
+
+    <section id="building" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 3 · 8 minutes</p>
+          <h2>English building blocks: not only verbs</h2>
+        </div>
+        <button class="snp-btn snp-btn--small snp-listen" type="button" data-listen="To make a clear English sentence, you often need a subject, a helper, a verb, a detail, and sometimes a connector.">🔊 Listen</button>
+      </div>
+      <p>To speak more clearly, you need more than one verb. Build your sentence with small useful parts.</p>
+      <p class="snp-fr" data-fr>Pour parler plus clairement, tu as besoin de plus qu’un verbe. Construis ta phrase avec de petits éléments utiles.</p>
+
+      <div class="snp-grid snp-grid--cards">
+        <article class="snp-blockcard">
+          <h3>👤 Subject</h3>
+          <p><strong>I / you / he / she / we / they</strong></p>
+          <p class="snp-fr" data-fr>Le sujet dit qui fait l’action.</p>
+          <p class="snp-blockexample">I organise the meeting.</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>🛠️ Helper word</h3>
+          <p><strong>do / does · am / is / are · did · am going to · have / has</strong></p>
+          <p class="snp-fr" data-fr>Le petit mot aide à former la négation, la question ou le temps.</p>
+          <p class="snp-blockexample">Do you organise destination weddings?</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>⚙️ Verb</h3>
+          <p><strong>organise · prepare · contact · confirm · update</strong></p>
+          <p class="snp-fr" data-fr>Le verbe donne l’action.</p>
+          <p class="snp-blockexample">I am preparing the timeline.</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>📍 Detail / object</h3>
+          <p><strong>the guest list · the venue · the reception hall · the seating plan</strong></p>
+          <p class="snp-fr" data-fr>Le complément donne l’information utile.</p>
+          <p class="snp-blockexample">She confirmed the guest list.</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>🧭 Prepositions</h3>
+          <p><strong>at 3 p.m. · on Monday · in Paris · at the venue</strong></p>
+          <p class="snp-fr" data-fr>Les prépositions placent le temps et le lieu.</p>
+          <p class="snp-blockexample">The meeting is at 3 p.m. on Monday.</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>❓ Question words</h3>
+          <p><strong>what · when · where · who · how many · why</strong></p>
+          <p class="snp-fr" data-fr>Ils t’aident à poser une vraie question.</p>
+          <p class="snp-blockexample">When is the venue visit?</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>🔗 Connectors</h3>
+          <p><strong>first · then · after that · finally · because</strong></p>
+          <p class="snp-fr" data-fr>Ils relient les idées et rendent la réponse plus fluide.</p>
+          <p class="snp-blockexample">First, I call the client. Then, I confirm the venue.</p>
+        </article>
+        <article class="snp-blockcard">
+          <h3>🎨 Useful describing words</h3>
+          <p><strong>available · elegant · final · updated · urgent</strong></p>
+          <p class="snp-fr" data-fr>Les adjectifs aident à décrire les documents, les lieux et les situations.</p>
+          <p class="snp-blockexample">The updated timeline is ready.</p>
+        </article>
+      </div>
+
+      <div class="snp-exercise">
+        <h3>Sentence recipe</h3>
+        <div class="snp-grid snp-grid--3">
+          <article class="snp-recipe">
+            <h4>Basic answer</h4>
+            <p><strong>Subject + verb + detail</strong></p>
+            <p>I confirm the guest count.</p>
+          </article>
+          <article class="snp-recipe">
+            <h4>Question</h4>
+            <p><strong>Question word + helper + subject + verb + detail</strong></p>
+            <p>When do you confirm the guest count?</p>
+          </article>
+          <article class="snp-recipe">
+            <h4>Longer answer</h4>
+            <p><strong>Connector + subject + helper + verb + detail + time/place</strong></p>
+            <p>First, I am preparing the seating plan for the venue visit in Paris.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="anchors" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 4 · 7 minutes</p>
+          <h2>Time anchors for the CLOE exam</h2>
+        </div>
+      </div>
+      <div class="snp-grid snp-grid--5">
+        <article class="snp-anchor">
+          <h3>🌿 Usually</h3>
+          <p>Present simple</p>
+          <p class="snp-fr" data-fr>d’habitude</p>
+          <p>I organise weddings and client meetings.</p>
+        </article>
+        <article class="snp-anchor">
+          <h3>📍 Right now</h3>
+          <p>Present continuous</p>
+          <p class="snp-fr" data-fr>en ce moment</p>
+          <p>I am preparing a venue visit.</p>
+        </article>
+        <article class="snp-anchor">
+          <h3>🕰️ Last week</h3>
+          <p>Past simple</p>
+          <p class="snp-fr" data-fr>la semaine dernière</p>
+          <p>I organised a salon in Paris.</p>
+        </article>
+        <article class="snp-anchor">
+          <h3>➡️ Next week</h3>
+          <p>Be going to</p>
+          <p class="snp-fr" data-fr>la semaine prochaine</p>
+          <p>I am going to contact the venue manager.</p>
+        </article>
+        <article class="snp-anchor">
+          <h3>✨ Already / today</h3>
+          <p>Present perfect bridge</p>
+          <p class="snp-fr" data-fr>déjà / aujourd’hui</p>
+          <p>I have already sent the follow-up email.</p>
+        </article>
+      </div>
+
+      <div class="snp-exercise">
+        <h3>Quick anchor check</h3>
+        <p>Read the time marker. Choose the best tense.</p>
+        <div id="anchorQuiz" class="snp-quizlist"></div>
+        <button id="checkAnchors" class="snp-btn" type="button">Check</button>
+        <div id="anchorFeedback" class="snp-feedback"></div>
+      </div>
+    </section>
+
+    <section id="grammar" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 5 · 15 minutes</p>
+          <h2>Grammar runway: old tools first, then one new bridge</h2>
+        </div>
+      </div>
+      <p>Stay in one tense at a time. Use the time marker, the form, and the example. Then do one short exercise before you move on.</p>
+
+      <div class="snp-tense-block">
+        <h3>🌿 Present simple</h3>
+        <p><strong>Use:</strong> routine, job, usual tasks</p>
+        <p><strong>Keywords:</strong> usually, often, every week, on Mondays <span class="snp-fr" data-fr>· d’habitude, souvent, chaque semaine, le lundi</span></p>
+        <div class="snp-grid snp-grid--3">
+          <article class="snp-formcard"><h4>Affirmative</h4><p>I organise weddings.</p></article>
+          <article class="snp-formcard"><h4>Negative</h4><p>I do not / don’t organise weddings.</p></article>
+          <article class="snp-formcard"><h4>Question</h4><p>Do you organise destination weddings?</p></article>
+        </div>
+        <div class="snp-exercise">
+          <h4>Mini drill · Present simple only</h4>
+          <div id="psQuiz" class="snp-quizlist"></div>
+          <button id="checkPs" class="snp-btn" type="button">Check</button>
+          <div id="psFeedback" class="snp-feedback"></div>
+        </div>
+      </div>
+
+      <div class="snp-tense-block">
+        <h3>📍 Present continuous</h3>
+        <p><strong>Use:</strong> now, in progress, around now</p>
+        <p><strong>Keywords:</strong> now, right now, today, at the moment <span class="snp-fr" data-fr>· maintenant, en ce moment, aujourd’hui, actuellement</span></p>
+        <div class="snp-grid snp-grid--3">
+          <article class="snp-formcard"><h4>Affirmative</h4><p>I am checking the guest list.</p></article>
+          <article class="snp-formcard"><h4>Negative</h4><p>I am not answering client emails right now.</p></article>
+          <article class="snp-formcard"><h4>Question</h4><p>Are you preparing the reception room?</p></article>
+        </div>
+        <div class="snp-exercise">
+          <h4>Mini drill · Present continuous only</h4>
+          <div id="pcQuiz" class="snp-quizlist"></div>
+          <button id="checkPc" class="snp-btn" type="button">Check</button>
+          <div id="pcFeedback" class="snp-feedback"></div>
+        </div>
+      </div>
+
+      <div class="snp-tense-block">
+        <h3>🕰️ Past simple</h3>
+        <p><strong>Use:</strong> finished action in the past</p>
+        <p><strong>Keywords:</strong> yesterday, last week, last month, in Paris <span class="snp-fr" data-fr>· hier, la semaine dernière, le mois dernier, à Paris</span></p>
+        <div class="snp-grid snp-grid--3">
+          <article class="snp-formcard"><h4>Affirmative</h4><p>I organised a salon in Paris.</p></article>
+          <article class="snp-formcard"><h4>Negative</h4><p>I did not / didn’t forget the supplier list.</p></article>
+          <article class="snp-formcard"><h4>Question</h4><p>Did you meet new clients?</p></article>
+        </div>
+        <div class="snp-exercise">
+          <h4>Mini drill · Past simple only</h4>
+          <div id="pastQuiz" class="snp-quizlist"></div>
+          <button id="checkPast" class="snp-btn" type="button">Check</button>
+          <div id="pastFeedback" class="snp-feedback"></div>
+        </div>
+      </div>
+
+      <div class="snp-tense-block snp-tense-block--new">
+        <h3>✨ Present perfect bridge</h3>
+        <p><strong>Use:</strong> a result now, a completed step that matters now, or experience</p>
+        <p><strong>Keywords:</strong> already, just, today, so far <span class="snp-fr" data-fr>· déjà, venir de, aujourd’hui, jusqu’ici</span></p>
+        <div class="snp-highlight snp-highlight--soft">
+          <strong>Keep it simple:</strong>
+          <span>I have sent…</span>
+          <span>I have prepared…</span>
+          <span>I have already contacted…</span>
+        </div>
+        <div class="snp-grid snp-grid--3">
+          <article class="snp-formcard"><h4>Affirmative</h4><p>I have already sent the follow-up email.</p></article>
+          <article class="snp-formcard"><h4>Negative</h4><p>I haven’t confirmed the final number yet.</p></article>
+          <article class="snp-formcard"><h4>Question</h4><p>Have you checked the final room capacity?</p></article>
+        </div>
+        <div class="snp-compare">
+          <div>
+            <h4>Past simple</h4>
+            <p>Last week, I sent the email.</p>
+            <p class="snp-fr" data-fr>La semaine dernière, j’ai envoyé l’e-mail.</p>
+          </div>
+          <div>
+            <h4>Present perfect</h4>
+            <p>I have sent the email, so the client has the information now.</p>
+            <p class="snp-fr" data-fr>J’ai envoyé l’e-mail, donc la cliente a l’information maintenant.</p>
+          </div>
+        </div>
+        <div class="snp-exercise">
+          <h4>Mini drill · Present perfect bridge</h4>
+          <div id="ppQuiz" class="snp-quizlist"></div>
+          <button id="checkPp" class="snp-btn" type="button">Check</button>
+          <div id="ppFeedback" class="snp-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speaking" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 6 · 8 minutes</p>
+          <h2>Speaking ladder: say more with less stress</h2>
+        </div>
+      </div>
+      <p>Use one safe opening, one action, one detail, and one connector. Build your answer step by step.</p>
+      <div class="snp-grid snp-grid--4">
+        <article class="snp-ladder">
+          <h3>1. Safe opening</h3>
+          <ul>
+            <li>Usually, I…</li>
+            <li>Right now, I…</li>
+            <li>Last week, I…</li>
+            <li>Today, I have…</li>
+          </ul>
+        </article>
+        <article class="snp-ladder">
+          <h3>2. Action verb</h3>
+          <ul>
+            <li>organise</li>
+            <li>prepare</li>
+            <li>contact</li>
+            <li>confirm</li>
+          </ul>
+        </article>
+        <article class="snp-ladder">
+          <h3>3. Useful detail</h3>
+          <ul>
+            <li>the timeline</li>
+            <li>the venue visit</li>
+            <li>the supplier list</li>
+            <li>the guest count</li>
+          </ul>
+        </article>
+        <article class="snp-ladder">
+          <h3>4. Connector</h3>
+          <ul>
+            <li>First,</li>
+            <li>Then,</li>
+            <li>After that,</li>
+            <li>Finally,</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="snp-exercise">
+        <h3>Fluency builder</h3>
+        <p>Tap one chunk from each column. Then say the sentence aloud.</p>
+        <div class="snp-fluency-grid">
+          <div id="colOpen" class="snp-chipcol"></div>
+          <div id="colVerb" class="snp-chipcol"></div>
+          <div id="colDetail" class="snp-chipcol"></div>
+          <div id="colConnector" class="snp-chipcol"></div>
+        </div>
+        <div class="snp-outputbox">
+          <strong>Your line:</strong>
+          <p id="fluencyOutput">Choose one chip in each column.</p>
+          <p id="fluencyFr" class="snp-fr" data-fr>Choisis un bloc dans chaque colonne.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 7 · 7 minutes</p>
+          <h2>Same scenario studio</h2>
+        </div>
+      </div>
+      <p>Stay with one realistic topic and reuse it in three formats: phone call, meeting, and email.</p>
+      <div class="snp-controls-inline">
+        <select id="scenarioSelect" class="snp-select"></select>
+      </div>
+      <div class="snp-grid snp-grid--3">
+        <article class="snp-panel">
+          <h3>📞 Phone call</h3>
+          <div id="phoneText"></div>
+        </article>
+        <article class="snp-panel">
+          <h3>🤝 Meeting</h3>
+          <div id="meetingText"></div>
+        </article>
+        <article class="snp-panel">
+          <h3>📧 Email</h3>
+          <div id="emailText"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cloe" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 8 · 6 minutes</p>
+          <h2>CLOE mini practice</h2>
+        </div>
+      </div>
+      <div class="snp-grid snp-grid--2">
+        <article class="snp-panel">
+          <h3>🎤 Speaking card</h3>
+          <p>You are speaking about your recent work as a wedding planner. Explain what you usually do, what you are doing this week, what you did at the salon in Paris, and what you have already done for your next client.</p>
+          <p><strong>Safe frame:</strong> Usually, I… Right now, I… Last week, I… Today, I have already…</p>
+          <button class="snp-btn snp-btn--small toggle-answer" data-target="speakAnswer" type="button">Show model answer</button>
+          <div id="speakAnswer" class="snp-answer" hidden>
+            <p>Usually, I organise weddings and client meetings. Right now, I am preparing the next venue visit and I am checking the supplier list. Last week, I organised a salon in Paris and I met new contacts. Today, I have already sent one follow-up email and I have prepared the first timeline for my next client.</p>
+            <p class="snp-fr" data-fr>D’habitude, j’organise des mariages et des rendez-vous clients. En ce moment, je prépare la prochaine visite du lieu et je vérifie la liste des prestataires. La semaine dernière, j’ai organisé un salon à Paris et j’ai rencontré de nouveaux contacts. Aujourd’hui, j’ai déjà envoyé un e-mail de suivi et j’ai préparé le premier planning pour ma prochaine cliente.</p>
+          </div>
+        </article>
+        <article class="snp-panel">
+          <h3>✍️ Writing card</h3>
+          <p>Write a short email after a client meeting. Thank the client, confirm two points, and mention one next step.</p>
+          <p><strong>Safe route:</strong> greeting → thank you → confirmation → next step → closing</p>
+          <button class="snp-btn snp-btn--small toggle-answer" data-target="writeAnswer" type="button">Show model answer</button>
+          <div id="writeAnswer" class="snp-answer" hidden>
+            <p><strong>Subject:</strong> Thank you for today’s meeting</p>
+            <p>Dear Madam,<br>
+              Thank you for your time today. It was a pleasure to speak with you about your event.<br>
+              We confirmed the ceremony space and the reception room.<br>
+              I am going to send you the updated timeline tomorrow.<br>
+              Best regards,<br>
+              Sabine</p>
+            <p class="snp-fr" data-fr><strong>Objet :</strong> Merci pour notre réunion d’aujourd’hui</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="boost" class="snp-card snp-section">
+      <div class="snp-section__head">
+        <div>
+          <p class="snp-step">Part 9 · 2 minutes</p>
+          <h2>Final boost</h2>
+        </div>
+        <button class="snp-btn snp-btn--small snp-listen" type="button" data-listen="You do not need perfect English. You need clear words, useful chunks, and the right time marker.">🔊 Listen</button>
+      </div>
+      <div class="snp-grid snp-grid--2">
+        <article class="snp-mini">
+          <h3>✅ Today you reused</h3>
+          <ul>
+            <li>wedding planner vocabulary</li>
+            <li>time markers and tense anchors</li>
+            <li>present simple</li>
+            <li>present continuous</li>
+            <li>past simple</li>
+            <li>be going to</li>
+            <li>subjects, helper words, prepositions, and connectors</li>
+            <li>a first present perfect bridge</li>
+          </ul>
+        </article>
+        <article class="snp-mini">
+          <h3>⭐ Final reminder</h3>
+          <p>You do not need long answers. You need a clear opening, one correct verb, one useful detail, and one connector.</p>
+          <p class="snp-fr" data-fr>Tu n’as pas besoin de longues réponses. Tu as besoin d’une ouverture claire, d’un verbe correct, d’un détail utile et d’un connecteur.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
