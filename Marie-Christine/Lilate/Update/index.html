@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Marie-Christine · LILATE IA exam preparation 2 — personalised medical-secretary simulator (cardiology practice) with guided vocabulary, phrases, grammar, role plays and a full exam simulation." />
+  <title>Marie-Christine · LILATE IA · Exam Prep 2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Training gate -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">BEFORE YOU ENTER · AVANT DE COMMENCER</p>
+      <h1 id="gateTitle">Your LILATE IA<br>exam simulator</h1>
+      <p>Hello Marie-Christine! This page recreates the <strong>look, rhythm and task types</strong> of the LILATE IA test, adapted to your job as a <strong>medical secretary for three cardiologists</strong>. You will train with guidance first, then under exam conditions.</p>
+      <p class="fr">Bonjour Marie-Christine ! Cette page reproduit l’apparence, le rythme et les types d’exercices du LILATE IA, adaptés à votre métier de secrétaire médicale pour trois cardiologues. Vous vous entraînez d’abord avec de l’aide, puis en conditions d’examen.</p>
+      <label class="acknowledge">
+        <input type="checkbox" id="gateCheck" />
+        <span>I understand this is an <strong>independent training simulation</strong>. It is not the official LILATE test, its questions are original, and its scores are not official CEFR results.</span>
+      </label>
+      <button class="btn primary large" id="gateBtn" type="button" disabled>Enter my exam preparation →</button>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="brand"><span class="brand-mark">✓</span><div><strong>LILATE IA · PREP 2</strong><small>MARIE-CHRISTINE · MEDICAL SECRETARY PROFILE · SPEAKEASYTISHA</small></div></div>
+    <nav class="toolbar" aria-label="Lesson controls">
+      <label class="toggle"><input id="frToggle" type="checkbox" checked><span></span><b>FR</b></label>
+      <label class="mini-control">Voice <select id="voiceSel"><option value="en-US">US</option><option value="en-GB">UK</option></select></label>
+      <label class="mini-control">Speed <select id="rateSel"><option value="0.78">Slow</option><option value="0.9" selected>Normal</option><option value="1">Natural</option></select></label>
+      <div class="font-controls"><button type="button" data-font="-1" aria-label="Smaller text">A−</button><button type="button" data-font="0">A</button><button type="button" data-font="1" aria-label="Larger text">A+</button></div>
+      <button class="btn ghost compact" id="printBtn" type="button">Print / PDF</button>
+      <button class="btn ghost compact" id="resetAll" type="button">Reset</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow light">LILATE IA · EXAM PREPARATION 2 · SESSION 13 OF 19</p>
+        <h1>Feel the real test.<br><span>Know exactly what to do.</span></h1>
+        <p class="lead">Today you will work in your professional world — the reception desk of a cardiology practice with three cardiologists — and go through the four LILATE IA parts one by one: vocabulary, phrases, grammar and word order first, then realistic tasks on a screen that looks like the real test.</p>
+        <p class="fr light">Aujourd’hui, vous travaillez dans votre univers professionnel — l’accueil d’un cabinet de cardiologie avec trois cardiologues — et vous passez les quatre parties du LILATE IA une par une : vocabulaire, phrases, grammaire et ordre des mots, puis des tâches réalistes sur un écran qui ressemble au vrai test.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#profile">Start step by step ↓</a>
+          <button class="btn outline-light" type="button" data-say="Hello Marie-Christine. Today you will prepare for the LILATE IA test in your professional world, the reception of a cardiology practice. You will welcome patients, check the doctors’ diary, pass on instructions and take down patient information. First you will learn the words and phrases you need, then you will practise realistic tasks, and finally you will take a full simulation.">▶ Listen to the goal</button>
+        </div>
+        <p class="audio-note light">🔇 Nothing plays automatically. Press ▶ when you are ready.</p>
+      </div>
+      <aside class="hero-panel">
+        <p class="mini-label light">YOUR TARGET</p>
+        <div class="stat"><strong>A2.2+</strong><span>initial level (July 2026)</span></div>
+        <div class="stat"><strong>B1.1</strong><span>target for the LILATE certificate</span></div>
+        <div class="stat"><strong>4</strong><span>parts · Welcome · Documents · Instructions · Information</span></div>
+        <div class="stat"><strong>60 s</strong><span>maximum per oral recording</span></div>
+        <p class="tiny light">From B1, LILATE issues a certificate attesting ability to work in the language.</p>
+      </aside>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="shell" id="roadmap">
+      <div class="section-head"><div><p class="eyebrow">TODAY’S ROUTE</p><h2>Ten steps — from “I understand” to “I can do it alone”.</h2></div><span class="pill" id="progressPill">0% complete</span></div>
+      <div class="route" id="routeGrid"></div>
+      <div class="meter big"><span id="routeBar"></span></div>
+    </section>
+
+    <!-- 1 PROFILE -->
+    <section class="shell" id="profile">
+      <div class="section-head"><div><p class="eyebrow">STEP 1 · YOUR PROFESSIONAL PROFILE</p><h2>The test adapts to your job — so we start with yours.</h2></div><span class="pill">Like the real start screen</span></div>
+      <div class="two-col">
+        <div class="info-card">
+          <p>Before the questions start, LILATE IA asks for your <strong>current situation</strong> and your <strong>job and sector</strong>. As a retiree, you choose <em>“Je suis à la retraite”</em> and give your <strong>former job</strong>: <strong>secrétaire médicale</strong>, in the <strong>healthcare</strong> sector. The situations will then come from that world — patients, appointments, doctors. Choose the options that are true for you — every model answer on this page will use them.</p>
+          <p class="fr">Avant les questions, le LILATE IA vous demande votre situation actuelle, votre métier et votre secteur. En tant que retraitée, choisissez « Je suis à la retraite » et indiquez votre ancien métier : secrétaire médicale, secteur santé. Les mises en situation viendront de cet univers. Choisissez ce qui est vrai pour vous — les modèles de cette page s’adapteront.</p>
+          <div class="notice neutral">💡 Tip: be precise. In the test, a precise job title (“secrétaire médicale – cabinet de cardiologie”) gives you situations that are closer to what you know. Your 30 years in programming are a bonus to mention in your introduction.</div>
+        </div>
+        <div class="profile-screen">
+          <h3>Votre test s’adapte à votre métier</h3>
+          <p class="tiny">Training reproduction of the start screen · reproduction d’entraînement</p>
+          <p class="screen-label">VOTRE SITUATION ACTUELLE</p>
+          <div class="situation-grid" id="situationGrid">
+            <button type="button" data-sit="poste">🏢 Je suis en poste</button>
+            <button type="button" data-sit="emploi">🔍 Je recherche un emploi</button>
+            <button type="button" data-sit="etudiant">🎓 Je suis étudiant(e)</button>
+            <button type="button" data-sit="retraite">🌿 Je suis à la retraite</button>
+          </div>
+          <div class="profile-fields">
+            <label>Votre (ancien) métier<select id="roleSel"></select></label>
+            <label>Secteur d’activité<select id="sectorSel"></select></label>
+            <label>Years as a medical secretary<select id="yearsSel"></select></label>
+            <label>Years in computer programming<select id="itYearsSel"></select></label>
+            <label>Today I…<select id="nowSel"></select></label>
+          </div>
+          <p class="tiny" id="situationMsg"></p>
+        </div>
+      </div>
+      <div class="model-box" id="introBox">
+        <div class="model-head"><div><p class="mini-label">YOUR PERSONAL INTRODUCTION · BUILT FROM YOUR CHOICES</p><h3>Present yourself and your former jobs</h3></div>
+          <div class="level-switch" id="introLevels"><button type="button" class="active" data-lvl="a2">A2+</button><button type="button" data-lvl="b1">B1</button></div></div>
+        <p class="model-text" id="introText"></p>
+        <p class="fr" id="introFr"></p>
+        <div class="button-row"><button class="btn secondary" type="button" id="introListen">▶ Listen</button><button class="btn ghost" type="button" id="introCopy">Copy</button></div>
+        <div class="notice warning"><strong>Grammar watch:</strong> your careers are finished → <strong>past simple</strong> (“I <u>worked</u> as a medical secretary”, “I <u>welcomed</u> the patients”, “I <u>was</u> responsible for…”). Your retirement continues → <strong>present perfect</strong> (“I <u>have been</u> retired for a few years”). And always a capital <strong>I</strong>.</div>
+      </div>
+    </section>
+
+    <!-- 2 INTERFACE TOUR -->
+    <section class="shell" id="tour">
+      <div class="section-head"><div><p class="eyebrow">STEP 2 · KNOW THE SCREEN</p><h2>Recognise every zone before you need it.</h2></div><span class="pill">Click the numbers</span></div>
+      <div class="tour-wrap">
+        <div class="tour-screen" aria-label="Training reproduction of the test screen">
+          <div class="ts-left">
+            <div class="ts-brand">LILATE <b>IA</b></div>
+            <button type="button" class="hot" data-hot="0" style="top:8px;right:6px">1</button>
+            <p class="ts-label">TEST EN COURS</p><p class="ts-row">Temps écoulé <b>12 min</b></p><p class="ts-row">Durée habituelle <b>30 à 45 min</b></p>
+            <p class="ts-label">PROGRESSION</p>
+            <p class="ts-step done">✓ Accueillir une personne</p><p class="ts-step now">2 Consulter des documents</p><p class="ts-step">3 Transmettre des consignes</p><p class="ts-step">4 Recueillir des informations</p>
+            <button type="button" class="hot" data-hot="1" style="top:126px;right:6px">2</button>
+            <div class="ts-cam">👤<small>Caméra candidat · Actif</small></div>
+            <button type="button" class="hot" data-hot="7" style="bottom:20px;right:6px">8</button>
+          </div>
+          <div class="ts-main">
+            <p class="ts-title">Choose the appointment that matches Mrs Walsh’s needs.</p>
+            <button type="button" class="hot" data-hot="2" style="top:10px;right:10px">3</button>
+            <div class="ts-doc">DOCUMENT ASSOCIÉ<br><i>Hello, I would like to see Dr Lefebvre again, in the afternoon…</i></div>
+            <button type="button" class="hot" data-hot="3" style="top:70px;right:10px">4</button>
+            <div class="ts-audio">▶ Appuyez pour écouter le document audio<br><u>Afficher le transcript</u></div>
+            <div class="ts-opt">◻ Slot A</div><div class="ts-opt">◻ Slot C</div>
+            <button type="button" class="hot" data-hot="4" style="top:178px;right:10px">5</button>
+            <div class="ts-rec">🎙 Lancer l’enregistrement · 60 s max</div>
+            <div class="ts-btns"><span class="ts-valid">Valider ma réponse</span><span class="ts-skip">Je ne sais pas répondre</span></div>
+            <button type="button" class="hot" data-hot="5" style="bottom:8px;right:10px">6</button>
+          </div>
+          <div class="ts-right">
+            <p class="ts-label">TEMPS DISPONIBLE</p><div class="ts-ring">02:18</div>
+            <button type="button" class="hot" data-hot="6" style="top:40px;right:8px">7</button>
+            <p class="ts-label">CRITÈRES D’ÉVALUATION</p><p class="ts-crit">• You identify practical options…</p><p class="ts-crit">• Your choice is justified…</p>
+          </div>
+        </div>
+        <div class="tour-explain" id="tourExplain"><p class="mini-label">CLICK A NUMBER</p><h3>Each zone has a job.</h3><p>Click ① to ⑧ on the screen to learn what each part does and what you should do.</p></div>
+      </div>
+    </section>
+
+    <!-- 3 METHOD -->
+    <section class="shell" id="method">
+      <div class="section-head"><div><p class="eyebrow">STEP 3 · THE METHOD FOR EVERY TASK</p><h2>Six moves. Same order. Every time.</h2></div></div>
+      <div class="method-grid" id="methodGrid"></div>
+      <div class="two-col">
+        <div class="strategy good"><h3>Do</h3><ul>
+          <li>Read the <strong>criteria</strong> on the right before you answer — they tell you what gives points.</li>
+          <li>Answer in <strong>2 to 4 clear sentences</strong> for oral tasks.</li>
+          <li>Use the names, numbers and times from the document or audio.</li>
+          <li>Finish with a next step or a check: <em>“Is that clear?”</em></li>
+          <li>If you make a mistake, correct it quickly and continue.</li></ul></div>
+        <div class="strategy avoid"><h3>Avoid</h3><ul>
+          <li>Clicking <em>“Je ne sais pas répondre”</em> too fast — a short, simple answer is always better than nothing.</li>
+          <li>Translating word for word from French.</li>
+          <li>Long silence while you look for a perfect sentence.</li>
+          <li>Inventing information that is not in the document.</li>
+          <li>Forgetting a key fact (day, time, number) in your answer.</li></ul></div>
+      </div>
+      <div class="rescue-strip"><strong>If you freeze:</strong><span data-say="Let me check that.">“Let me check that.”</span><span data-say="So, if I understand correctly…">“So, if I understand correctly…”</span><span data-say="The main point is…">“The main point is…”</span><span data-say="The next step is…">“The next step is…”</span></div>
+    </section>
+
+    <!-- 4–7 PART STATIONS (generated) -->
+    <div id="stations"></div>
+
+    <!-- 8 CLINIC + GAMES -->
+    <section class="shell" id="clinic">
+      <div class="section-head"><div><p class="eyebrow">STEP 8 · YOUR PERSONAL GRAMMAR CLINIC</p><h2>Six golden rules — taken from your own writing.</h2></div><span class="pill">From your initial assessment</span></div>
+      <p>These rules come from the mistakes in your initial level test. They are small, but correcting them makes your English look immediately more precise — and precision is what moves you from A2 to B1.</p>
+      <p class="fr">Ces règles viennent des erreurs de votre test de positionnement. Elles sont petites, mais les corriger rend votre anglais immédiatement plus précis — et c’est la précision qui fait passer de A2 à B1.</p>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </section>
+
+    <section class="shell" id="games">
+      <div class="section-head"><div><p class="eyebrow">STEP 8 · TRAINING GAMES</p><h2>Two quick games to fix the words and the rules.</h2></div><span class="pill" id="gamesPill">Games</span></div>
+      <div class="game-tabs"><button type="button" class="role-tab active" data-game="memory">🩺 Medical memory match</button><button type="button" class="role-tab" data-game="hunter">🔎 Error hunter</button></div>
+      <div class="game-panel" id="gameMemory">
+        <div class="game-bar"><span>Find the English word and its French translation.</span><span>Moves: <b id="memMoves">0</b> · Pairs: <b id="memPairs">0</b>/8 · <b id="memTime">00:00</b></span><button class="btn secondary compact" id="memNew" type="button">New game</button></div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <p class="feedback-line" id="memMsg"></p>
+      </div>
+      <div class="game-panel hidden" id="gameHunter">
+        <div class="game-bar"><span>Each sentence has <strong>one</strong> mistake. Click the wrong word.</span><span>First-try score: <b id="huntScore">0</b>/<b id="huntTotal">10</b></span></div>
+        <div class="hunter-card"><p class="mini-label" id="huntCounter">SENTENCE 1 OF 10</p><div class="hunt-sentence" id="huntSentence"></div><div class="feedback-line" id="huntFb"></div>
+          <div class="button-row"><button class="btn ghost" type="button" id="huntPrev">← Previous</button><button class="btn secondary" type="button" id="huntHint">💡 Rule hint</button><button class="btn ghost" type="button" id="huntShow">Show the mistake</button><button class="btn primary" type="button" id="huntNext">Next →</button></div>
+          <div class="hint-panel" id="huntHintPanel"></div></div>
+      </div>
+    </section>
+
+    <!-- 9 SIMULATION -->
+    <section class="shell" id="simulation">
+      <div class="section-head"><div><p class="eyebrow">STEP 9 · FULL EXAM SIMULATION</p><h2>Eight new situations. The four parts. One screen.</h2></div><span class="pill" id="simPill">Not started</span></div>
+      <div class="two-col">
+        <div class="info-card accent"><h3>Choose how you take it</h3>
+          <p><strong>Guided:</strong> hints, phrases, answers and models are available, and you see feedback after each task. Use it first.</p>
+          <p><strong>Exam conditions:</strong> no help, the timer moves you to the next task when time is over, and you see everything at the end — exactly like the real test.</p>
+          <p class="fr">Guidé : indices, phrases, réponses et modèles disponibles, avec un retour après chaque tâche. Conditions d’examen : aucune aide, le minuteur passe à la tâche suivante, et vous voyez tout à la fin — comme le vrai test.</p></div>
+        <div class="info-card"><h3>Before you press start</h3><ul class="check-list">
+          <li><span>✓</span><div><strong>Headphones or speakers on</strong><small>You will hear audio documents.</small></div></li>
+          <li><span>✓</span><div><strong>Microphone allowed</strong><small>Oral answers: up to 60 seconds.</small></div></li>
+          <li><span>✓</span><div><strong>Paper and pen</strong><small>Note names, numbers and times.</small></div></li>
+          <li><span>✓</span><div><strong>About 25 minutes</strong><small>The real test takes 30 to 45 minutes.</small></div></li></ul></div>
+      </div>
+      <div id="simRunner"></div>
+    </section>
+
+    <!-- 10 REPORT -->
+    <section class="shell" id="report">
+      <div class="section-head"><div><p class="eyebrow">STEP 10 · LESSON REPORT & EVALUATION</p><h2>Keep the evidence of today’s work.</h2></div></div>
+      <div class="report-grid" id="reportGrid"></div>
+      <div class="eval-box">
+        <h3>Évaluation de la séance <span class="tiny">(trainer · fiche pédagogique)</span></h3>
+        <div class="eval-cols">
+          <fieldset><legend>Compétence(s) évaluée(s)</legend><div id="evalSkills"></div></fieldset>
+          <fieldset><legend>Modalité(s) d’évaluation</legend><div id="evalModes"></div></fieldset>
+          <fieldset><legend>Niveau d’acquisition</legend><select id="evalLevel"><option>Acquis</option><option selected>En cours</option><option>Non acquis</option></select>
+            <label class="stack">Lesson URL<input id="evalUrl" type="text" value="https://speakeasytisha.github.io/Marie-Christine/Lesson_13/index.html"></label></fieldset>
+        </div>
+        <label class="stack">Observations / points à signaler<textarea id="evalNotes" rows="3" placeholder="Strengths, recurring errors, next priority…"></textarea></label>
+      </div>
+      <div class="eval-box satisfaction">
+        <h3>Your opinion · Votre avis</h3>
+        <p>How useful was this lesson for your exam preparation?</p>
+        <div class="stars" id="stars"></div>
+        <label class="stack">What helped you most? · Qu’est-ce qui vous a le plus aidée ?<select id="helpedSel"><option value="">—</option><option>The exam-style screen</option><option>Vocabulary and phrases</option><option>The grammar rules</option><option>The role plays and models</option><option>The games</option><option>The full simulation</option></select></label>
+        <label class="stack">Comment · Commentaire<textarea id="learnerComment" rows="2" placeholder="Your message to Tisha…"></textarea></label>
+      </div>
+      <div class="button-row"><button class="btn primary" type="button" id="dlHtml">Download readable report</button><button class="btn secondary" type="button" id="dlTxt">Download TXT</button><button class="btn ghost" type="button" id="copyReport">Copy results</button><button class="btn ghost" type="button" id="copyTrack">Copy fiche pédagogique line</button></div>
+      <p class="tiny" id="reportMsg">Results stay on this device. They are training results, not an official LILATE score.</p>
+    </section>
+
+    <section class="shell sources">
+      <details><summary>Official references used to design this training</summary>
+        <div class="source-links">
+          <a href="https://help.lilate.org/fr/article/comment-se-deroule-le-test-lilate-modalite-ia-1yffq7v/" target="_blank" rel="noopener">LILATE · How the IA modality works</a>
+          <a href="https://help.lilate.org/fr/article/comment-passer-mon-test-lilate-modalite-ia-10yxtas/" target="_blank" rel="noopener">LILATE · IA technical steps</a>
+          <a href="https://help.lilate.org/fr/article/obtention-du-certificat-lilate-1a9ainj/" target="_blank" rel="noopener">LILATE · Certificate and level attestation</a>
+        </div></details>
+      <p class="legal-note"><strong>Independent training notice:</strong> LILATE is a certification of LINGUEO. This page is an original training simulation created by SpeakEasyTisha. It is not affiliated with, produced or approved by LILATE, it does not reproduce official test items, and its timers and scores are for practice only.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div><strong>SpeakEasyTisha</strong> · Marie-Christine · LILATE IA Prep 2</div><a href="#top">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
