@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00947C">
+  <title>Marine · LILATE Practice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="toolkit.js"></script>
+  <script defer src="path.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#workspace" class="skip">Skip to the activity</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><strong>Marine’s Practice Studio</strong><small>LILATE IA · English for insurance</small></div></div>
+      <nav id="mode-nav" class="mode-nav" aria-label="Study mode">
+        <button data-mode="path" aria-pressed="true">🗺 My path</button>
+        <button data-mode="phrases" aria-pressed="false">💬 Phrase bank</button>
+        <button data-mode="exam" aria-pressed="false">⏱ Mock test</button>
+        <button data-mode="review" aria-pressed="false">📈 My review</button>
+      </nav>
+      <div class="preferences">
+        <span class="stars-total" title="Stars earned"><span aria-hidden="true">★</span> <strong id="star-count">0</strong><span class="muted">/15</span></span>
+        <button id="french-toggle" class="toggle" aria-pressed="false" title="Show or hide French help">FR</button>
+        <label class="sr-only" for="accent">Voice accent</label>
+        <select id="accent" title="Voice accent"><option value="en-GB">🇬🇧 UK</option><option value="en-US" selected>🇺🇸 US</option></select>
+      </div>
+    </div>
+  </header>
+  <main id="workspace" class="shell" tabindex="-1"></main>
+  <footer id="site-footer">
+    <span>SpeakEasyTisha · Tisha Douty-Dosiere, formatrice d’anglais · Unofficial practice with fictional cases</span>
+    <button id="about-button" class="link">About this practice</button>
+  </footer>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <div class="dialog-body">
+      <div class="dialog-mark" aria-hidden="true">👋</div>
+      <h2 id="welcome-title">Welcome, Marine!</h2>
+      <p>Your path has <strong>5 stops</strong>: present yourself, then the four parts of the LILATE test. Each stop is short — a warm-up, a mission, two questions and your answer. Earn ⭐ as you go, then try the timed mock.</p>
+      <p class="fr-always" lang="fr">5 étapes courtes : se présenter, puis les 4 parties du test. Gagnez des étoiles, puis faites le test blanc chronométré.</p>
+      <p class="muted small">Unofficial practice. Cases are fictional. No official score is given.</p>
+      <div class="button-row center"><button id="start-guided" class="primary big" autofocus>Let’s go →</button><button id="dismiss" class="ghost">Close</button></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="card">Please enable JavaScript to use the practice studio.</p></noscript>
+</body>
+</html>
