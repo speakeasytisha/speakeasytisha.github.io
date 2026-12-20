@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joyeux Noël, Maman ❤️ | Ton voyage en France</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="brand">🎄 <span>Pour Maman</span></div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button class="tab active" data-target="noel">🎄 <span>Ma note de Noël</span></button>
+      <button class="tab" data-target="moi">👋 <span>Me présenter</span></button>
+      <button class="tab" data-target="voyage">🚄 <span>Le voyage</span></button>
+      <button class="tab" data-target="grammaire">📘 <span>Grammaire</span></button>
+      <button class="tab" data-target="exercices">✍️ <span>Exercices</span></button>
+      <button class="tab" data-target="vocab">📚 <span>Vocabulaire</span></button>
+      <button class="tab" data-target="jeux">🎮 <span>Jeux</span></button>
+      <button class="tab" data-target="aide">📱 <span>Voix &amp; aide</span></button>
+    </nav>
+    <div class="tools">
+      <label class="switch" title="Show / hide English">
+        <input type="checkbox" id="toggleEN" checked>
+        <span class="slider"></span><span class="switch-label">English</span>
+      </label>
+      <div class="speed" title="Speaking speed">
+        <span>🐢</span>
+        <input type="range" id="rate" min="0.5" max="1.1" step="0.1" value="0.8" aria-label="Speech speed">
+        <span>🐇</span>
+      </div>
+      <div class="stars" title="Your stars">⭐ <b id="starCount">0</b></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. NOËL ================= -->
+    <section id="noel" class="panel active">
+      <div class="hero xmas-hero">
+        <div class="hero-photo wreath"><img src="images/mom-smile.jpg" alt="Mom smiling"><span class="bow">🎀</span></div>
+        <div class="hero-text">
+          <p class="script">Joyeux Noël !</p>
+          <h1>Ton cadeau de Noël : parler français 🎁</h1>
+          <p class="en">Your Christmas present: French, wrapped with all my love, just for you.</p>
+          <button class="btn gold" id="openLetter">💌 Ouvre ta note de Noël <span class="en-inline">(Open your Christmas note)</span></button>
+        </div>
+      </div>
+
+      <article class="xmas-note" id="letter" hidden>
+        <ul class="lights" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+        <h2 class="note-title">🎄 Ma note spéciale de Noël 🎄</h2>
+        <p class="center en">My special Christmas note for you. Tap a photo to see it bigger.</p>
+
+        <p class="script big">Ma chère Maman,</p>
+        <p>This Christmas, I wanted to give you something that no store could ever sell: a little piece of my world, built with my own hands and my whole heart. For years you have teased me, and sometimes been truly upset with me, because I never taught you French. Well, Maman… <strong>this is my Christmas present to you.</strong> 🎁</p>
+        <div class="note-photos" data-photos="3,4"></div>
+
+        <p>You have always been my idol. You are so beautiful that, growing up, I honestly thought no one could ever compare to you. And the older I get, the more I understand that your beauty never stopped at your face. It shines from the inside, like the lights on a Christmas tree: in your patience, your kindness, your gentle way of listening, and the way you give, and give, and give, without ever keeping count.</p>
+        <div class="note-photos" data-photos="0,1,2"></div>
+
+        <p>You became a psychologist. You earned your master's degree. You worked as a mediator in the courts, helping people find peace when everything felt broken. That is who you are: someone who brings calm, understanding and love wherever she goes. And through everything, you have always, always been there for us.</p>
+        <div class="note-photos" data-photos="6,5"></div>
+
+        <p>So I made this page so that when you land in France, you will be able to say who you are, in French, with pride. So that you can find your train, ask for help, chat with people, and live a <em>real</em> French experience. Every game, every exercise, every little sentence here was written thinking of you. 💛</p>
+        <div class="note-photos" data-photos="7,8,9"></div>
+
+        <div class="forever">
+          <p class="script big">“I love you forever and another day.”</p>
+          <p class="fr-big">Je t'aime pour toujours et un jour de plus.</p>
+          <div class="row center">
+            <button class="btn speak" data-say="Je t'aime pour toujours et un jour de plus.">🔊 Écouter</button>
+            <button class="btn speak slow" data-say="Je t'aime... pour toujours... et un jour de plus." data-rate="0.55">🐢 Lentement</button>
+          </div>
+          <p class="small en">Now it's your turn to say it… in French! Your famous words, forever ours. ❤️</p>
+        </div>
+
+        <p>Joyeux Noël, ma Maman. Tu comptes tellement pour moi.<br><span class="en">Merry Christmas, Mom. You mean so much to me.</span></p>
+        <p class="script big signature">Je t'aime, Tisha 🎄</p>
+      </article>
+
+      <div class="card wishes">
+        <h3>🎄 Tes phrases de Noël <span class="en-inline">(Your Christmas sentences)</span></h3>
+        <div id="xmasPhrases" class="phrase-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. ME PRÉSENTER ================= -->
+    <section id="moi" class="panel">
+      <h2 class="section-title">👋 Me présenter en français</h2>
+      <p class="center en">Introduce yourself with confidence. Listen, repeat, record yourself, then build your own introduction.</p>
+
+      <div class="card">
+        <h3>🌟 Mon portrait <span class="en-inline">(My portrait)</span></h3>
+        <p class="en small">This is a model. Click 🔊 to hear each sentence. Click “Tout écouter” to hear everything.</p>
+        <div id="portrait" class="phrase-list"></div>
+        <button class="btn" id="playPortrait">🔊 Tout écouter <span class="en-inline">(Play all)</span></button>
+      </div>
+
+      <div class="card">
+        <h3>🛠️ Construis ta présentation <span class="en-inline">(Build your introduction)</span></h3>
+        <p class="en small">Choose the options that fit you. Your text appears below. You can listen to it and practise it.</p>
+        <div class="builder" id="builder"></div>
+        <div class="builder-out">
+          <p id="builderText" class="fr-big"></p>
+          <p id="builderEN" class="en small"></p>
+          <div class="row">
+            <button class="btn" id="speakBuilder">🔊 Écouter ma présentation</button>
+            <button class="btn ghost" id="copyBuilder">📋 Copier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💬 Petites conversations <span class="en-inline">(Small talk)</span></h3>
+        <p class="en small">Questions people will ask you, and answers you can give. Open each one.</p>
+        <div id="smalltalk" class="accordion"></div>
+      </div>
+
+      <div class="card recorder-card">
+        <h3>🎙️ Enregistre-toi <span class="en-inline">(Record yourself)</span></h3>
+        <p class="en small">Say your introduction out loud. Then listen to yourself and compare with the model. You can download your recording to send it to Tisha!</p>
+        <div class="recorder" data-recorder="intro"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. LE VOYAGE ================= -->
+    <section id="voyage" class="panel">
+      <h2 class="section-title">🚄 De Charles de Gaulle à Nantes</h2>
+      <p class="center en">Your real journey, step by step: what you do, what you see, what you say, what you hear, and what to do if there's a problem.</p>
+
+      <div class="journey-map" id="journeyMap"></div>
+
+      <div class="card step-card" id="stepCard"></div>
+
+      <div class="row center">
+        <button class="btn ghost" id="prevStep">⬅ Étape précédente</button>
+        <button class="btn gold" id="nextStep">Étape suivante ➡</button>
+      </div>
+
+      <div class="card">
+        <h3>🎭 Scènes réelles <span class="en-inline">(Real-life scenes)</span></h3>
+        <p class="en small">Choose a scene. Read and listen to the dialogue, then practise your part. Transcript and translation can be shown or hidden.</p>
+        <select id="sceneSelect" class="select"></select>
+        <div id="scene"></div>
+      </div>
+
+      <div class="card sos">
+        <h3>🆘 En cas de problème <span class="en-inline">(If there's a problem)</span></h3>
+        <p class="en small">Don't panic! Choose your problem and you'll see exactly what to say.</p>
+        <select id="sosSelect" class="select"></select>
+        <div id="sos"></div>
+      </div>
+
+      <div class="card checklist">
+        <h3>🧳 Ma checklist de voyage <span class="en-inline">(My travel checklist)</span></h3>
+        <div id="travelChecklist"></div>
+      </div>
+    </section>
+
+    <!-- ================= 4. GRAMMAIRE ================= -->
+    <section id="grammaire" class="panel">
+      <h2 class="section-title">📘 La grammaire, simple et claire</h2>
+      <p class="center en">One rule at a time. Read the rule, listen to the examples, then do the exercises just below it.</p>
+      <div class="pill-nav" id="grammarNav"></div>
+      <div id="grammarUnit"></div>
+    </section>
+
+    <!-- ================= 5. EXERCICES ================= -->
+    <section id="exercices" class="panel">
+      <h2 class="section-title">✍️ Exercices pour tout pratiquer</h2>
+      <p class="center en">Now everything together. Each activity gives you instant feedback and a hint if you need it.</p>
+      <div class="progress-wrap"><div class="progress"><div id="exProgress"></div></div><span id="exProgressText"></span></div>
+      <div class="pill-nav" id="exNav"></div>
+      <div id="exArea"></div>
+    </section>
+
+    <!-- ================= 6. VOCABULAIRE ================= -->
+    <section id="vocab" class="panel">
+      <h2 class="section-title">📚 Vocabulaire et phrases utiles</h2>
+      <p class="center en">Words and phrases by category. Click 🔊 to listen. Click a card to flip it and test yourself.</p>
+      <div class="row center">
+        <select id="vocabCat" class="select"></select>
+        <label class="chk"><input type="checkbox" id="flipMode"> 🃏 Flashcard mode (hide English)</label>
+      </div>
+      <div id="vocabGrid" class="vocab-grid"></div>
+    </section>
+
+    <!-- ================= 7. JEUX ================= -->
+    <section id="jeux" class="panel">
+      <h2 class="section-title">🎮 On s'amuse !</h2>
+      <p class="center en">Games made just for you, Maman. Have fun and collect stars! ⭐</p>
+      <div class="game-menu" id="gameMenu"></div>
+      <div id="gameArea" class="card game-area"></div>
+    </section>
+
+    <!-- ================= 8. AIDE ================= -->
+    <section id="aide" class="panel">
+      <h2 class="section-title">📱 Les voix françaises sur ton téléphone</h2>
+      <p class="center en">For the 🔊 buttons to speak with a real French accent, your phone needs a French voice. (The boys can help with this!)</p>
+
+      <div class="card">
+        <h3>🔎 Test rapide <span class="en-inline">(Quick test)</span></h3>
+        <p id="voiceStatus" class="status"></p>
+        <div class="row">
+          <button class="btn speak" data-say="Bonjour Maman ! Bienvenue en France. Je t'aime.">🔊 Tester la voix</button>
+          <select id="voicePick" class="select"></select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3> iPhone / iPad</h3>
+          <ol>
+            <li>Open <b>Settings</b> (Réglages).</li>
+            <li>Tap <b>Accessibility</b> → <b>Spoken Content</b> → <b>Voices</b>.</li>
+            <li>Choose <b>French</b> → <b>French (France)</b>.</li>
+            <li>Tap a voice (for example <b>Thomas</b> or <b>Amélie</b>) and tap the ⬇️ download icon. “Enhanced” voices sound best.</li>
+            <li>Wait for the download (Wi-Fi is best), then <b>close Safari completely</b> and open this page again.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>🤖 Android</h3>
+          <ol>
+            <li>Open <b>Settings</b> → search for <b>“Text-to-speech”</b>.</li>
+            <li>Choose <b>Speech Services by Google</b> as the engine and tap the ⚙️ gear.</li>
+            <li>Tap <b>Install voice data</b> → <b>French (France)</b> → download a voice.</li>
+            <li>Close Chrome completely and open this page again.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>💻 Computer</h3>
+          <ol>
+            <li><b>Chrome</b> or <b>Edge</b> usually already have French voices.</li>
+            <li>On Windows: <b>Settings</b> → <b>Time &amp; language</b> → <b>Speech</b> → <b>Add voices</b> → French (France).</li>
+            <li>On Mac: <b>System Settings</b> → <b>Accessibility</b> → <b>Spoken Content</b> → <b>System voice</b> → Manage voices → French.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>🎙️ For recording</h3>
+          <ol>
+            <li>When the page asks to use the <b>microphone</b>, tap <b>Allow</b>.</li>
+            <li>On iPhone, recording works best in <b>Safari</b>.</li>
+            <li>Your recordings stay on your phone. Nothing is sent anywhere unless you download and share it.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧭 How to use this page</h3>
+        <ul class="howto">
+          <li>🎄 <b>Ma note de Noël</b>: your Christmas note with the photos.</li>
+          <li>👋 <b>Me présenter</b>: say who you are in French.</li>
+          <li>🚄 <b>Le voyage</b>: the train trip from the airport to Nantes, step by step.</li>
+          <li>📘 <b>Grammaire</b>: short rules + exercises right after each rule.</li>
+          <li>✍️ <b>Exercices</b>: mixed practice with instant correction.</li>
+          <li>📚 <b>Vocabulaire</b>: words by category, with sound.</li>
+          <li>🎮 <b>Jeux</b>: games for fun!</li>
+          <li>🔤 The <b>English</b> switch at the top shows or hides translations. 🐢🐇 changes the speaking speed. Your ⭐ stars are saved on this device.</li>
+        </ul>
+        <button class="btn ghost" id="resetAll">♻️ Reset all my stars and answers</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script">Je t'aime pour toujours et un jour de plus.</p>
+    <p>Fait avec amour par ta fille, Tisha · Noël 2026 🎄</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav lb-next" aria-label="Next">›</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
