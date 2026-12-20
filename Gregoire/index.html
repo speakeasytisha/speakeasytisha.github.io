@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Lanterne · Le français de Greg &amp; Susan</title>
+  <meta name="description" content="A personal French lesson for Greg and Susan: present your work, your village and your values in French.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="lamp" aria-hidden="true">🏮</span> La Lanterne · Greg &amp; Susan</div>
+    <div class="tools">
+      <button class="pill-btn" id="toggle-en" aria-pressed="false" title="Show or hide the English translations">🇬🇧 English: off</button>
+      <div class="voice-box">
+        <label for="voice-select">🇫🇷 Voix</label>
+        <select id="voice-select" aria-label="French (France) voice"></select>
+      </div>
+      <button class="pill-btn" id="print-btn" title="Print the summary sheet">🖨️ Fiche</button>
+      <button class="pill-btn" id="reset-all" title="Reset every exercise and game">↺ Tout recommencer</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <span>Votre progression</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <strong id="progress-text">0 %</strong>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button class="tab active" data-panel="p-lettre"><span class="ico">💌</span> La lettre</button>
+  <button class="tab" data-panel="p-histoire"><span class="ico">🏡</span> Votre histoire</button>
+  <button class="tab" data-panel="p-vocab"><span class="ico">📚</span> Vocabulaire</button>
+  <button class="tab" data-panel="p-grammaire"><span class="ico">🧭</span> Grammaire</button>
+  <button class="tab" data-panel="p-presenter"><span class="ico">🎤</span> Présenter</button>
+  <button class="tab" data-panel="p-exercices"><span class="ico">🎯</span> Révision</button>
+  <button class="tab" data-panel="p-jeux"><span class="ico">🎲</span> Jeux</button>
+  <button class="tab" data-panel="p-studio"><span class="ico">🎙️</span> Studio</button>
+</nav>
+
+<main>
+
+  <!-- ===================== LETTRE ===================== -->
+  <section class="panel active" id="p-lettre">
+    <div class="hero">
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="snow" id="snow" aria-hidden="true"></div>
+      <div class="kicker" style="color:#F6C661">Une leçon de français écrite pour vous</div>
+      <h1>La Lanterne<br><em>Le français de Greg &amp; Susan</em></h1>
+      <p class="lead">Quand on prend soin de ceux qui prennent soin des enfants, toute une ville s'illumine.</p>
+      <p class="en">When you care for the people who care for children, a whole city lights up.</p>
+      <div class="hero-badges">
+        <span class="badge">🏮 Friends Center for Children</span>
+        <span class="badge">🏡 Teacher Housing Initiative</span>
+        <span class="badge">🏆 Prix du public · Harvard 2024</span>
+        <span class="badge">🇫🇷 Français de France</span>
+      </div>
+      <div id="hero-village"></div>
+    </div>
+
+    <div class="letter-wrap">
+      <article class="envelope">
+        <div class="seal" aria-hidden="true">T</div>
+        <div class="letter-tabs">
+          <button class="chip-btn active" data-letter="en">In English</button>
+          <button class="chip-btn" data-letter="fr">En français</button>
+        </div>
+        <div class="letter" id="letter-en"></div>
+        <div class="letter" id="letter-fr" hidden></div>
+      </article>
+    </div>
+
+    <section class="memories" aria-label="Souvenirs">
+      <div class="kicker" style="text-align:center">Des souvenirs précieux</div>
+      <h3 class="section-title" style="text-align:center;margin-top:4px">📷 Toujours là, depuis le début</h3>
+      <p class="section-sub" style="text-align:center">Always there, from the very beginning.</p>
+      <div class="polaroids">
+        <figure class="polaroid tilt-l">
+          <img src="images/tisha-sourire.jpg" alt="Tisha as a little girl, smiling on her tricycle" loading="lazy">
+          <figcaption>Un grand sourire et en route !<small>A big smile, and off I go!</small></figcaption>
+        </figure>
+        <figure class="polaroid feature">
+          <img src="images/greg-tricycle.jpg" alt="Greg helping little Tisha ride her tricycle" loading="lazy">
+          <figcaption>Greg, toujours là pour m'aider à avancer<small>Greg, always there to help me move forward</small></figcaption>
+        </figure>
+        <figure class="polaroid tilt-r">
+          <img src="images/tisha-fleurs.jpg" alt="Tisha as a toddler lying in a field of flowers" loading="lazy">
+          <figcaption>Dans les fleurs des champs<small>Among the wildflowers</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="card" style="max-width:760px;margin:20px auto">
+      <h3>🧭 Comment utiliser cette leçon</h3>
+      <p class="en" style="display:block;font-style:normal;color:var(--ink)">How to use this lesson: go through the tabs in order, at your own pace. Every 🔊 button reads the French aloud with a France-French voice (nothing plays on its own). Use <b>🇬🇧 English</b> at the top to show or hide the translations, and <b>🐢</b> to hear a slower version.</p>
+      <ol>
+        <li><b>Votre histoire</b>: your story, in French. <span class="en">Read and listen to your own story.</span></li>
+        <li><b>Vocabulaire</b>: the words of your world, by category. <span class="en">Your vocabulary, sorted by theme.</span></li>
+        <li><b>Grammaire</b>: every rule, step by step, each followed by its exercises. <span class="en">Each rule is followed by its own exercises, from easier to harder.</span></li>
+        <li><b>Présenter</b>: build and practise your presentation. <span class="en">Build your own presentation, with models.</span></li>
+        <li><b>Révision finale</b> &amp; <b>Jeux</b>: mix everything together, then play. <span class="en">A final mixed review, and games.</span></li>
+        <li><b>Studio</b>: record yourselves and listen back. <span class="en">Record, replay and download your voice.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== HISTOIRE ===================== -->
+  <section class="panel" id="p-histoire">
+    <h2 class="section-title">🏡 Votre histoire, en français</h2>
+    <p class="section-sub">Lisez, écoutez, puis répondez. <span class="en">Read, listen, then answer.</span></p>
+    <div class="grid two">
+      <div class="card story" id="story"></div>
+      <div>
+        <div class="card">
+          <h3>Les chiffres clés</h3>
+          <p class="en">Key figures from the articles you shared.</p>
+          <div class="fact-grid" id="facts"></div>
+        </div>
+        <div class="card">
+          <h3>On parle de vous</h3>
+          <p class="en">You have been in the news. Here is how to talk about it in French.</p>
+          <div id="press"></div>
+        </div>
+      </div>
+    </div>
+    <div id="ex-story"></div>
+  </section>
+
+  <!-- ===================== VOCABULAIRE ===================== -->
+  <section class="panel" id="p-vocab">
+    <h2 class="section-title">📚 Le vocabulaire de votre monde</h2>
+    <p class="section-sub">Choisissez une catégorie. Cliquez sur 🔊 pour écouter. <span class="en">Choose a category. Click 🔊 to listen.</span></p>
+    <div class="filter-row">
+      <label for="vocab-cat"><b>Catégorie :</b></label>
+      <select id="vocab-cat"></select>
+      <input id="vocab-search" type="search" placeholder="Chercher un mot… / Search a word…">
+    </div>
+    <div class="legend">
+      <span><i style="background:#4D7A9B"></i>masculin (le / un)</span>
+      <span><i style="background:var(--terra)"></i>féminin (la / une)</span>
+      <span><i style="background:var(--gold)"></i>verbe / expression</span>
+      <span><i style="background:var(--sage)"></i>adjectif / autre</span>
+    </div>
+    <div class="vocab-grid" id="vocab-grid"></div>
+    <h3 class="section-title" style="font-size:1.5rem">🗣️ Les phrases utiles</h3>
+    <p class="section-sub">Des phrases prêtes à l'emploi. <span class="en">Ready-to-use phrases.</span></p>
+    <div class="filter-row">
+      <label for="phrase-cat"><b>Situation :</b></label>
+      <select id="phrase-cat"></select>
+    </div>
+    <div class="card" id="phrase-list"></div>
+    <h3 class="section-title" style="font-size:1.5rem">✏️ Pratiquez le vocabulaire</h3>
+    <p class="section-sub">Du plus facile au plus difficile. <span class="en">From easier to harder.</span></p>
+    <div id="vocab-ex"></div>
+  </section>
+
+  <!-- ===================== GRAMMAIRE ===================== -->
+  <section class="panel" id="p-grammaire">
+    <h2 class="section-title">🧭 La grammaire, étape par étape</h2>
+    <p class="section-sub">Une règle à la fois : lisez la règle, écoutez les exemples, puis faites les exercices juste en dessous, du plus facile au plus difficile. <span class="en">One rule at a time: read the rule, listen to the examples, then do the exercises right below it, from easier to harder. When you finish all the steps, go to the final review.</span></p>
+    <div class="stepper" id="rule-nav"></div>
+    <div id="rules"></div>
+  </section>
+
+  <!-- ===================== PRÉSENTER ===================== -->
+  <section class="panel" id="p-presenter">
+    <h2 class="section-title">🎤 Présentez ce que vous faites</h2>
+    <p class="section-sub">Construisez votre présentation, puis comparez avec les modèles. <span class="en">Build your presentation, then compare it with the models.</span></p>
+    <div class="grid two">
+      <div class="card">
+        <h3>🧱 Le constructeur de présentation</h3>
+        <p class="en">Choose your options. The French adapts to Greg or Susan (masculine/feminine agreement).</p>
+        <div id="builder"></div>
+        <div class="output" id="builder-out" aria-live="polite"></div>
+        <p class="en" id="builder-out-en"></p>
+        <div class="btn-row">
+          <button class="btn gold" id="builder-listen">🔊 Écouter</button>
+          <button class="btn ghost" id="builder-slow">🐢 Lentement</button>
+          <button class="btn ghost" id="builder-copy">📋 Copier</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>⭐ Les présentations modèles</h3>
+        <p class="en">Three levels for each of you. Show a model, listen, then read it aloud yourself.</p>
+        <div class="level-tabs" id="model-who"></div>
+        <div class="level-tabs" id="model-level"></div>
+        <div class="btn-row"><button class="btn" id="model-toggle">👀 Afficher le modèle</button></div>
+        <div class="model" id="model-box"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💬 Les questions qu'on va vous poser</h3>
+      <p class="en">Questions people will ask you, with model answers at three levels. Try to answer out loud first, then reveal.</p>
+      <div id="qa-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== EXERCICES ===================== -->
+  <section class="panel" id="p-exercices">
+    <h2 class="section-title">🎯 La révision finale : tout ensemble</h2>
+    <p class="section-sub">Vous avez fait chaque règle séparément. Maintenant, on mélange tout, du plus facile au plus difficile ! <span class="en">You practised each rule on its own in the Grammar tab. Now everything is mixed together, from easier to harder. Your first try counts for the score.</span></p>
+    <div class="filter-row">
+      <label for="ex-jump"><b>Aller à :</b></label>
+      <select id="ex-jump"></select>
+    </div>
+    <div id="exercises"></div>
+  </section>
+
+  <!-- ===================== JEUX ===================== -->
+  <section class="panel" id="p-jeux">
+    <h2 class="section-title">🎲 Les jeux</h2>
+    <p class="section-sub">Jouez ensemble : qui allume le plus de fenêtres ? <span class="en">Play together: who can light the most windows?</span></p>
+    <div class="game-tabs" id="game-tabs">
+      <button class="chip-btn active" data-game="g-village">🏘️ Allumez le village</button>
+      <button class="chip-btn" data-game="g-memory">🃏 Mémoire</button>
+      <button class="chip-btn" data-game="g-speed">⏱️ Contre la montre</button>
+      <button class="chip-btn" data-game="g-mot">🏮 Le mot mystère</button>
+    </div>
+    <div class="card game" id="g-village"></div>
+    <div class="card game" id="g-memory" hidden></div>
+    <div class="card game" id="g-speed" hidden></div>
+    <div class="card game" id="g-mot" hidden></div>
+  </section>
+
+  <!-- ===================== STUDIO ===================== -->
+  <section class="panel" id="p-studio">
+    <h2 class="section-title">🎙️ Le studio d'enregistrement</h2>
+    <p class="section-sub">Enregistrez-vous, réécoutez-vous, téléchargez. <span class="en">Record yourselves, listen back, download your recording. Your browser will ask for microphone permission the first time.</span></p>
+    <div id="studio"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>🏮 <b>La Lanterne</b> · Une leçon créée avec tout mon cœur pour Greg &amp; Susan · <span class="heart">♥</span> Tisha · SpeakEasyTisha</p>
+  <p style="opacity:.75">Joyeuses fêtes et bonne année 2027 !</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print-sheet"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
