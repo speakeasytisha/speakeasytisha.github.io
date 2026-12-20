@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Santa's Little English House</title>
+<meta name="description" content="A Christmas gift from Tisha: first English words, songs and games to play together.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="santa" viewBox="0 0 220 250">
+    <path d="M18 250 C20 196 58 176 110 176 C162 176 200 196 202 250Z" fill="#c9303a"/>
+    <path d="M98 180h24v70H98z" fill="#fff"/>
+    <ellipse cx="110" cy="122" rx="62" ry="60" fill="#f7c9a9"/>
+    <path d="M44 118 C36 176 62 226 110 234 C158 226 184 176 176 118 C168 142 150 146 138 140 C122 132 98 132 82 140 C70 146 52 142 44 118Z" fill="#fff"/>
+    <path d="M62 202q10 14 22 10q10 14 26 8q16 6 26-8q12 4 22-10" fill="none" stroke="#d9e6ec" stroke-width="4" stroke-linecap="round"/>
+    <path d="M110 148 C96 136 72 140 64 156 C80 166 100 164 110 152 C120 164 140 166 156 156 C148 140 124 136 110 148Z" fill="#fff" stroke="#d9e6ec" stroke-width="3"/>
+    <path d="M97 163q13 13 26 0z" fill="#a8323a"/>
+    <circle cx="70" cy="134" r="11" fill="#ee9a8c" opacity=".75"/><circle cx="150" cy="134" r="11" fill="#ee9a8c" opacity=".75"/>
+    <g class="blink"><circle cx="88" cy="114" r="6.5" fill="#2b2220"/><circle cx="132" cy="114" r="6.5" fill="#2b2220"/><circle cx="90.500" cy="111.500" r="2" fill="#fff"/><circle cx="134.500" cy="111.500" r="2" fill="#fff"/></g>
+    <path d="M76 99q12-9 23-2M121 97q12-7 23 2" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="110" cy="132" r="11" fill="#e8917f"/>
+    <path d="M46 88 C52 28 108 2 160 22 C188 32 200 58 198 84 C184 66 172 62 166 66 C172 74 174 82 174 88Z" fill="#c9303a"/>
+    <path d="M160 24 C182 34 192 56 192 74" stroke="#a3222c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="36" y="76" width="148" height="26" rx="13" fill="#fff"/>
+    <circle cx="198" cy="92" r="16" fill="#fff"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <button class="pill" id="slowBtn" aria-pressed="false">🐢 Slow voice</button>
+  <button class="pill" id="frBtn" aria-pressed="false">🇫🇷 Français</button>
+</header>
+
+<div id="voiceNote" class="voice-note" role="status" hidden></div>
+
+<main id="home">
+  <div class="sky">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="hello">
+      <h1 id="greeting">Merry Christmas, little star!</h1>
+      <p>Santa has opened his house for you. Tap a window and come in.</p>
+      <p class="fr">Le Père Noël t'ouvre sa maison. Touche une fenêtre et entre !</p>
+    </div>
+
+    <div class="house">
+      <div class="roof">
+        <div class="chimney"></div>
+        <button class="chimney-santa" id="hoho" aria-label="Say hello to Santa"><svg><use href="#santa"/></svg></button>
+        <svg class="roof-shape" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M500 14 L985 292 L15 292Z" fill="#b22a35"/>
+          <path d="M500 0 C512 0 520 8 532 16 L992 276 C1004 290 996 300 976 296 C950 290 944 268 920 270 C896 272 892 248 866 244 C842 242 836 218 808 214 C784 212 780 186 752 182 C728 180 720 154 694 152 C668 150 664 124 636 120 C612 118 604 92 576 92 C548 92 534 70 500 70 C466 70 452 92 424 92 C396 92 388 118 364 120 C336 124 332 150 306 152 C280 154 272 180 248 182 C220 186 216 212 192 214 C164 218 158 242 134 244 C108 248 104 272 80 270 C56 268 50 290 24 296 C4 300 -4 290 8 276 L468 16 C480 8 488 0 500 0Z" fill="#f7fbff"/>
+        </svg>
+        <a class="win attic" data-room="songs" href="#songs"><span class="pane"><span class="pic">🎵</span></span><span class="label">Sing</span></a>
+      </div>
+      <div class="lights" id="lights" aria-hidden="true"></div>
+      <nav class="walls" aria-label="Rooms">
+        <a class="win" data-room="cards" href="#cards"><span class="pane"><span class="pic">🐱</span></span><span class="label">Picture cards</span></a>
+        <a class="win" data-room="find" href="#find"><span class="pane"><span class="pic">🔍</span></span><span class="label">Where is it?</span></a>
+        <a class="win" data-room="match" href="#match"><span class="pane"><span class="pic">🧦</span></span><span class="label">Find two</span></a>
+        <a class="win" data-room="count" href="#count"><span class="pane"><span class="pic">🎄</span></span><span class="label">Count</span></a>
+        <a class="win" data-room="teddy" href="#teddy"><span class="pane"><span class="pic">🧸</span></span><span class="label">Teddy's nose</span></a>
+        <a class="door" data-room="letter" href="#letter"><span class="wreath"></span><span class="slot">✉️</span><span class="label">Santa's letter</span></a>
+        <a class="win" data-room="hide" href="#hide"><span class="pane"><span class="pic">🙈</span></span><span class="label">Hide and seek</span></a>
+        <a class="win" data-room="train" href="#train"><span class="pane"><span class="pic">🚂</span></span><span class="label">Little train</span></a>
+        <a class="win" data-room="tv" href="#tv"><span class="pane"><span class="pic">📺</span></span><span class="label">Stories and TV</span></a>
+      </nav>
+      <button class="fly" id="flyBtn" hidden>🛷 All the lights are on! Fly, Santa!</button>
+    </div>
+    <div class="ground" aria-hidden="true"></div>
+  </div>
+
+  <section class="grownups" id="grownups">
+    <div class="wrap">
+      <div class="card-from">
+        <h2>A little note from Tisha</h2>
+        <p>Dear Thomas, Céline and Ambre,</p>
+        <p>You asked me when you could start speaking English with your daughter. My answer is: right now! So I made this house for the three of you, filled with the songs, stories and games I have always loved sharing with children.</p>
+        <p>Have a lovely, happy Christmas together, Thomas, Céline and Ambre.</p>
+        <p class="small">P.S. Santa writes “Ambre” but says “Amber”, so her name sounds right in his English voice.</p>
+        <p class="sig">Tisha</p>
+        <div class="fr">
+          <p>Chers Thomas, Céline et Ambre, Thomas m'a demandé à quel moment commencer à parler anglais avec sa fille. Ma réponse : dès maintenant ! J'ai donc créé cette maison pour vous trois, avec les chansons, les histoires et les jeux que j'ai toujours aimé partager avec les enfants.</p>
+          <p>Je vous souhaite un très joyeux Noël à tous les trois.</p>
+          <p>P.S. Le Père Noël écrit « Ambre » mais prononce « Amber », pour que son prénom sonne bien avec sa voix anglaise.</p>
+        </div>
+      </div>
+
+      <h2>Say it every day</h2>
+      <p>Tap a sentence to hear it.</p>
+      <div class="chips" id="dayTabs"></div>
+      <ul class="phrases" id="phrases"></ul>
+
+      <h2>Games with no screen</h2>
+      <div class="games" id="offscreen"></div>
+
+      <h2>Books for the sofa</h2>
+      <div class="books" id="books"></div>
+      <footer>Made with love by Tisha. Merry Christmas!</footer>
+    </div>
+  </section>
+</main>
+
+<div id="rooms"></div>
+<div id="flight" class="flight" hidden aria-hidden="true"></div>
+<dialog id="tvDialog"><div class="tvset"><div class="screen" id="tvScreen"></div><div class="tvbar"><span id="tvTitle"></span><a id="tvLink" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" id="tvClose">Turn off the TV</button></div></div></dialog>
+<div id="printSheet"></div>
+<script src="script.js"></script>
+</body>
+</html>
