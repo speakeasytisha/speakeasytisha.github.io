@@ -130,7 +130,7 @@
      1. NOËL
      ========================================================= */
   const photos = [
-    { src: "mom-portrait-tree.jpg", fr: "Ma plus belle étoile ⭐", en: "My brightest star" },
+    { src: "tisha-portrait-tree.jpg", fr: "Moi, ta fille qui t'aime 💛", en: "Me, your daughter who loves you" },
     { src: "mom-smile.jpg", fr: "Mon plus beau cadeau 🎁", en: "My most beautiful gift" },
     { src: "mom-sunset.jpg", fr: "Belle comme une nuit de Noël", en: "As beautiful as Christmas night" },
     { src: "us-selfie.jpg", fr: "Toi et moi ❤️", en: "You and me, cheek to cheek" },
