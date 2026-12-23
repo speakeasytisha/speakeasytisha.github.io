@@ -890,27 +890,27 @@ const TRUE_FALSE = [
 ];
 
 /* =========================================================
-   THE CHRISTMAS EXPERIENCE — data for the three homes
+   THE CHRISTMAS EXPERIENCE — data for the four homes
    ========================================================= */
 const HOMES = {
  us:{ key:"us", flag:"🇺🇸", country:"an American home", family:"The Miller family", city:"Boston, Massachusetts", house:"🏡",
    host:{name:"Emma", av:"👩🏼"}, partner:{name:"David", av:"👨🏻"}, kids:[{name:"Lily", av:"👧🏼"},{name:"Max", av:"👦🏼"}], grandma:{name:"Grandma Jean", av:"👵🏼"},
    guest:{name:"Julien", av:"🧔🏻"}, cur:"$", santa:"Santa", sweater:"ugly Christmas sweater", cookies:"cookies",
-   inv:{event:"Christmas dinner", subject:"Christmas dinner at the Millers' 🎄", when:"on Thursday, December 25th at 2 pm", whenShort:"on the 25th at 2", place:"our house in Boston",
+   inv:{event:"Christmas dinner", subject:"Christmas dinner at the Millers' 🎄", when:"on Friday, December 25th at 2 pm", whenShort:"on the 25th at 2", place:"our house in Boston",
         extra:"It's a potluck, so bring your favorite dish if you like!", extraShort:"Potluck, bring a dish! 🥧"},
    welcome:"Welcome to Boston! The Millers live in a big wooden house with a porch. In December, the whole street is covered in lights. Emma loves Christmas… a lot!",
    welcomeFr:"Bienvenue à Boston ! Les Miller vivent dans une grande maison en bois avec un porche. En décembre, toute la rue est illuminée."},
  uk:{ key:"uk", flag:"🇬🇧", country:"a British home", family:"The Wilson family", city:"York, England", house:"🏠",
    host:{name:"Sarah", av:"👩🏻‍🦰"}, partner:{name:"Tom", av:"👨🏼"}, kids:[{name:"Olivia", av:"👧🏻"},{name:"Harry", av:"👦🏻"}], grandma:{name:"Nana Margaret", av:"👵🏻"},
    guest:{name:"Claire", av:"👩🏽"}, cur:"£", santa:"Father Christmas", sweater:"Christmas jumper", cookies:"biscuits",
-   inv:{event:"Christmas lunch", subject:"Christmas lunch at ours? 🎄", when:"on Thursday 25th December at 12.30", whenShort:"on the 25th at 12.30", place:"our house in York",
+   inv:{event:"Christmas lunch", subject:"Christmas lunch at ours? 🎄", when:"on Friday 25th December at 12.30", whenShort:"on the 25th at 12.30", place:"our house in York",
         extra:"Don't bring anything, just your appetite (and maybe a Christmas jumper)!", extraShort:"Jumpers compulsory! 😉"},
    welcome:"Welcome to York! The Wilsons live in a cosy terraced house near the old city walls. The kitchen always smells of mince pies, and there's a cracker on every plate.",
    welcomeFr:"Bienvenue à York ! Les Wilson vivent dans une maison mitoyenne chaleureuse près des remparts. La cuisine sent toujours les mince pies."},
  fr:{ key:"fr", flag:"🇫🇷", country:"a French home", family:"The Martin family", city:"Lyon, France", house:"🏘️",
    host:{name:"Céline", av:"👩🏻"}, partner:{name:"Marc", av:"👨🏽"}, kids:[{name:"Léa", av:"👧🏽"},{name:"Hugo", av:"👦🏽"}], grandma:{name:"Mamie Josette", av:"👵🏼"},
    guest:{name:"Jessica", av:"👱🏻‍♀️"}, cur:"€", santa:"le Père Noël", sweater:"Christmas jumper", cookies:"biscuits",
-   inv:{event:"Christmas Eve dinner (the réveillon)", subject:"Réveillon at our place! 🥂", when:"on Wednesday, December 24th at 7.30 pm", whenShort:"on the 24th at 7.30", place:"our flat in Lyon",
+   inv:{event:"Christmas Eve dinner (the réveillon)", subject:"Réveillon at our place! 🥂", when:"on Thursday, December 24th at 7.30 pm", whenShort:"on the 24th at 7.30", place:"our flat in Lyon",
         extra:"We're making a real French réveillon: oysters, foie gras and a homemade Yule log!", extraShort:"Oysters & champagne! 🦪🥂"},
    welcome:"Welcome to Lyon! The Martins live in a flat in the old town. In December, the city celebrates the Festival of Lights, and the family prepares a big réveillon on the 24th.",
    welcomeFr:"Bienvenue à Lyon ! Les Martin vivent dans un appartement du Vieux-Lyon. En décembre, il y a la Fête des Lumières, et la famille prépare un grand réveillon le 24."}
@@ -1099,7 +1099,8 @@ function santaStory(h) {
   const k = h.key, S = k === "uk" ? "Father Christmas" : "Santa";
   const snack = { us:["He eats the cookies and drinks the milk. The reindeer love the carrots!","He ate the cookies and drank the milk. The reindeer loved the carrots!"],
                   uk:["He eats the mince pie and drinks the sherry. Rudolph loves his carrot!","He ate the mince pie and drank the sherry. Rudolph loved his carrot!"],
-                  fr:["He drinks the glass of milk and eats a biscuit. Delicious!","He drank the glass of milk and ate a biscuit. Delicious!"] }[k];
+                  fr:["He drinks the glass of milk and eats a biscuit. Delicious!","He drank the glass of milk and ate a biscuit. Delicious!"],
+                  au:["He eats the biscuits and drinks the cold drink: it's so hot tonight! The reindeer love the carrots.","He ate the biscuits and drank the cold drink: it was so hot that night! The reindeer loved the carrots."] }[k];
   const fill = k === "fr" ? ["He puts little presents in the children's shoes by the fireplace.","He put little presents in the children's shoes by the fireplace."]
                           : ["He fills the stockings with little presents.","He filled the stockings with little presents."];
   return [
@@ -1288,6 +1289,158 @@ const SPEAK_DICE = {
 };
 
 /* =========================================================
+   🇦🇺 THE AUSTRALIAN HOME — added to every section
+   ========================================================= */
+HOMES.au = { key:"au", flag:"🇦🇺", country:"an Australian home", family:"The Taylor family", city:"Sydney, Australia", house:"🏖️",
+  host:{name:"Chloe", av:"👩🏼"}, partner:{name:"Josh", av:"👨🏻"}, kids:[{name:"Ruby", av:"👧🏼"},{name:"Jack", av:"👦🏻"}], grandma:{name:"Nan Pat", av:"👵🏻"},
+  guest:{name:"Antoine", av:"🧑🏻"}, cur:"A$", santa:"Santa", sweater:"Christmas jumper", cookies:"biscuits",
+  inv:{event:"Christmas lunch", subject:"Aussie Christmas lunch at ours! 🦐☀️", when:"on Friday 25th December at 12 noon", whenShort:"on the 25th at 12", place:"our house in Sydney",
+       extra:"We're having a barbie (a barbecue) in the backyard and a swim at the beach in the afternoon. Bring your swimmers and some sunscreen!", extraShort:"BBQ + beach! Bring your swimmers 🩱☀️"},
+  welcome:"G'day and welcome to Sydney! The Taylors live in a bungalow ten minutes from the beach. In Australia, Christmas is in summer: it's 28°C today! There's a Christmas tree in the lounge room, a barbie in the backyard and lots of prawns in the fridge.",
+  welcomeFr:"Bienvenue à Sydney ! Les Taylor vivent dans une maison de plain-pied à dix minutes de la plage. En Australie, Noël tombe en été : il fait 28 °C aujourd’hui !"};
+
+Object.assign(GLOSS, { "barbie":"le barbecue (AU)", "swimmers":"maillot de bain (AU)", "sunscreen":"crème solaire", "backyard":"le jardin (derrière la maison)" });
+
+/* key phrases: a note for Australia in each of the 10 steps */
+["Australians say <b>Merry Christmas</b>. Invitations are relaxed: <i>“Come over for Christmas lunch, it's BYO!”</i> (BYO = bring your own drinks).",
+ "It's summer! People shop in air-conditioned <b>shopping centres</b>. In Melbourne, families queue to see the famous <b>Myer Christmas windows</b> (since 1956).",
+ "Many families have a real <b>pine tree</b> or an artificial one. Some decorate with <b>Christmas bush</b>, a native plant with little red flowers.",
+ "Aussies bake <b>rum balls</b>, <b>shortbread</b> and <b>White Christmas</b> (a no-bake slice). On TV: <b>Carols by Candlelight</b>.",
+ "On the 24th, thousands of people sing at <b>Carols by Candlelight</b>, outside, with a candle in their hand. The most famous one is in Melbourne (since 1938).",
+ "Santa comes in the middle of a <b>hot summer night</b>. Kids leave biscuits, a cold drink and carrots for the reindeer.",
+ "Presents on the <b>morning of the 25th</b>. Very often: a new cricket bat, a boogie board or pool toys!",
+ "Christmas <b>lunch</b>, often outside: <b>prawns</b>, oysters, <b>ham</b>, salads, a <b>barbie</b>, and <b>pavlova</b> for dessert.",
+ "<b>Boxing Day</b> is a public holiday: the <b>Boxing Day Test</b> (cricket) in Melbourne, the <b>Sydney to Hobart</b> yacht race, the sales… and the beach.",
+ "A quick text is fine: <i>“Thanks heaps for a ripper Christmas, mate!”</i> (thanks heaps = thank you so much)."
+].forEach((n, i) => { if (JOURNEY[i]) JOURNEY[i].notes.au = n; });
+
+/* ---------- Shopping ---------- */
+SHOP_PLACES.au = { title:"☀️ Christmas shopping… in the sunshine!", bg:"summer",
+  intro:"In Australia, December is the start of summer and the school holidays! Families buy a real pine tree at a Christmas tree farm or a roadside stall, or they put up an artificial one. In Melbourne, crowds queue to see the famous Myer Christmas windows on Bourke Street, a tradition since 1956.",
+  fr:"En Australie, décembre, c’est le début de l’été et des grandes vacances ! On achète un vrai pin dans une ferme ou au bord de la route, ou on installe un sapin artificiel.",
+  spots:[["🌲","The pine trees","Real Christmas trees in Australia are usually pine trees. At a 'choose and cut' farm, you pick your tree and cut it yourself."],
+         ["🧴","Sunscreen and a hat","It's 30°C! Before you go out, put on sunscreen, a hat and your sunnies (sunglasses). Slip, slop, slap!"],
+         ["🍦","An icy pole","An icy pole is an ice lolly (UK) or a popsicle (US). Perfect when you're choosing a tree in the heat!"],
+         ["🎅","Santa at the shopping centre","Kids take a photo with Santa in the air-conditioned shopping centre. Sometimes he wears shorts!"],
+         ["🌺","Christmas bush","A native Australian plant. Its little flowers turn red in December, so people put it in a vase as a decoration."],
+         ["🛻","The ute","You put the tree in the back of the ute (a small pick-up truck) and drive home. Very Aussie!"]],
+  links:[["🔎 Photos: Myer Christmas windows, Melbourne","https://www.google.com/search?tbm=isch&q=myer+christmas+windows+melbourne"],
+         ["🔎 Photos: Christmas at Bondi Beach","https://www.google.com/search?tbm=isch&q=bondi+beach+christmas+day"],
+         ["🔎 Photos: NSW Christmas bush","https://www.google.com/search?tbm=isch&q=nsw+christmas+bush"]]};
+TREES[0].h.au = "1.8 m"; TREES[0].p.au = "A$95";
+TREES[1].h.au = "2.4 m"; TREES[1].p.au = "A$140";
+TREES[2].h.au = "1.2 m"; TREES[2].p.au = "A$55";
+
+/* ---------- Music ---------- */
+SONGS.au = [
+ ["How to Make Gravy","Paul Kelly","1996","A man writes to his brother from prison: he will miss Christmas with the family. Fans call December 21st 'Gravy Day'!"],
+ ["White Wine in the Sun","Tim Minchin","2009","A funny and very touching song about a hot Australian Christmas with the family."],
+ ["Aussie Jingle Bells","Colin Buchanan","Kids' favourite","'Dashing through the bush in a rusty Holden ute…': the Australian words for 'Jingle Bells'."],
+ ["Go Santa Go","The Wiggles","1996","The Wiggles are a famous Australian children's band. Kids dance to this every December."],
+ ["Santa Wear Your Shorts","Hi-5","2001","A children's song: it's far too hot for a big red suit!"]
+];
+
+/* ---------- Christmas Eve ---------- */
+EVE_PLACES.au = [
+ {icon:"🏠", name:"The Taylors' house", bg:"night-in", chars:[["👧🏼","Mum, can we leave Santa a cold drink? It's so hot tonight!"],["👩🏼","Good idea! And some biscuits. Don't forget the carrots for the reindeer."],["👦🏻","Maybe kangaroos pull his sleigh in Australia!"]],
+  text:"On Christmas Eve, Aussie kids hang their stockings and leave biscuits (or a piece of Christmas cake) and a cold drink for Santa, with carrots for the reindeer. Some funny Aussie songs say that six white kangaroos pull Santa's sleigh over Australia!",
+  fr:"Le 24, les enfants australiens accrochent leur chaussette et laissent des biscuits et une boisson fraîche au Père Noël, et des carottes pour les rennes."},
+ {icon:"🕯️", name:"Carols by Candlelight", bg:"night-out", chars:[["👵🏻","I've been coming to the carols since I was a little girl!"],["👨🏻","Grab a candle, Ruby, it's starting!"],["👧🏼","Can we sing 'Aussie Jingle Bells'?"]],
+  text:"On Christmas Eve, thousands of people sit outside on picnic blankets for Carols by Candlelight. Everybody holds a candle and sings. The most famous one is at the Sidney Myer Music Bowl in Melbourne: it started in 1938 and it's on TV all over Australia. Some families also go to a church service or to midnight Mass.",
+  fr:"Le 24, des milliers de personnes s’installent dehors pour les Carols by Candlelight : chacun tient une bougie et chante. Le plus célèbre a lieu à Melbourne depuis 1938."},
+ {icon:"🦐", name:"The fish market", bg:"fish", chars:[["🧑🏻‍🍳","Two kilos of king prawns? No worries!"],["👨🏻","And a dozen oysters, please, mate!"],["👦🏻","Dad, look at that giant lobster!"]],
+  text:"Seafood is the star of an Aussie Christmas. Just before Christmas, the Sydney Fish Market stays open day and night for its famous 36-hour 'Seafood Marathon'. Thousands of people queue for prawns, oysters and lobster for Christmas lunch.",
+  fr:"Juste avant Noël, le marché aux poissons de Sydney reste ouvert 36 heures d’affilée : on fait la queue pour les crevettes, les huîtres et la langouste."}
+];
+
+/* ---------- Christmas dinner (lunch!) ---------- */
+DISHES.au = [
+ ["🦐","prawns","les crevettes","Cold king prawns: you peel them with your fingers and eat them with seafood sauce. The star of the table!"],
+ ["🦪","oysters","les huîtres","Fresh oysters with lemon, served on ice."],
+ ["🍖","glazed ham","le jambon glacé","A whole leg of ham, glazed with honey and mustard. You eat it for days!"],
+ ["🦃","roast turkey","la dinde rôtie","Some families still roast a turkey… even when it's 35°C outside!"],
+ ["🌭","the barbie","le barbecue","Sausages, steaks and seafood cooked on the barbecue in the backyard."],
+ ["🥗","salads","les salades","Potato salad, coleslaw and green salads: perfect in the heat."],
+ ["🧨","crackers","les crackers","Pull them before eating: BANG! A paper crown, a joke and a little toy."],
+ ["🍰","pavlova","la pavlova","A big meringue cake with cream and fresh fruit: strawberries, kiwi fruit and passionfruit. Australia and New Zealand both say they invented it!"],
+ ["🍮","Christmas pudding","le Christmas pudding","Plum pudding with custard or brandy butter: a British tradition."],
+ ["🥭","mangoes and cherries","les mangues et les cerises","The fruits of an Aussie summer Christmas: sweet, cold and juicy."]
+];
+TOASTS.au = "Righto, everyone, glasses up! To family, to friends and to the sunshine! Cheers, and Merry Christmas!";
+
+/* ---------- The day after ---------- */
+AFTER.au = { title:"🏏 Boxing Day: cricket, boats and the beach",
+  text:"In Australia, December 26th is Boxing Day, a public holiday (in South Australia, it's called Proclamation Day). Many people watch the Boxing Day Test (cricket) at the MCG in Melbourne, the Sydney to Hobart yacht race leaves Sydney Harbour, and others go to the sales… or to the beach!",
+  fr:"En Australie, le 26 est le Boxing Day, un jour férié : match de cricket à Melbourne, départ de la course de voiliers Sydney-Hobart, soldes… ou plage !", other:"🧔🏽",
+  turns:[["G'day! Did you have a good Christmas?",["It was great, thanks! We had prawns and a swim at the beach. How about you?","Yes, I have a good Christmas.","Christmas is finish, no?"]],
+         ["Are you watching the cricket today?",["Yes! The Boxing Day Test is on TV all day.","Yes, I watch it yesterday.","Cricket is watch me."]],
+         ["Are you going to watch the boats leave for Hobart?",["Maybe! The race starts at one o'clock in the harbour.","I go boats tomorrow yesterday.","Boats is good, no?"]],
+         ["Well, enjoy the rest of the holidays, mate!",["Thanks, you too! Happy New Year!","OK.","Me also enjoy."]]]};
+
+/* ---------- Culture: clock, passport, summaries, quiz ---------- */
+[["🕯️ Carols by Candlelight in the park (or on TV), with a picnic. It's still light outside!"],
+ ["🥤 The kids leave biscuits and a cold drink for Santa, carrots for the reindeer, and go to bed. It's still warm!"],
+ ["⛪ Midnight Mass for some. 🎅 Santa is on his way… on a hot summer night!"],
+ ["⏰ Stockings and presents! Dad blows up the new pool toys."],
+ ["🦐 Christmas LUNCH: prawns, ham, salads and pavlova. Crackers and paper crowns!"],
+ ["🏖️ A swim at the beach or in the pool, then backyard cricket."],
+ ["😴 A nap in front of the fan… then ham sandwiches for dinner."],
+ ["🏏 Boxing Day (public holiday): the cricket, the Sydney to Hobart race, the sales."]
+].forEach((t, i) => CLOCK[i].push(t[0]));
+
+[["Santa Claus (Santa)"],["the morning of the 25th"],["under the tree + stockings (at the end of the bed)"],
+ ["biscuits and a cold drink (+ carrots for the reindeer)"],["Christmas lunch, on the 25th (often outside)"],
+ ["seafood (prawns, oysters), glazed ham, turkey, a barbecue"],["pavlova, trifle, Christmas pudding, mangoes and cherries"],
+ ["cold drinks, beer, sparkling wine"],["Carols by Candlelight, the beach, backyard cricket"],
+ ["Boxing Day (public holiday): cricket and the Sydney to Hobart yacht race"],["Merry Christmas! (and G'day, mate!)"]
+].forEach((t, i) => COMPARE[i].push(t[0]));
+
+COUNTRIES.push({ cls:"c-au", flag:"🇦🇺", name:"Australia", sub:"Christmas in summer!",
+  points:["Christmas is in <b>summer</b>, during the long school holidays. It can be 30°C or more!",
+    "On Christmas Eve, people sing at <b>Carols by Candlelight</b>, outside, with candles.",
+    "Children leave biscuits and a <b>cold drink</b> for <b>Santa</b>, and carrots for the reindeer.",
+    "Presents and stockings are opened on the <b>morning of the 25th</b>.",
+    "Christmas <b>lunch</b>: <b>prawns</b>, oysters, ham, salads, a <b>barbie</b>… and <b>pavlova</b>. Then the beach or <b>backyard cricket</b>!",
+    "The 26th is <b>Boxing Day</b>, a public holiday: cricket, the <b>Sydney to Hobart</b> yacht race and the sales."]});
+
+CULTURE_QUIZ.push(
+  ["Christmas is in summer, and many families go to the beach on the 25th.","Australia 🇦🇺"],
+  ["Thousands of people sing outside with candles at Carols by Candlelight.","Australia 🇦🇺"],
+  ["Cold prawns and pavlova are typical at Christmas lunch.","Australia 🇦🇺"],
+  ["The Boxing Day Test (cricket) starts on December 26th in Melbourne.","Australia 🇦🇺"]);
+
+/* ---------- Vocabulary: a new category ---------- */
+VOCAB.push({ id:"aussie", name:"🦘 Aussie Christmas", intro:"Words you will hear at Christmas in Australia. Aussies love short words!", words:[
+  ["👋","G'day!","Bonjour !","a friendly Australian 'hello'","G'day, mate! Merry Christmas!","AU"],
+  ["🧑‍🤝‍🧑","a mate","un ami, un pote","a friend","I'm spending Christmas with my mates.","AU"],
+  ["🍖","a barbie","un barbecue","a barbecue","Let's put some prawns on the barbie!","AU"],
+  ["🦐","prawns","les crevettes","sea animals with a shell; in the US: shrimp","We eat cold prawns at Christmas.","AU / UK"],
+  ["🧊","an esky","une glacière","a box to keep drinks and food cold","Put the drinks in the esky.","AU"],
+  ["🩱","swimmers (cossie)","un maillot de bain","clothes for swimming","Don't forget your swimmers!","AU"],
+  ["🩴","thongs","des tongs","flip-flops (not underwear!)","I wear thongs to the beach.","AU"],
+  ["🕶️","sunnies","des lunettes de soleil","sunglasses","Where are my sunnies?","AU"],
+  ["🧴","sunscreen","la crème solaire","a cream that protects your skin from the sun","Put on some sunscreen before the beach.","AU"],
+  ["🛻","a ute","un pick-up","a small truck with an open back","We put the tree in the back of the ute.","AU"],
+  ["🍦","an icy pole","un esquimau, une glace à l’eau","a frozen sweet on a stick (UK: ice lolly; US: popsicle)","Can I have an icy pole, Mum?","AU"],
+  ["🍰","a pav","une pavlova","short for 'pavlova', a meringue cake with cream and fruit","Nan made a huge pav for Christmas.","AU"],
+  ["🏏","backyard cricket","le cricket dans le jardin","a family game of cricket at home","After lunch, we play backyard cricket.","AU"],
+  ["🌅","this arvo","cet après-midi","this afternoon","We're going to the beach this arvo.","AU"],
+  ["👍","No worries!","Pas de souci !","It's OK! / You're welcome!","Thanks for the present! – No worries!","AU"]
+]});
+
+/* ---------- Games ---------- */
+SORT_FOODS["🇦🇺 Australia"] = ["pavlova","king prawns","a barbie in the backyard","mangoes and cherries","rum balls","White Christmas slice"];
+TRUE_FALSE.push(["In Australia, Christmas is in winter.",false],["Carols by Candlelight is an Australian Christmas Eve tradition.",true],["In Australian English, 'thongs' are flip-flops.",true],["Australians never eat seafood at Christmas.",false]);
+QUIZ_SHOW.push({ cat:"🦘 Australia", qs:[
+  ["What season is it in Australia at Christmas?","summer!"],["What is a 'barbie' in Australia?","a barbecue"],
+  ["What's the Aussie Christmas dessert made with meringue, cream and fruit?","pavlova"],["What sport do Australians watch on Boxing Day?","cricket (the Boxing Day Test)"],
+  ["What are 'thongs' in Australian English?","flip-flops"]]});
+TABOO.push(["pavlova",["meringue","cream","fruit","dessert"]],["beach",["sand","sea","swim","summer"]],["barbecue",["grill","sausages","outside","cook"]]);
+WOULD_RATHER.push(["have a barbecue on the beach 🦐","have a roast by the fire 🔥"],["spend Christmas in Sydney 🦘","spend Christmas in Paris 🗼"]);
+TWO_TRUTHS.push(["In Australia, Christmas is in summer.","Australians often eat prawns at Christmas.","In Australia, Boxing Day is a normal working day.",2]);
+MINUTE_TOPICS.push("Christmas in summer: would you like it?","My dream Christmas in Australia");
+
+/* =========================================================
    ENGINE
    ========================================================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1341,7 +1494,7 @@ function pickVoice(lang) {
   let list = VOICES.filter(v => L(v) === want);
   if (!list.length) list = VOICES.filter(v => L(v).startsWith(want.slice(0, 2)) && L(v).includes(want.slice(3)));
   if (!list.length) list = VOICES.filter(v => L(v).startsWith("en"));
-  const pref = want === "en-gb" ? /daniel|serena|kate|arthur|google uk|libby|sonia|ryan|martha/i : /samantha|alex|allison|ava|google us|aria|jenny|guy|zira|david/i;
+  const pref = want === "en-gb" ? /daniel|serena|kate|arthur|google uk|libby|sonia|ryan|martha/i : want === "en-au" ? /karen|lee|natasha|william|catherine|annette|australia/i : /samantha|alex|allison|ava|google us|aria|jenny|guy|zira|david/i;
   return list.find(v => pref.test(v.name)) || list[0] || null;
 }
 function speak(text, opts = {}) {
@@ -1366,7 +1519,7 @@ function applyFr() { document.body.classList.toggle("no-fr", !$("#frToggle").che
 $("#frToggle").addEventListener("change", applyFr);
 $("#snowToggle").addEventListener("change", () => document.body.classList.toggle("no-snow", !$("#snowToggle").checked));
 $("#muteToggle").addEventListener("change", () => { state.mute = !$("#muteToggle").checked; save(); });
-$("#accentSel").addEventListener("change", () => toast($("#accentSel").value === "en-GB" ? "🇬🇧 British accent selected" : "🇺🇸 American accent selected"));
+$("#accentSel").addEventListener("change", () => { const v = $("#accentSel").value; toast(v === "en-GB" ? "🇬🇧 British accent selected" : v === "en-AU" ? "🇦🇺 Australian accent selected (if your device has an Australian voice)" : "🇺🇸 American accent selected"); });
 
 /* ---------- tabs ---------- */
 $$(".tab").forEach(t => t.addEventListener("click", () => openTab(t.dataset.tab)));
@@ -1436,7 +1589,7 @@ function renderJourney() {
     s.phrases.forEach(p => { const li = el("li"); li.appendChild(sayBtn(p[0])); li.appendChild(el("div", {}, `<b>${p[0]}</b><span class="fr">${p[1]}</span>`)); ul.appendChild(li); });
     body.appendChild(ul);
     const flags = el("div", { class: "flags" });
-    [["🇺🇸", "us"], ["🇬🇧", "uk"], ["🇫🇷", "fr"]].forEach(([f, k]) => flags.appendChild(el("div", { class: "flag-note" }, `${f} ${s.notes[k]}`)));
+    [["🇺🇸", "us"], ["🇬🇧", "uk"], ["🇫🇷", "fr"], ["🇦🇺", "au"]].forEach(([f, k]) => flags.appendChild(el("div", { class: "flag-note" }, `${f} ${s.notes[k]}`)));
     body.appendChild(flags);
     card.append(head, body); step.appendChild(card); tl.appendChild(step);
   });
@@ -1999,7 +2152,7 @@ function enterHome(key, card) {
 function showHome() {
   const h = curHome();
   $("#homePicker").classList.add("hidden"); $("#pickerIntro").classList.add("hidden");
-  $("#expArea").classList.remove("hidden");
+  $("#expArea").classList.remove("hidden"); $("#expArea").dataset.home = h.key;
   $("#expTop").innerHTML = "";
   const left = el("div", { class: "exp-family" }, `<span class="ef-flag">${h.flag}</span><div><b>${h.family}</b><small>${h.city} · ${h.host.av} ${h.host.name} · ${h.partner.av} ${h.partner.name} · ${h.kids[0].av} ${h.kids[0].name} · ${h.kids[1].av} ${h.kids[1].name} · ${h.grandma.av} ${h.grandma.name}</small></div>`);
   const change = el("button", { class: "btn ghost small" }, "🏘️ Visit another home");
@@ -2130,7 +2283,7 @@ CH[1] = function (h, body, ci) {
     b.addEventListener("click", () => { $$(".hotspot", spots).forEach(x => x.classList.remove("on")); b.classList.add("on"); info.innerHTML = `<b>${e} ${n}</b> · ${t} `; info.appendChild(sayBtn(n + ". " + t)); SFX.pop(); });
     spots.appendChild(b);
   });
-  stage.append(spots, person(h.kids[0].av, h.kids[0].name, h.key === "us" ? "Dad, can we get hot cocoa?" : h.key === "uk" ? "Mum, can I have a mince pie?" : "Maman, on peut goûter les bredele ?", { cls: "pos-corner" }));
+  stage.append(spots, person(h.kids[0].av, h.kids[0].name, h.key === "us" ? "Dad, can we get hot cocoa?" : h.key === "uk" ? "Mum, can I have a mince pie?" : h.key === "au" ? "Mum, can I have an icy pole? It's so hot!" : "Maman, on peut goûter les bredele ?", { cls: "pos-corner" }));
   body.append(stage, info);
   body.appendChild(el("div", { class: "links" }, `<b>📷 See real photos (opens Google Images):</b> ` + P.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")));
   // choose a tree
@@ -2255,7 +2408,7 @@ CH[2] = function (h, body, ci) {
     });
   };
   const tabs = el("div", { class: "level-tabs" });
-  [["us", "🇺🇸 American hits"], ["uk", "🇬🇧 British hits"], ["fr", "🇫🇷 French classics"]].forEach(([k, l]) => {
+  [["us", "🇺🇸 American hits"], ["uk", "🇬🇧 British hits"], ["fr", "🇫🇷 French classics"], ["au", "🇦🇺 Aussie hits"]].forEach(([k, l]) => {
     const b = el("button", { class: "level-tab" + (k === h.key ? " active" : "") }, l);
     b.addEventListener("click", () => { $$(".level-tab", tabs).forEach(x => x.classList.toggle("active", x === b)); showSongs(k); });
     tabs.appendChild(b);
@@ -2299,6 +2452,7 @@ function stBaking(h, a, ci) {
   const ing = el("div", { class: "ingredients" });
   RECIPE.ingredients.forEach(([e, t, fr]) => { const c = el("div", { class: "ing" }, `<span>${e}</span><div><b>${t}</b><small class="fr">${fr}</small></div>`); c.appendChild(sayBtn(t)); ing.appendChild(c); });
   a.appendChild(ing);
+  if (h.key === "au") a.appendChild(el("p", { class: "tiny" }, "🇦🇺 Aussie favourites: <b>rum balls</b> (chocolate balls with a little rum), <b>shortbread</b> and <b>White Christmas</b>, a no-bake slice with rice bubbles and dried fruit. No oven: it's too hot!"));
   if (h.key === "fr") a.appendChild(el("p", { class: "tiny" }, "🇫🇷 In Alsace, families bake <b>bredele</b>: many kinds of little Christmas biscuits. In English, you can say: 'small Alsatian Christmas biscuits'."));
   const mg = miniGameBox("Put the steps in order", "Click the steps of the recipe in the right order. 🧑‍🍳 Look at the verbs: preheat, mix, add, stir, roll out, cut out, bake, decorate.");
   const order = el("ol", { class: "steps-done" }); const pool = el("div", { class: "steps-pool" }); const fb = el("div", { class: "fb" });
@@ -2324,6 +2478,7 @@ function stHouse(h, a) {
 function stSweater(h, a) {
   const word = h.key === "us" ? "sweater" : "jumper";
   a.appendChild(el("p", {}, `Design the ugliest ${h.sweater} in the world! Then read the description aloud.`));
+  if (h.key === "au") a.appendChild(el("p", { class: "tiny" }, "🇦🇺 In December it's 30°C in Australia! Aussies say <b>jumper</b> (like the British), but at Christmas many people prefer a funny <b>Christmas T-shirt</b>, a Santa hat… and thongs!"));
   const f = el("div", { class: "builder" });
   const sel = (cls, arr) => `<select class="${cls}">${arr.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select>`;
   f.innerHTML = `<label>Colour${sel("sw-c", SWEATER.colors)}</label><label>On the front${sel("sw-m", SWEATER.motifs)}</label><label>Pattern${sel("sw-p", SWEATER.patterns)}</label><label>Extra${sel("sw-e", SWEATER.extras)}</label>`;
@@ -2430,7 +2585,7 @@ CH[5] = function (h, body, ci) {
   const story = santaStory(h); let step = 0, past = false, auto = false;
   body.appendChild(el("p", { class: "lead" }, `Shhh… it's the night of the 24th. Watch what happens! Click <b>Next</b>, or play the whole story. Then switch to the <b>past simple</b> to tell the story the next morning.`));
   const st = el("div", { class: "stage st-night santa-stage s0" });
-  const snack = h.key === "us" ? "🥛🍪🥕" : h.key === "uk" ? "🍷🥧🥕" : "🥛🍪";
+  const snack = h.key === "au" ? "🥤🍪🥕" : h.key === "us" ? "🥛🍪🥕" : h.key === "uk" ? "🍷🥧🥕" : "🥛🍪";
   st.innerHTML = `<div class="moon">🌕</div><div class="stars">✦ · ✧ · ✦ · ✧ · ✦</div>
    <div class="sn-house"><div class="sn-roof"></div><div class="sn-chimney"></div><div class="sn-room"><div class="sn-fire">🔥</div><div class="sn-stock">${h.key === "fr" ? "👞👞" : "🧦🧦"}</div><div class="sn-tree">🎄</div><div class="sn-gifts">🎁🎁🎁</div><div class="sn-snack">${snack}</div><div class="sn-bed">🛏️<span class="zz">💤</span></div></div></div>
    <div class="sn-sleigh">🦌🦌🛷</div><div class="sn-santa">🎅</div>`;
@@ -2467,7 +2622,7 @@ CH[5] = function (h, body, ci) {
 
 /* ---------- 7. Christmas morning ---------- */
 CH[6] = function (h, body, ci) {
-  const when = h.key === "fr" ? "🕛 Midnight on the 24th… or 8 am on the 25th: it depends on the family!" : "⏰ 6.30 am, December 25th. The kids are already awake!";
+  const when = h.key === "fr" ? "🕛 Midnight on the 24th… or 8 am on the 25th: it depends on the family!" : h.key === "au" ? "⏰ 6 am, December 25th. It's already 24°C and the kids are awake!" : "⏰ 6.30 am, December 25th. The kids are already awake!";
   body.appendChild(el("p", { class: "lead" }, `${when} Click on each present to open it, then choose the <b>polite</b> reaction.`));
   const st = el("div", { class: "stage st-morning" });
   st.appendChild(el("div", { class: "big-tree" }, "🎄"));
@@ -2502,7 +2657,7 @@ CH[6] = function (h, body, ci) {
 /* ---------- 8. Christmas dinner ---------- */
 CH[7] = function (h, body, ci) {
   const dishes = DISHES[h.key];
-  body.appendChild(el("p", { class: "lead" }, `${h.key === "fr" ? "The réveillon is served!" : "Dinner is ready!"} Click on the dishes to discover what's in them.`));
+  body.appendChild(el("p", { class: "lead" }, `${h.key === "fr" ? "The réveillon is served!" : h.key === "au" ? "Lunch is ready, in the backyard!" : "Dinner is ready!"} Click on the dishes to discover what's in them.`));
   const st = el("div", { class: "stage st-dining" });
   const top = el("div", { class: "table-people" }), bot = el("div", { class: "table-people" });
   const ppl = [h.host, h.partner, h.grandma, h.kids[0], h.kids[1], h.guest];
@@ -2556,7 +2711,7 @@ CH[8] = function (h, body, ci) {
   body.appendChild(el("h4", {}, A.title));
   const t = el("p", { class: "lead" }, A.text + " "); t.appendChild(sayBtn(A.text));
   body.append(t, el("p", { class: "fr" }, A.fr));
-  const st = el("div", { class: "stage st-" + (h.key === "uk" ? "walk" : h.key === "us" ? "mall" : "room") });
+  const st = el("div", { class: "stage st-" + (h.key === "au" ? "beach" : h.key === "uk" ? "walk" : h.key === "us" ? "mall" : "room") });
   const youP = person("🙂", "You", "", { cls: "pos-left" }), other = person(A.other, "", "", { cls: "pos-right" });
   st.append(youP, other); body.appendChild(st);
   const mg = miniGameBox("Choose the right answer", "Read (or listen to) the other person, then choose the most natural and correct answer.");
@@ -2578,7 +2733,7 @@ CH[8] = function (h, body, ci) {
     });
   };
   mg.append(log, o, fb); body.appendChild(mg); turn();
-  const lo = el("div", { class: "card" }, `<h4>🥪 Leftover ideas</h4><p>${h.key === "us" ? "Turkey sandwiches with cranberry sauce, turkey soup, pie for breakfast!" : h.key === "uk" ? "Turkey sandwiches, 'bubble and squeak' (fried leftover vegetables), cold meat with pickles." : "Cold capon, the last oysters, cheese… and the end of the Yule log!"}</p>`);
+  const lo = el("div", { class: "card" }, `<h4>🥪 Leftover ideas</h4><p>${h.key === "au" ? "Ham, ham and more ham! Ham sandwiches, ham and eggs for breakfast, cold prawns… and the last piece of pavlova." : h.key === "us" ? "Turkey sandwiches with cranberry sauce, turkey soup, pie for breakfast!" : h.key === "uk" ? "Turkey sandwiches, 'bubble and squeak' (fried leftover vegetables), cold meat with pickles." : "Cold capon, the last oysters, cheese… and the end of the Yule log!"}</p>`);
   body.appendChild(lo);
 };
 
@@ -2629,7 +2784,7 @@ function renderCulture() {
   const label = el("div", { class: "clock-label" });
   const ticks = el("div", { class: "clock-ticks" }, CLOCK.map((c, i) => `<span data-i="${i}">${c[0].replace(" · ", "<br>")}</span>`).join(""));
   const cols = el("div", { class: "clock-cols" });
-  const homes = [HOMES.us, HOMES.uk, HOMES.fr];
+  const homes = [HOMES.us, HOMES.uk, HOMES.fr, HOMES.au];
   const cards = homes.map(h => { const c = el("div", { class: "clock-col cc-" + h.key }, `<div class="cc-top">${h.flag} ${h.family}</div><div class="cc-body"></div>`); cols.appendChild(c); return c; });
   const upd = () => {
     const r = CLOCK[slider.value];
@@ -2647,7 +2802,7 @@ function renderCulture() {
   root.appendChild(ck); upd();
   // --- Passport
   state.passport = state.passport || {};
-  const pp = el("div", { class: "card passport" }, `<h3>🛂 Your Christmas Passport</h3><p>For each topic, flip the three cards to discover the answer. When you have flipped all three, you get a stamp! <span class="pill" id="stampCount"></span></p>`);
+  const pp = el("div", { class: "card passport" }, `<h3>🛂 Your Christmas Passport</h3><p>For each topic, flip the four cards to discover the answer. When you have flipped all four, you get a stamp! <span class="pill" id="stampCount"></span></p>`);
   const grid = el("div", { class: "pp-grid" });
   const countStamps = () => { $("#stampCount").textContent = `🏅 ${Object.keys(state.passport).length}/${COMPARE.length} stamps`; };
   COMPARE.forEach((row, ti) => {
@@ -2655,23 +2810,23 @@ function renderCulture() {
     const flipped = new Set();
     homes.forEach((h, k) => {
       const f = el("button", { class: "flip", type: "button" }, `<div class="flip-in"><div class="flip-front">${h.flag}<small>Click!</small></div><div class="flip-back">${row[k + 1]}</div></div>`);
-      f.addEventListener("click", () => { f.classList.toggle("on"); SFX.pop(); if (f.classList.contains("on")) speak(row[k + 1]); flipped.add(k); if (flipped.size === 3 && !state.passport[ti]) { state.passport[ti] = true; r.classList.add("stamped"); SFX.ok(); save(); countStamps(); if (Object.keys(state.passport).length === COMPARE.length) { confetti(); toast("🛂 Your passport is complete!"); } } });
+      f.addEventListener("click", () => { f.classList.toggle("on"); SFX.pop(); if (f.classList.contains("on")) speak(row[k + 1]); flipped.add(k); if (flipped.size === homes.length && !state.passport[ti]) { state.passport[ti] = true; r.classList.add("stamped"); SFX.ok(); save(); countStamps(); if (Object.keys(state.passport).length === COMPARE.length) { confetti(); toast("🛂 Your passport is complete!"); } } });
       r.appendChild(f);
     });
     grid.appendChild(r);
   });
   pp.appendChild(grid); root.appendChild(pp); countStamps();
   // --- Quiz
-  const qz = el("div", {}); root.appendChild(el("h3", { class: "sub-h" }, "🧩 Quiz: USA, UK or France?"));
+  const qz = el("div", {}); root.appendChild(el("h3", { class: "sub-h" }, "🧩 Quiz: USA, UK, France or Australia?"));
   root.appendChild(qz);
-  const opts = ["USA 🇺🇸", "UK 🇬🇧", "France 🇫🇷"];
+  const opts = ["USA 🇺🇸", "UK 🇬🇧", "France 🇫🇷", "Australia 🇦🇺"];
   renderExercise(qz, { id: "culture", title: "Which country is it?", level: 1, instr: "Read each sentence and choose the country.", type: "mcq", items: CULTURE_QUIZ.map(([q, a]) => [q, [a, ...opts.filter(o => o !== a)], "Look at your passport and the clock!"]) });
   // --- summaries + cheat sheet
   const det = el("details", { class: "key-phrases" }, `<summary>📖 Read the summaries for each country</summary>`);
   const cc = el("div", { class: "country-cards" });
   COUNTRIES.forEach(c => { const card = el("div", { class: "country " + c.cls }, `<div class="country-top"><h3>${c.flag} ${c.name}</h3><div>${c.sub}</div></div><ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>`); cc.appendChild(card); });
   det.appendChild(cc); root.appendChild(det);
-  const det2 = el("details", { class: "key-phrases" }, `<summary>📋 Cheat sheet: the full comparison table</summary><div class="table-wrap"><table class="compare"><tr><th></th><th>🇺🇸 USA</th><th>🇬🇧 UK</th><th>🇫🇷 France</th></tr>${COMPARE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>`);
+  const det2 = el("details", { class: "key-phrases" }, `<summary>📋 Cheat sheet: the full comparison table</summary><div class="table-wrap"><table class="compare"><tr><th></th><th>🇺🇸 USA</th><th>🇬🇧 UK</th><th>🇫🇷 France</th><th>🇦🇺 Australia</th></tr>${COMPARE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</table></div>`);
   root.appendChild(det2);
 }
 
@@ -2963,7 +3118,7 @@ const GAMES = [
   { id: "snowman", icon: "⛄", name: "Save the Snowman", sub: "Guess before he melts!", fn: gameSnowman },
   { id: "speed", icon: "⚡", name: "Speed Round", sub: "60 seconds, go!", fn: gameSpeed },
   { id: "search", icon: "🔍", name: "Word Search", sub: "Find 12 words", fn: gameSearch },
-  { id: "sort", icon: "🍽️", name: "Sort the Feast", sub: "USA, UK or France?", fn: gameSort },
+  { id: "sort", icon: "🍽️", name: "Sort the Feast", sub: "USA, UK, France or Australia?", fn: gameSort },
   { id: "cracker", icon: "🧨", name: "Christmas Crackers", sub: "Jokes + speaking", fn: gameCracker },
   { id: "sleigh", icon: "🛷", name: "Santa's Sleigh Race", sub: "True or false?", fn: gameSleigh }
 ];
