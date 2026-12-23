@@ -890,6 +890,404 @@ const TRUE_FALSE = [
 ];
 
 /* =========================================================
+   THE CHRISTMAS EXPERIENCE — data for the three homes
+   ========================================================= */
+const HOMES = {
+ us:{ key:"us", flag:"🇺🇸", country:"an American home", family:"The Miller family", city:"Boston, Massachusetts", house:"🏡",
+   host:{name:"Emma", av:"👩🏼"}, partner:{name:"David", av:"👨🏻"}, kids:[{name:"Lily", av:"👧🏼"},{name:"Max", av:"👦🏼"}], grandma:{name:"Grandma Jean", av:"👵🏼"},
+   guest:{name:"Julien", av:"🧔🏻"}, cur:"$", santa:"Santa", sweater:"ugly Christmas sweater", cookies:"cookies",
+   inv:{event:"Christmas dinner", subject:"Christmas dinner at the Millers' 🎄", when:"on Thursday, December 25th at 2 pm", whenShort:"on the 25th at 2", place:"our house in Boston",
+        extra:"It's a potluck, so bring your favorite dish if you like!", extraShort:"Potluck, bring a dish! 🥧"},
+   welcome:"Welcome to Boston! The Millers live in a big wooden house with a porch. In December, the whole street is covered in lights. Emma loves Christmas… a lot!",
+   welcomeFr:"Bienvenue à Boston ! Les Miller vivent dans une grande maison en bois avec un porche. En décembre, toute la rue est illuminée."},
+ uk:{ key:"uk", flag:"🇬🇧", country:"a British home", family:"The Wilson family", city:"York, England", house:"🏠",
+   host:{name:"Sarah", av:"👩🏻‍🦰"}, partner:{name:"Tom", av:"👨🏼"}, kids:[{name:"Olivia", av:"👧🏻"},{name:"Harry", av:"👦🏻"}], grandma:{name:"Nana Margaret", av:"👵🏻"},
+   guest:{name:"Claire", av:"👩🏽"}, cur:"£", santa:"Father Christmas", sweater:"Christmas jumper", cookies:"biscuits",
+   inv:{event:"Christmas lunch", subject:"Christmas lunch at ours? 🎄", when:"on Thursday 25th December at 12.30", whenShort:"on the 25th at 12.30", place:"our house in York",
+        extra:"Don't bring anything, just your appetite (and maybe a Christmas jumper)!", extraShort:"Jumpers compulsory! 😉"},
+   welcome:"Welcome to York! The Wilsons live in a cosy terraced house near the old city walls. The kitchen always smells of mince pies, and there's a cracker on every plate.",
+   welcomeFr:"Bienvenue à York ! Les Wilson vivent dans une maison mitoyenne chaleureuse près des remparts. La cuisine sent toujours les mince pies."},
+ fr:{ key:"fr", flag:"🇫🇷", country:"a French home", family:"The Martin family", city:"Lyon, France", house:"🏘️",
+   host:{name:"Céline", av:"👩🏻"}, partner:{name:"Marc", av:"👨🏽"}, kids:[{name:"Léa", av:"👧🏽"},{name:"Hugo", av:"👦🏽"}], grandma:{name:"Mamie Josette", av:"👵🏼"},
+   guest:{name:"Jessica", av:"👱🏻‍♀️"}, cur:"€", santa:"le Père Noël", sweater:"Christmas jumper", cookies:"biscuits",
+   inv:{event:"Christmas Eve dinner (the réveillon)", subject:"Réveillon at our place! 🥂", when:"on Wednesday, December 24th at 7.30 pm", whenShort:"on the 24th at 7.30", place:"our flat in Lyon",
+        extra:"We're making a real French réveillon: oysters, foie gras and a homemade Yule log!", extraShort:"Oysters & champagne! 🦪🥂"},
+   welcome:"Welcome to Lyon! The Martins live in a flat in the old town. In December, the city celebrates the Festival of Lights, and the family prepares a big réveillon on the 24th.",
+   welcomeFr:"Bienvenue à Lyon ! Les Martin vivent dans un appartement du Vieux-Lyon. En décembre, il y a la Fête des Lumières, et la famille prépare un grand réveillon le 24."}
+};
+
+const CHAPTERS = [
+ {icon:"📩", title:"The invitation"}, {icon:"🛍️", title:"Shopping"}, {icon:"🎄", title:"Decorating"},
+ {icon:"🍪", title:"Getting ready"}, {icon:"🌙", title:"Christmas Eve"}, {icon:"🎅", title:"Santa's night"},
+ {icon:"🎁", title:"Christmas morning"}, {icon:"🦃", title:"Christmas dinner"}, {icon:"🛋️", title:"The day after"}, {icon:"💌", title:"Thank you!"}
+];
+
+const GLOSS = {
+ "hosting":"recevoir (des invités)", "delighted":"ravi(e)", "join us":"se joindre à nous", "RSVP":"répondre (s’il vous plaît)",
+ "potluck":"repas où chacun apporte un plat", "let me know":"tiens-moi au courant / dis-moi", "appetite":"appétit", "compulsory":"obligatoire",
+ "réveillon":"le grand dîner du 24", "at ours":"chez nous (UK)", "our place":"chez nous", "homemade":"fait maison", "Can you come":"Tu peux venir ?",
+ "would love you to come":"aimerions beaucoup que tu viennes", "Yule log":"bûche de Noël", "favorite dish":"plat préféré", "Jumpers":"pulls"
+};
+
+const MEDIUMS = [
+ {id:"post", icon:"📮", name:"A card by post", fly:"✉️", tip:"A card is the most traditional and formal way. Use 'Dear…' and 'With love'."},
+ {id:"email", icon:"📧", name:"An email", fly:"📧", tip:"An email has a subject line. It can be friendly but complete: day, time, place, RSVP."},
+ {id:"sms", icon:"📱", name:"A text (SMS)", fly:"💬", tip:"A text is short and informal: no 'Dear', short sentences, emojis, 'xx' for kisses (UK)."},
+ {id:"whatsapp", icon:"🟢", name:"WhatsApp", fly:"💚", tip:"WhatsApp is informal. You can add emojis… or send a voice note!"},
+ {id:"social", icon:"📸", name:"Social media (DM)", fly:"📲", tip:"A direct message (DM) on Instagram or Facebook: very informal, lots of emojis."}
+];
+
+function invitationText(h, m) {
+  const i = h.inv, g = h.guest.name, host = h.host.name;
+  switch (m) {
+    case "post": return `Dear ${g},\n\nWe would be delighted if you could join us for ${i.event} ${i.when} at ${i.place}.\n\n${i.extra}\n\nPlease RSVP by December 15th.\n\nWith love,\n${host} & family`;
+    case "email": return `Subject: ${i.subject}\n\nHi ${g},\n\nWe're hosting ${i.event} this year and we would love you to come! It's ${i.when} at ${i.place}.\n\n${i.extra}\n\nCan you let me know by the 15th?\n\nBest wishes,\n${host}`;
+    case "sms": return `Hi ${g}! 🎄 ${i.event} at ours ${i.whenShort}. Can you come? ${i.extraShort} xx ${host}`;
+    case "whatsapp": return `Hey ${g}!! 🎅🎄\nWe're hosting ${i.event} ${i.whenShort} 🥳\n${i.extraShort}\nCan you come? Let me know! 😘`;
+    default: return `Hey ${g}! 👋 We're doing ${i.event} ${i.whenShort} 🎄✨ Would you like to join us? Let me know! 😊`;
+  }
+}
+function replyText(h, m, yes) {
+  const g = h.guest.name, host = h.host.name, formal = (m === "post" || m === "email");
+  if (yes) return formal ? `Dear ${host},\n\nThank you so much for your lovely invitation. We'd be delighted to come! Can we bring anything?\n\nSee you soon,\n${g}` : `Yay!! 😍 We'd love to come! Thanks so much! Can I bring anything? xx ${g}`;
+  return formal ? `Dear ${host},\n\nThank you so much for thinking of us. Unfortunately, we can't come this year: we're visiting my parents. I'm really sorry!\n\nMerry Christmas,\n${g}` : `Oh no 😢 I'm so sorry, I can't make it, I'm at my parents' that day. Have a fab time! xx ${g}`;
+}
+
+/* ---------- Shopping ---------- */
+const SHOP_PLACES = {
+ us:{ title:"🌲 A Christmas tree farm in New England", bg:"farm",
+   intro:"Many American families drive to a Christmas tree farm on a weekend after Thanksgiving. They walk between the rows of trees, choose one, and sometimes cut it down themselves!",
+   fr:"Beaucoup de familles américaines vont dans une ferme de sapins après Thanksgiving. Elles choisissent un arbre et parfois le coupent elles-mêmes !",
+   spots:[["🌲","The rows of trees","You walk up and down the rows and look for the perfect tree: not too big, not too small!"],["🪚","A saw","At a 'choose and cut' farm, you cut down your own tree with a saw. Then a worker wraps it in netting."],["🚜","A hayride","A tractor pulls a trailer with bales of hay. Children love it!"],["☕","The hot cocoa stand","Hot cocoa with marshmallows and apple cider donuts. Yum!"],["🎅","Photos with Santa","Kids can sit on Santa's lap, tell him what they want and take a photo."],["🚗","On the car roof","You tie the tree to the roof of your car and drive home carefully."]],
+   links:[["🔎 Photos: Christmas tree farms","https://www.google.com/search?tbm=isch&q=christmas+tree+farm+new+england"],["🔎 Photos: Rockefeller Center tree, New York","https://www.google.com/search?tbm=isch&q=rockefeller+center+christmas+tree"],["🔎 Photos: decorated houses in the USA","https://www.google.com/search?tbm=isch&q=american+house+christmas+lights"]]},
+ uk:{ title:"🛖 A British Christmas market", bg:"market",
+   intro:"In November and December, many British cities have a Christmas market: little wooden huts, lights, mulled wine and handmade gifts. Famous ones: Bath, Manchester, Edinburgh and Winter Wonderland in London's Hyde Park.",
+   fr:"En novembre et décembre, beaucoup de villes britanniques ont un marché de Noël : chalets en bois, lumières, vin chaud et cadeaux faits main.",
+   spots:[["🛖","The wooden huts (stalls)","Each little hut sells something different: decorations, cheese, candles, toys…"],["🍷","Mulled wine","Hot red wine with oranges, cinnamon and cloves. Perfect when it's cold!"],["🥧","Mince pies","Little pies full of dried fruit and spices. Have one with a cup of tea!"],["🌰","Roasted chestnuts","Hot chestnuts in a paper bag: they keep your hands warm."],["⛸️","The ice rink","At Winter Wonderland you can go ice skating, ride the big wheel… and fall over!"],["🎁","Handmade gifts","Knitted hats, wooden toys, local honey: great presents!"]],
+   links:[["🔎 Photos: Bath Christmas market","https://www.google.com/search?tbm=isch&q=bath+christmas+market"],["🔎 Photos: Winter Wonderland, Hyde Park","https://www.google.com/search?tbm=isch&q=hyde+park+winter+wonderland"],["🔎 Photos: Christmas lights on Regent Street, London","https://www.google.com/search?tbm=isch&q=regent+street+christmas+lights"]]},
+ fr:{ title:"🏰 The Christmas market in Strasbourg", bg:"market",
+   intro:"Strasbourg calls itself the 'Capital of Christmas'. Its Christmas market dates back to 1570 and is one of the oldest in Europe. There's a giant tree on Place Kléber, and the whole city is decorated.",
+   fr:"Strasbourg se dit « Capitale de Noël ». Son marché date de 1570 : c’est l’un des plus anciens d’Europe.",
+   spots:[["🛖","The chalets","Hundreds of wooden chalets sell decorations, crafts and food."],["🍷","Vin chaud","Hot spiced wine. In Alsace, you can also try it with white wine!"],["🍪","Bredele","Little Alsatian Christmas biscuits in many shapes and flavours."],["🍞","Gingerbread (pain d'épices)","Soft spiced bread with honey: a speciality of Alsace."],["🎄","The great Christmas tree","A huge tree, about 30 metres tall, stands on Place Kléber."],["🥨","Pretzels","Big salty pretzels (bretzels): an Alsatian classic."]],
+   links:[["🔎 Photos: Strasbourg Christmas market","https://www.google.com/search?tbm=isch&q=strasbourg+christmas+market"],["🔎 Photos: Colmar at Christmas","https://www.google.com/search?tbm=isch&q=colmar+christmas"],["🔎 Photos: Fête des Lumières, Lyon","https://www.google.com/search?tbm=isch&q=fete+des+lumieres+lyon"]]}
+};
+
+const TREES = [
+ {name:"The Fraser fir", h:{us:"6 feet",uk:"6 feet",fr:"1.80 m"}, p:{us:"$70",uk:"£55",fr:"€45"}, scale:1, desc:"It's the most popular tree: soft needles and a lovely smell.", pick:"Great choice! It's the most popular tree on the farm."},
+ {name:"The Nordmann fir", h:{us:"8 feet",uk:"8 feet",fr:"2.40 m"}, p:{us:"$95",uk:"£75",fr:"€60"}, scale:1.25, desc:"It's taller and more expensive, but it doesn't lose its needles.", pick:"Wow, it's the tallest one! Will it fit in your living room?"},
+ {name:"The little spruce", h:{us:"4 feet",uk:"4 feet",fr:"1.20 m"}, p:{us:"$40",uk:"£30",fr:"€25"}, scale:.75, desc:"It's smaller and cheaper. Perfect for a small flat!", pick:"Perfect for a small flat! It's the cheapest one, too."}
+];
+
+const SHOP_ITEMS = [
+ ["⭐","a star",12],["💡","fairy lights",18],["🔴","a box of baubles",15],["✨","tinsel",5],["🧻","wrapping paper",6],["🎀","ribbon",4],
+ ["🍬","candy canes",3],["🧦","a stocking",9],["🌿","a wreath",25],["🏷️","gift tags",3],["👼","an angel",14],["🕯️","candles",8]
+];
+
+/* ---------- Decorating ---------- */
+const DECOS = [
+ {e:"🔴", n:"a red bauble", zone:"tree"}, {e:"🟡", n:"a gold bauble", zone:"tree"}, {e:"🔵", n:"a blue bauble", zone:"tree"},
+ {e:"🍬", n:"a candy cane", zone:"tree"}, {e:"🦌", n:"a little reindeer", zone:"tree"}, {e:"⭐", n:"the star", zone:"top"},
+ {e:"👼", n:"the angel", zone:"top"}, {e:"🎁", n:"a present", zone:"under"}, {e:"🧦", n:"a stocking", zone:"fireplace"},
+ {e:"🌿", n:"the wreath", zone:"door"}, {e:"🕯️", n:"a candle", zone:"window"}, {e:"🐈", n:"the cat", zone:"any"}
+];
+const DECO_TASKS = [
+ ["Put the star on top of the tree.","⭐","top"], ["Hang a stocking on the fireplace.","🧦","fireplace"], ["Put a present under the tree.","🎁","under"],
+ ["Hang the wreath on the door.","🌿","door"], ["Put a candle in the window.","🕯️","window"], ["Hang a red bauble on the tree.","🔴","tree"],
+ ["Put the angel on top of the tree.","👼","top"], ["Hang a candy cane on the tree.","🍬","tree"]
+];
+const ZONE_NAMES = { top:"on top of the tree", tree:"on the tree", under:"under the tree", fireplace:"on the fireplace", door:"on the door", window:"in the window", any:"in the room" };
+
+const SONGS = {
+ us:[["All I Want for Christmas Is You","Mariah Carey","1994","The most-played Christmas song of modern times. It goes back to the top of the charts every December!"],
+     ["Jingle Bell Rock","Bobby Helms","1957","A rock 'n' roll classic, heard in many films and at every Christmas party."],
+     ["White Christmas","Bing Crosby","1942","A dream of snow at Christmas. One of the best-selling singles of all time."],
+     ["Rockin' Around the Christmas Tree","Brenda Lee","1958","She recorded it when she was only 13 years old!"],
+     ["Have Yourself a Merry Little Christmas","Judy Garland","1944","A gentle, nostalgic song from the film 'Meet Me in St. Louis'."]],
+ uk:[["Last Christmas","Wham!","1984","A pop classic about a broken heart. It finally became Number 1 in the UK in 2021!"],
+     ["Fairytale of New York","The Pogues & Kirsty MacColl","1987","Often voted Britain's favourite Christmas song."],
+     ["Merry Xmas Everybody","Slade","1973","A loud glam-rock song you hear in every British pub in December."],
+     ["Driving Home for Christmas","Chris Rea","1986","The song for the long drive home on the 23rd, stuck in traffic!"],
+     ["Do They Know It's Christmas?","Band Aid","1984","A charity song with many famous British and Irish singers."]],
+ fr:[["Petit Papa Noël","Tino Rossi","1946","The most famous French Christmas song: every child in France knows it."],
+     ["Vive le vent","French words by Francis Blanche","1948","The French version of 'Jingle Bells'."],
+     ["Il est né le divin enfant","Traditional carol","19th century","A traditional carol often sung at midnight Mass."],
+     ["Douce nuit","Traditional ('Silent Night')","1818","'Silent Night' was written in Austria in 1818 and translated into hundreds of languages."]]
+};
+const UK_NO1 = "🇬🇧 In the UK, everybody wants to know: who will be the <b>Christmas Number One</b>? It's the best-selling song in the week before Christmas, and people even bet money on it!";
+
+/* ---------- Getting ready ---------- */
+const CARD_GREETINGS = ["Merry Christmas!","Happy Christmas!","Happy Holidays!","Season's Greetings!","Merry Christmas and a Happy New Year!"];
+const CARD_MESSAGES = ["Wishing you a magical Christmas with your family.","Thank you for a wonderful year. Let's meet up soon!","Have a cosy Christmas and enjoy the holidays!","Wishing you peace, joy and lots of chocolate!","Sending you lots of love this Christmas."];
+const CARD_PICS = ["🎄","⛄","🦌","🎅","⭐","🔔"];
+
+const RECIPE = {
+ ingredients:[["🌾","350 g flour","farine"],["🫚","2 tsp ground ginger","gingembre moulu"],["🟤","1 tsp cinnamon","cannelle"],["🧂","1 tsp baking soda (US) / bicarbonate of soda (UK)","bicarbonate"],["🧈","125 g butter","beurre"],["🟫","175 g brown sugar","sucre roux"],["🥚","1 egg","un œuf"],["🍯","4 tbsp molasses (US) / golden syrup (UK) / honey","mélasse / sirop / miel"]],
+ steps:["Preheat the oven to 180°C (350°F).","Mix the flour, the ginger, the cinnamon and the baking soda in a big bowl.","Add the butter and rub it in with your fingers.","Stir in the sugar, the egg and the syrup to make a dough.","Roll out the dough on a floured surface.","Cut out gingerbread men with a cookie cutter.","Bake them for 10 to 12 minutes.","Let them cool, then decorate them with icing."]
+};
+const CANDIES = ["🍬","🍭","❄️","🍫","⭐","🔴","🟢","🍒","⛄","🎀"];
+
+const SWEATER = {
+ colors:[["red","#c0283a"],["green","#1f7a4a"],["navy blue","#22315e"],["cream","#efe3c8"],["purple","#6b3fa0"]],
+ motifs:[["a reindeer","🦌"],["a snowman","⛄"],["Santa","🎅"],["a Christmas tree","🎄"],["a penguin","🐧"],["a cat in a hat","🐱"]],
+ patterns:[["snowflakes","❄️"],["stars","⭐"],["candy canes","🍬"],["hearts","❤️"],["no pattern",""]],
+ extras:[["little bells","🔔"],["pompoms","🟡"],["flashing lights","💡"],["nothing else",""]]
+};
+
+const CAROLS = [
+ { title:"Jingle Bells (chorus)", origin:"American song, 1857", lines:[
+   ["Jingle {bells}, jingle bells,", ["bells","balls","bills"]], ["Jingle all the {way}.", ["way","day","night"]],
+   ["Oh, what {fun} it is to ride", ["fun","sun","cold"]], ["In a one-horse open {sleigh}, hey!", ["sleigh","car","train"]] ]},
+ { title:"Deck the Halls", origin:"Welsh melody, English words 1862", lines:[
+   ["Deck the halls with boughs of {holly},", ["holly","jolly","lolly"]], ["Fa la la la la, la la la la.", null],
+   ["'Tis the {season} to be jolly,", ["season","reason","morning"]], ["Fa la la la la, la la la la.", null] ]},
+ { title:"We Wish You a Merry Christmas", origin:"English carol, 16th century", lines:[
+   ["We {wish} you a Merry Christmas,", ["wish","want","give"]], ["We wish you a Merry Christmas,", null],
+   ["We wish you a Merry Christmas", null], ["And a Happy New {Year}!", ["Year","Day","Week"]] ]},
+ { title:"Silent Night (first verse)", origin:"Austria, 1818", lines:[
+   ["Silent night, holy {night},", ["night","light","right"]], ["All is calm, all is {bright}.", ["bright","white","late"]],
+   ["Round yon Virgin, mother and child,", null], ["Holy infant so tender and {mild},", ["mild","wild","cold"]],
+   ["Sleep in heavenly {peace},", ["peace","sleep","snow"]], ["Sleep in heavenly peace.", null] ]}
+];
+
+/* ---------- Christmas Eve ---------- */
+const EVE_PLACES = {
+ us:[
+  {icon:"🏠", name:"The Millers' house", bg:"night-in", chars:[["👧🏼","Can I open ONE present tonight? Please?"],["👩🏼","OK, just one! Then pajamas and bed."],["👦🏼","Don't forget the cookies for Santa!"]],
+   text:"It's December 24th. The family has dinner together. The kids put on matching Christmas pajamas, open one small present, and leave milk and cookies by the fireplace, with carrots for the reindeer. Dad reads 'The Night Before Christmas'.",
+   fr:"Le 24, la famille dîne ensemble. Les enfants mettent leur pyjama de Noël, ouvrent un petit cadeau et laissent du lait et des biscuits pour le Père Noël."},
+  {icon:"⛪", name:"The church", bg:"church", chars:[["👨🏻","The candlelight service starts at 7."],["👵🏼","I love singing 'Silent Night' with the candles."]],
+   text:"Many families go to a Christmas Eve service. Some churches have a candlelight service: everyone holds a candle and sings 'Silent Night'. Some Catholics go to midnight Mass.",
+   fr:"Beaucoup de familles vont à un office la veille de Noël. Certaines églises font une veillée aux bougies."},
+  {icon:"🛰️", name:"Tracking Santa", bg:"night-out", chars:[["👦🏼","Look! Santa is over Canada now!"],["👧🏼","He's coming! We have to go to sleep!"]],
+   text:"Since 1955, NORAD (the North American Aerospace Defense Command) 'tracks' Santa on Christmas Eve. Children follow his journey around the world on a website and on the phone.",
+   fr:"Depuis 1955, le NORAD « suit » le Père Noël : les enfants suivent son voyage autour du monde en ligne."}],
+ uk:[
+  {icon:"🏠", name:"The Wilsons' house", bg:"night-in", chars:[["👦🏻","Mum, can we leave a mince pie for Father Christmas?"],["👩🏻‍🦰","Of course! And a glass of sherry, he must be cold."],["👧🏻","And a carrot for Rudolph!"]],
+   text:"On Christmas Eve, British children hang their stockings at the end of the bed or on the fireplace. They leave a mince pie and a glass of sherry for Father Christmas, and a carrot for Rudolph. Some families watch a Christmas film together.",
+   fr:"Le 24, les enfants britanniques accrochent leur chaussette au pied du lit ou à la cheminée et laissent une mince pie et un verre de sherry."},
+  {icon:"⛪", name:"The carol service", bg:"church", chars:[["👨🏼","The choir is amazing tonight."],["👵🏻","I've sung these carols for seventy years!"]],
+   text:"Many people go to a carol service or to midnight Mass. On Christmas Eve afternoon, millions of people listen to the famous 'Nine Lessons and Carols' from King's College, Cambridge, on the radio.",
+   fr:"Beaucoup de gens vont à un office de chants de Noël ou à la messe de minuit. La célèbre cérémonie de King's College, à Cambridge, passe à la radio."},
+  {icon:"🍺", name:"The local pub", bg:"pub", chars:[["👨🏼","A pint for me, and a mulled wine for Sarah!"],["🧔🏻","Merry Christmas, mate!"]],
+   text:"Before going home, some adults meet friends and neighbours at the local pub for a Christmas Eve drink. The pub is decorated, warm and full of people in Christmas jumpers.",
+   fr:"Avant de rentrer, certains adultes retrouvent amis et voisins au pub du quartier pour boire un verre."}],
+ fr:[
+  {icon:"🍽️", name:"The réveillon", bg:"night-in", chars:[["👩🏻","À table ! The oysters are ready!"],["👨🏽","Let's open the champagne!"],["👵🏼","Hugo, don't eat all the foie gras!"]],
+   text:"In France, December 24th is the big night: the réveillon. The family shares a long, elegant dinner with oysters, foie gras, smoked salmon, scallops, a capon or a turkey with chestnuts, cheese… and the Yule log. It can last until midnight!",
+   fr:"En France, le 24 est le grand soir : le réveillon. Un long dîner élégant qui peut durer jusqu’à minuit."},
+  {icon:"⛪", name:"Midnight Mass", bg:"church", chars:[["👵🏼","Hurry up, Mass starts at midnight!"],["👧🏽","Look at the crèche!"]],
+   text:"Some families go to midnight Mass. Churches display a crèche (nativity scene). In Provence, it has little clay figures called santons.",
+   fr:"Certaines familles vont à la messe de minuit. Les églises installent une crèche ; en Provence, avec des santons."},
+  {icon:"🎁", name:"Presents at midnight", bg:"night-in", chars:[["👦🏽","Is it midnight yet? Can we open them now?"],["👨🏽","Look! Le Père Noël came while we were eating!"]],
+   text:"In many French families, the children open their presents on the night of the 24th, after dinner or after midnight. In other families, they wait until the morning of the 25th. It depends on the family tradition!",
+   fr:"Dans beaucoup de familles françaises, les enfants ouvrent leurs cadeaux le soir du 24. Dans d’autres, ils attendent le 25 au matin."}]
+};
+const SANTA_PLACE = {icon:"🎅", name:"The North Pole", bg:"pole", chars:[["🎅","Ho ho ho! Big night tonight!"],["🧝","The sleigh is loaded, Santa!"],["🦌","We're ready to fly!"]],
+  text:"At the North Pole, December 24th is the busiest day of the year. The elves finish wrapping the presents, Santa checks his list twice, and the reindeer get ready for the longest night.",
+  fr:"Au pôle Nord, le 24 est le jour le plus chargé de l’année : les lutins emballent, le Père Noël vérifie sa liste deux fois et les rennes se préparent."};
+const SANTA_SCHEDULE = [
+ ["7 am","___ the naughty-or-nice list twice.",["Check","Eat","Sleep"]],
+ ["10 am","___ the last presents with the elves.",["Wrap","Drink","Open"]],
+ ["2 pm","___ the sleigh with millions of presents.",["Load","Wash","Wear"]],
+ ["4 pm","___ the reindeer: carrots and oats!",["Feed","Ride","Paint"]],
+ ["5 pm","___ on the red suit and the big black boots.",["Put","Take","Make"]],
+ ["6 pm","___ off from the North Pole. Ho ho ho!",["Take","Put","Get"]]
+];
+
+/* ---------- Santa's night (animated story) ---------- */
+function santaStory(h) {
+  const k = h.key, S = k === "uk" ? "Father Christmas" : "Santa";
+  const snack = { us:["He eats the cookies and drinks the milk. The reindeer love the carrots!","He ate the cookies and drank the milk. The reindeer loved the carrots!"],
+                  uk:["He eats the mince pie and drinks the sherry. Rudolph loves his carrot!","He ate the mince pie and drank the sherry. Rudolph loved his carrot!"],
+                  fr:["He drinks the glass of milk and eats a biscuit. Delicious!","He drank the glass of milk and ate a biscuit. Delicious!"] }[k];
+  const fill = k === "fr" ? ["He puts little presents in the children's shoes by the fireplace.","He put little presents in the children's shoes by the fireplace."]
+                          : ["He fills the stockings with little presents.","He filled the stockings with little presents."];
+  return [
+   ["It's midnight on Christmas Eve. The children are fast asleep.","It was midnight on Christmas Eve. The children were fast asleep."],
+   [`${S}'s sleigh flies across the starry sky.`,`${S}'s sleigh flew across the starry sky.`],
+   ["The reindeer land softly on the roof.","The reindeer landed softly on the roof."],
+   [`${S} climbs down the chimney with his big sack.`,`${S} climbed down the chimney with his big sack.`],
+   fill,
+   ["He puts the presents under the tree.","He put the presents under the tree."],
+   snack,
+   ["He goes back up the chimney and flies away: 'Merry Christmas to all, and to all a good night!'","He went back up the chimney and flew away: 'Merry Christmas to all, and to all a good night!'"]
+  ];
+}
+
+/* ---------- Christmas morning ---------- */
+const GIFTS = [
+ {from:"Grandma", e:"🧣", n:"a hand-knitted scarf", fr:"une écharpe tricotée main",
+  r:[["Oh, it's beautiful! Did you knit it yourself? Thank you!",1],["It's a bit ugly, no?",0],["I already have a scarf.",0]]},
+ {from:"Santa", e:"🚲", n:"a new bike", fr:"un nouveau vélo",
+  r:[["Wow! A bike! It's exactly what I wanted!",1],["Is that all?",0],["I wanted a red one.",0]]},
+ {from:"your sister", e:"📚", n:"a book about London", fr:"un livre sur Londres",
+  r:[["How thoughtful! You know I love London!",1],["A book? Boring!",0],["I don't read.",0]]},
+ {from:"Secret Santa at work", e:"☕", n:"a funny mug", fr:"une tasse rigolote",
+  r:[["Ha ha, I love it! It's perfect for my coffee at work!",1],["Who bought this?",0],["I don't drink coffee, sorry.",0]]},
+ {from:"Dad", e:"🧦", n:"socks… again!", fr:"des chaussettes… encore !",
+  r:[["Socks! Thanks, Dad, you can never have too many!",1],["Socks again? Seriously?",0],["I'll give them to the dog.",0]]},
+ {from:"your best friend", e:"🎫", n:"two concert tickets", fr:"deux places de concert",
+  r:[["No way! You shouldn't have! Let's go together!",1],["Only two?",0],["Are they expensive?",0]]}
+];
+
+/* ---------- Christmas dinner ---------- */
+const DISHES = {
+ us:[["🦃","roast turkey","la dinde rôtie","A big turkey roasted in the oven for hours, often with stuffing inside."],
+     ["🍖","glazed ham","le jambon glacé","Ham covered with a sweet glaze of honey or brown sugar."],
+     ["🥔","mashed potatoes","la purée","Potatoes boiled and mashed with lots of butter and milk."],
+     ["🫗","gravy","la sauce","A hot brown sauce made with the meat juices. Pour it on the potatoes!"],
+     ["🍞","stuffing","la farce","Bread, onions, celery and herbs, cooked in or next to the turkey."],
+     ["🫘","green bean casserole","le gratin de haricots verts","Green beans with mushroom soup and crispy fried onions on top."],
+     ["🍒","cranberry sauce","la sauce aux canneberges","A sweet and sour red sauce made with cranberries."],
+     ["🥖","dinner rolls","les petits pains","Small soft bread rolls, served warm with butter."],
+     ["🥧","pecan pie","la tarte aux noix de pécan","A very sweet pie with pecan nuts and syrup."],
+     ["🥛","eggnog","le lait de poule","A creamy drink with milk, cream, eggs, sugar and nutmeg."]],
+ uk:[["🦃","roast turkey","la dinde rôtie","The star of the table, carved by the host at the table."],
+     ["🥔","roast potatoes","les pommes de terre rôties","Potatoes roasted in hot fat until they're golden and crispy."],
+     ["🌭","pigs in blankets","saucisses au bacon","Little sausages wrapped in bacon. Everybody's favourite!"],
+     ["🥬","Brussels sprouts","les choux de Bruxelles","Small green vegetables. People love them… or hate them!"],
+     ["🥕","roast parsnips","les panais rôtis","Sweet root vegetables roasted with honey."],
+     ["🫗","gravy","la sauce","A rich brown sauce. In Britain, there's gravy on everything!"],
+     ["🍞","bread sauce","la sauce au pain","A traditional white sauce made with bread, milk and onion."],
+     ["🧨","crackers","les crackers","Pull them before eating: BANG! A paper crown, a joke and a little toy."],
+     ["🍮","Christmas pudding","le Christmas pudding","A dark, heavy fruit pudding, set on fire with brandy and served with brandy butter."],
+     ["🥧","mince pies","les mince pies","Small pastries filled with dried fruit and spices."]],
+ fr:[["🦪","oysters","les huîtres","Served raw on ice, with lemon or shallot vinegar."],
+     ["🦆","foie gras","le foie gras","A rich duck or goose liver pâté, served on toast with onion chutney or fig jam."],
+     ["🐟","smoked salmon","le saumon fumé","Often served with blinis, cream and lemon."],
+     ["🐚","scallops","les coquilles Saint-Jacques","Pan-fried in butter or baked in their shells."],
+     ["🐓","capon with chestnuts","le chapon aux marrons","A big tender chicken roasted with chestnuts."],
+     ["🧀","the cheese platter","le plateau de fromages","Of course! Comté, Brie, Roquefort… with fresh bread."],
+     ["🥗","green salad","la salade verte","A light salad served with the cheese."],
+     ["🍾","champagne","le champagne","Sparkling wine from Champagne, for the toast."],
+     ["🍷","red wine","le vin rouge","A good bottle of wine with the main course."],
+     ["🪵","the Yule log","la bûche de Noël","A rolled cake in the shape of a log: chocolate, chestnut or ice cream."]]
+};
+const TOASTS = { us:"Let's raise a glass: to family, friends and a wonderful Christmas! Cheers!", uk:"Right, everyone, glasses up! To the cook! Cheers, and Happy Christmas!", fr:"Let's raise a glass of champagne! To us, and to a wonderful year! Santé! Cheers!" };
+
+/* ---------- The day after ---------- */
+const AFTER = {
+ us:{ title:"🛍️ December 26th: returns and exchanges", text:"In the USA, the 26th is a normal working day. Many people go back to the shops to return or exchange gifts that are the wrong size… and eat turkey sandwiches!",
+   fr:"Aux États-Unis, le 26 est un jour normal. Beaucoup vont rendre ou échanger des cadeaux.", other:"🧑🏾‍💼",
+   turns:[["Hi! How can I help you?",["Hi, I'd like to exchange this sweater, please. It's too small.","Give me another sweater.","Sweater small. Change it."]],
+          ["Sure. Do you have the receipt?",["Yes, here's the gift receipt.","Yes, I have it yesterday.","No receipt you."]],
+          ["What size would you like?",["A large, please.","I would like big.","Large is me."]],
+          ["Here you go! Anything else?",["No, that's all. Thank you, have a nice day!","No. Bye.","Yes, give me money."]]]},
+ uk:{ title:"🚶 Boxing Day: a walk in the countryside", text:"In the UK, December 26th is Boxing Day, a public holiday. People go for long walks, watch football, eat leftovers and go to the Boxing Day sales.",
+   fr:"Au Royaume-Uni, le 26 est le Boxing Day, un jour férié : promenades, football, restes et soldes.", other:"👴🏻",
+   turns:[["Morning! Did you have a nice Christmas?",["Lovely, thanks! We ate far too much. How about you?","Yes, I have a nice Christmas.","Christmas is finish."]],
+          ["Off for a Boxing Day walk?",["Yes, we need to walk off the Christmas pudding!","Yes, I walk yesterday.","No, I am walk."]],
+          ["Are you going to the sales later?",["Maybe! I need to exchange a jumper that's too big.","I go sales tomorrow yesterday.","Sales is good, no?"]],
+          ["Well, enjoy the rest of the holidays!",["You too! Happy New Year!","OK.","Me also enjoy."]]]},
+ fr:{ title:"📞 December 26th: a call from an American friend", text:"In France, the 26th is a normal day (except in Alsace-Moselle, where it's a holiday). The family eats the leftovers… and calls friends abroad.",
+   fr:"En France, le 26 est un jour normal (sauf en Alsace-Moselle). On mange les restes et on appelle les amis à l’étranger.", other:"👱🏻‍♀️",
+   turns:[["Hi! So, how was your French Christmas?",["It was amazing! The réveillon lasted until one in the morning!","It is amazing, the réveillon last one hour.","Good. Bye."]],
+          ["Wow! What did you eat?",["Oysters, foie gras, a capon with chestnuts and a delicious Yule log.","I eat many thing.","We have eaten yesterday oysters."]],
+          ["Are you working today?",["Yes, in France the 26th is a normal working day.","Yes, I am work today.","No, I work."]],
+          ["Well, have a great day! Talk soon!",["Thanks, you too! Speak soon!","Yes.","I have great day."]]]}
+};
+
+/* ---------- Culture: the Christmas clock ---------- */
+const CLOCK = [
+ ["24th · 6 pm","🍽️ Family dinner or a church service. The kids put on their Christmas pajamas.","🎶 Carols on the radio, last-minute wrapping, a drink at the pub.","🥂 The guests arrive for the réveillon. Champagne!"],
+ ["24th · 9 pm","🍪 The kids leave milk and cookies and go to bed (excited!).","🥧 The kids leave a mince pie and a sherry, hang their stockings and go to bed.","🦪 The réveillon dinner: oysters, foie gras, smoked salmon…"],
+ ["24th · midnight","⛪ Midnight Mass for some. 🎅 Santa is on his way!","⛪ Midnight Mass for some. 🎅 Father Christmas is on his way!","🎁 In many families, the children open their presents now!"],
+ ["25th · 6.30 am","⏰ The kids wake up and run to the tree! Stockings and presents!","⏰ Stockings first (sometimes in bed!), then presents under the tree.","😴 Everybody is asleep after the réveillon… (some open presents now)."],
+ ["25th · 1 pm","🥞 A Christmas brunch, playing with new toys, calling family.","🦃 Christmas LUNCH: turkey, crackers and paper crowns!","🍽️ The family lunch: capon, cheese, the bûche… again!"],
+ ["25th · 3 pm","🏀 Basketball and football games on TV, preparing dinner.","📺 The King's Speech on TV. Then a walk or a nap.","🚶 A walk, a nap or board games."],
+ ["25th · 6 pm","🦃 Christmas DINNER: turkey or ham… and pies!","🎬 A Christmas film on the sofa with turkey sandwiches.","🥪 Leftovers and a quiet evening."],
+ ["26th","💼 Back to work for most people. Returns and exchanges at the mall.","📦 Boxing Day: a public holiday! Sales, football, long walks.","💼 A normal working day (a holiday in Alsace-Moselle)."]
+];
+
+/* =========================================================
+   LIVE GAMES (to play together in class) — data
+   ========================================================= */
+const QUIZ_SHOW = [
+ { cat:"📚 Words", qs:[
+   ["What is 'un sapin' in English?","a (Christmas) tree / a fir tree"],["What's the British word for 'ornament'?","a bauble"],
+   ["Name three things you put on a Christmas tree.","e.g. lights, baubles, tinsel, a star, an angel…"],["What is 'le gui' in English?","mistletoe"],
+   ["What's the difference between a chimney and a fireplace?","The chimney is the pipe on the roof; the fireplace is where you make the fire inside."]]},
+ { cat:"🌍 Traditions", qs:[
+   ["When do American children open their presents?","on the morning of December 25th"],["What is Boxing Day?","December 26th, a public holiday in the UK"],
+   ["What do you find in a Christmas cracker?","a paper crown, a joke and a small toy"],["What is the réveillon?","the big French dinner on the evening of December 24th"],
+   ["What happens at 3 pm on December 25th in the UK?","the King's Speech on TV"]]},
+ { cat:"🍽️ Food", qs:[
+   ["What is the American Christmas drink made with milk, eggs and nutmeg?","eggnog"],["What are 'pigs in blankets'?","little sausages wrapped in bacon"],
+   ["Name a typical American Christmas pie.","pecan pie, pumpkin pie or apple pie"],["What is 'la bûche de Noël' in English?","the Yule log"],
+   ["What do British people pour on the Christmas pudding before setting it on fire?","brandy"]]},
+ { cat:"✏️ Grammar", qs:[
+   ["Past simple of 'eat'?","ate"],["At, on or in: ___ Christmas Day?","on"],
+   ["Correct the mistake: 'I will to bring a cake.'","I will bring a cake."],["Many or much: How ___ presents did you get?","many"],
+   ["Superlative of 'good'?","the best"]]},
+ { cat:"🎅 Santa", qs:[
+   ["Where does Santa live?","at the North Pole"],["What pulls Santa's sleigh?","reindeer"],
+   ["What do we call Santa's little helpers?","elves (one elf)"],["What's the name of the reindeer with a red nose?","Rudolph"],
+   ["How does Santa get into the house?","He comes down the chimney."]]}
+];
+
+const TABOO = [
+ ["Santa Claus",["beard","red","presents","North Pole"]],["reindeer",["Santa","animal","Rudolph","sleigh"]],["chimney",["roof","Santa","smoke","fireplace"]],
+ ["stocking",["sock","fireplace","hang","small"]],["Christmas tree",["decorate","green","star","lights"]],["snowman",["snow","carrot","cold","build"]],
+ ["mistletoe",["kiss","plant","hang","green"]],["turkey",["bird","eat","Thanksgiving","roast"]],["wrapping paper",["present","cover","paper","gift"]],
+ ["Yule log",["cake","chocolate","French","wood"]],["carol",["song","sing","church","Christmas"]],["elf",["Santa","helper","small","toys"]],
+ ["advent calendar",["December","24","chocolate","doors"]],["cracker",["British","pull","bang","crown"]],["gingerbread",["cookie","house","ginger","man"]],
+ ["New Year's Eve",["December","midnight","party","fireworks"]],["ugly sweater",["jumper","wear","funny","Christmas"]],["leftovers",["food","eat","next day","fridge"]],
+ ["Secret Santa",["gift","work","colleague","secret"]],["sleigh",["Santa","snow","reindeer","fly"]],["champagne",["drink","bubbles","France","bottle"]],
+ ["oysters",["sea","shell","raw","eat"]],["candle",["light","fire","wax","table"]],["present",["gift","give","wrap","box"]]
+];
+
+const WOULD_RATHER = [
+ ["spend Christmas on a beach 🏖️","spend Christmas in the snow ❄️"],["open your presents on the 24th","open your presents on the 25th"],
+ ["eat Christmas pudding 🍮","eat a Yule log 🪵"],["give presents 🎁","receive presents 🎁"],["host Christmas dinner","be a guest"],
+ ["wear an ugly sweater all day","wear a paper crown all day"],["have a real tree 🌲","have an artificial tree"],
+ ["sing carols in the street 🎶","dance at a Christmas party 💃"],["get one big present","get ten small presents"],
+ ["be Santa for a day 🎅","be an elf for a day 🧝"],["eat oysters 🦪","eat pigs in blankets 🌭"],
+ ["have Christmas with 30 people","have Christmas with 3 people"],["watch a Christmas film 🎬","play board games 🎲"],
+ ["go to a Christmas market","go ice skating ⛸️"],["receive socks 🧦","receive a gift card 💳"],["spend Christmas in New York 🗽","spend Christmas in London 💂"]
+];
+
+const MYSTERY_GIFTS = [
+ ["🧸","a teddy bear"],["🚲","a bike"],["🧣","a scarf"],["📱","a smartphone"],["📚","a book"],["🍫","a box of chocolates"],
+ ["🎲","a board game"],["🌸","perfume"],["🧦","socks"],["⌚","a watch"],["🎸","a guitar"],["🧩","a jigsaw puzzle"],
+ ["☕","a mug"],["🎧","headphones"],["🪴","a plant"],["📖","a cookbook"],["🎮","a video game"],["🕯️","a scented candle"]
+];
+const GIFT_QUESTIONS = ["Is it big or small?","Is it made of wood / metal / wool / plastic?","Can you eat it?","Can you wear it?","Is it for children?","Does it need batteries?","Can you use it in the kitchen?","Is it expensive?","Can you play with it?","Is it electronic?","Do you use it every day?","Is it soft?"];
+
+const TWO_TRUTHS = [
+ ["Christmas pudding is often set on fire.","In the UK, Christmas lunch is usually on the 24th.","Boxing Day is on December 26th.",1],
+ ["The French réveillon is on the evening of the 24th.","Santa's sleigh is pulled by horses.","Mistletoe is a plant.",1],
+ ["'White Christmas' was sung by Bing Crosby.","Eggnog contains eggs.","The King's Speech is at midnight.",2],
+ ["Advent calendars usually have 31 doors.","Rudolph has a red nose.","Candy canes are red and white.",0],
+ ["In the USA, December 26th is a public holiday.","American children leave milk and cookies for Santa.","Many Americans decorate their houses with outdoor lights.",0],
+ ["The Strasbourg Christmas market started in 1570.","A 'bauble' is a British word.","French children traditionally put their socks by the fireplace.",2]
+];
+
+const MINUTE_TOPICS = ["My perfect Christmas Day","The best present I ever received","Christmas food in my family","A Christmas memory from my childhood","Christmas in France vs Christmas in the USA","My favourite Christmas film or song","How to decorate a Christmas tree","My New Year's resolutions","Christmas shopping: love it or hate it?","The worst present ever","If I were Santa for one day…","How I usually spend December 24th"];
+
+const WHEEL_SEGMENTS = [
+ {name:"Traditions", color:"#b3202c", src:()=>DISCUSS[0].qs.map(q=>q[0])},
+ {name:"Food", color:"#1f7a58", src:()=>DISCUSS[1].qs.map(q=>q[0])},
+ {name:"Presents", color:"#d4a73c", src:()=>DISCUSS[2].qs.map(q=>q[0])},
+ {name:"Memories", color:"#1d3a8a", src:()=>DISCUSS[3].qs.map(q=>q[0])},
+ {name:"Cultures", color:"#6a1b4d", src:()=>DISCUSS[4].qs.map(q=>q[0])},
+ {name:"Plans", color:"#145a6b", src:()=>DISCUSS[5].qs.map(q=>q[0])},
+ {name:"Hosting", color:"#7a1022", src:()=>DISCUSS[6].qs.map(q=>q[0])},
+ {name:"Would you rather", color:"#8a5a00", src:()=>WOULD_RATHER.map(w=>`Would you rather ${w[0]} or ${w[1]}?`)}
+];
+
+/* speaking dice: one set of prompts per grammar unit (teacher + learner) */
+const SPEAK_DICE = {
+ g1:["Describe what your family usually does on December 24th.","How often do you send Christmas cards?","What does your mother or father always cook at Christmas?","What do you never do at Christmas?","Ask your teacher 3 questions with 'Do you…?' about Christmas.","Describe a Christmas tradition in your town."],
+ g2:["When do you put up your tree? Use in / on / at.","What do you do on Christmas morning?","What do you do at midnight on the 24th?","What's the weather like in December where you live?","What do you do on New Year's Eve?","What do you do at Christmas that you never do in summer?"],
+ g3:["Tell me about last Christmas.","What did you eat last Christmas?","What did you get for Christmas last year?","Where did you spend Christmas when you were a child?","Did you believe in Santa? Until when?","What did you do yesterday?"],
+ g4:["What are you going to do this Christmas?","Offer to help your teacher with 'I'll…'.","Make a prediction about next Christmas.","What are you going to cook or eat?","Make two promises for the New Year with 'I will…'.","Who are you seeing on the 24th? (present continuous)"],
+ g5:["Invite your teacher to your Christmas dinner.","Accept an invitation politely.","Decline an invitation politely and give a reason.","Offer to bring something.","Ask someone to pass you something at the table.","Thank your host for inviting you."],
+ g6:["How many people come to your Christmas dinner?","How much money do you spend on presents?","Is there any snow where you live in December?","Describe your fridge on December 26th (some / any / a lot of).","Offer your guest some food and drinks.","How many decorations do you have?"],
+ g7:["Compare a French Christmas and an American Christmas.","What's the best Christmas present you've ever received?","Compare a real tree and an artificial tree.","Which is more fun: the 24th or the 25th? Why?","What's the worst Christmas food for you?","Compare Christmas today and Christmas when you were a child."],
+ g8:["Have you ever spent Christmas abroad?","Have you ever eaten oysters, foie gras or eggnog?","What have you already prepared for Christmas?","What haven't you done yet?","Ask your teacher 3 'Have you ever…?' questions.","Have you ever received a strange present?"]
+};
+
+/* =========================================================
    ENGINE
    ========================================================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -928,7 +1326,7 @@ function confetti(n = 40) {
 
 /* ---------- state ---------- */
 const STORE = "speakeasy-christmas-a2z-v1";
-let state = { ex: {}, stars: {}, advent: {}, survey: {}, comments: "", name: "" };
+let state = { ex: {}, stars: {}, advent: {}, survey: {}, comments: "", name: "", home: null, chap: 0, chapDone: {}, passport: {}, mute: false };
 try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(state, s); } catch (e) { }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { } updateStats(); }
 
@@ -967,6 +1365,7 @@ function sayBtn(text, opts) { const b = el("button", { class: "say", title: "Lis
 function applyFr() { document.body.classList.toggle("no-fr", !$("#frToggle").checked); }
 $("#frToggle").addEventListener("change", applyFr);
 $("#snowToggle").addEventListener("change", () => document.body.classList.toggle("no-snow", !$("#snowToggle").checked));
+$("#muteToggle").addEventListener("change", () => { state.mute = !$("#muteToggle").checked; save(); });
 $("#accentSel").addEventListener("change", () => toast($("#accentSel").value === "en-GB" ? "🇬🇧 British accent selected" : "🇺🇸 American accent selected"));
 
 /* ---------- tabs ---------- */
@@ -981,7 +1380,7 @@ function openTab(name) {
 
 /* ---------- stats ---------- */
 const TOTAL_EX = GRAMMAR.length * 4 + 1;
-const TOTAL_GAMES = 9;
+const TOTAL_GAMES = 17;
 function exStats() {
   let score = 0, done = 0;
   for (const id in state.ex) {
@@ -998,7 +1397,7 @@ function updateStats() {
   $("#statScore").textContent = score;
   $("#statDone").textContent = done;
   $("#statStars").textContent = stars;
-  const pct = Math.min(100, Math.round((done + played) / (TOTAL_EX + TOTAL_GAMES) * 100));
+  const pct = Math.min(100, Math.round((done + played + chaptersDoneCount()) / (TOTAL_EX + TOTAL_GAMES + 10) * 100));
   $("#progressFill").style.width = pct + "%";
   $("#progressText").textContent = pct + "%";
   $$(".unit-btn").forEach(b => {
@@ -1007,13 +1406,14 @@ function updateStats() {
     b.querySelector(".u-score").textContent = s + "/" + t;
   });
   $$(".game-tile").forEach(t => { const s = state.stars[t.dataset.game] || 0; t.querySelector(".gstars").textContent = s ? "⭐".repeat(s) : ""; });
+  const sc = $("#statChapters"); if (sc) sc.textContent = chaptersDoneCount();
 }
 function award(game, stars) {
   stars = Math.max(0, Math.min(3, stars));
   const prev = state.stars[game];
   if (prev === undefined || stars > prev) state.stars[game] = stars;
   save();
-  if (stars >= 2) confetti();
+  if (stars >= 2) { confetti(); SFX.win(); }
 }
 
 /* =========================================================
@@ -1114,6 +1514,7 @@ function exState(id, total) { if (!state.ex[id]) state.ex[id] = { res: {}, total
 function record(id, total, idx, ok, box) {
   const s = exState(id, total);
   if (s.res[idx] === undefined) { s.res[idx] = ok; save(); }
+  ok ? SFX.ok() : SFX.no();
   refreshScore(id, total, box);
   if (Object.keys(s.res).length === total) {
     const good = Object.values(s.res).filter(Boolean).length;
@@ -1272,29 +1673,6 @@ const ITEM = {
 /* =========================================================
    3. CULTURE
    ========================================================= */
-function renderCulture() {
-  const cc = $("#countryCards");
-  COUNTRIES.forEach(c => {
-    const card = el("div", { class: "country " + c.cls });
-    const top = el("div", { class: "country-top" }, `<h3>${c.flag} ${c.name}</h3><div>${c.sub}</div>`);
-    const ul = el("ul");
-    c.points.forEach(p => { const li = el("li", {}, p + " "); li.appendChild(sayBtn(p)); ul.appendChild(li); });
-    card.append(top, ul); cc.appendChild(card);
-  });
-  const t = $("#compareTable");
-  t.innerHTML = "<tr><th></th><th>🇺🇸 USA</th><th>🇬🇧 UK</th><th>🇫🇷 France</th></tr>" + COMPARE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
-  const opts = ["USA 🇺🇸", "UK 🇬🇧", "France 🇫🇷"];
-  const items = CULTURE_QUIZ.map(([q, a]) => [q, [a, ...opts.filter(o => o !== a)], "Look at the table above!"]);
-  const qbox = $("#cultureQuiz"); qbox.className = "";
-  renderExercise(qbox, { id: "culture", title: "Which country is it?", level: 1, instr: "Read each sentence and choose the country. 🔊 Listen to check.", type: "mcq", items });
-  const ds = $("#daySplit");
-  [["eve", "eve"], ["day", "day"]].forEach(([k, cls]) => {
-    const d = DAY_SPLIT[k];
-    const card = el("div", { class: "day-card " + cls }, `<h3>${d.title}</h3>` + d.items.map(x => `<p>${x[0]} ${x[1]}</p>`).join("") + `<p class="fr">${d.fr}</p>`);
-    ds.appendChild(card);
-  });
-}
-
 /* =========================================================
    4. GRAMMAR
    ========================================================= */
@@ -1316,6 +1694,7 @@ function showUnit(u) {
   renderExercise(a, { id: u.id + "-gap", title: "Level 2 · Fill in the blanks", level: 2, instr: "Type the missing word(s). Press Enter or click Check. Need help? Click 💡 Hint.", type: "gap", items: u.gap });
   renderExercise(a, { id: u.id + "-order", title: "Level 3 · Word order", level: 3, instr: "Click the words to build the sentence. Click a word again to remove it.", type: "order", items: u.order });
   renderExercise(a, { id: u.id + "-fix", title: "Level 4 · Find and fix the mistake", level: 4, instr: "Each sentence has ONE mistake. Correct the sentence in the box.", type: "fix", items: u.fix });
+  speakDice(u, a);
   const nav = el("div", { class: "btn-row", style: "justify-content:center" });
   const idx = GRAMMAR.indexOf(u);
   if (idx < GRAMMAR.length - 1) nav.appendChild(el("button", { class: "btn gold", onclick: () => { $$(".unit-btn")[idx + 1].click(); $("#unitPicker").scrollIntoView({ behavior: "smooth" }); } }, "Next unit ▶"));
@@ -1371,6 +1750,7 @@ function showDialogue(d) {
   d.lines.forEach(([who, en, fr]) => {
     const side = who === speakers[0] ? "a" : "b";
     const b = el("div", { class: "bubble " + side });
+    b.appendChild(el("span", { class: "b-av" }, avatarFor(who)));
     b.appendChild(sayBtn(en, { pitch: pitch[who] }));
     b.appendChild(el("div", {}, `<span class="who">${who}</span><span class="btext">${en}</span><span class="fr btext">${fr}</span>`));
     bubbles.appendChild(b);
@@ -1516,6 +1896,1064 @@ function copyText(t) {
 function fallbackCopy(t) { const ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("📋 Copied!"); } catch (e) { toast("Please copy manually."); } ta.remove(); }
 
 /* =========================================================
+   SOUND EFFECTS (tiny, generated, can be muted)
+   ========================================================= */
+let AC = null;
+function tone(freq, dur = 0.12, type = "sine", vol = 0.15, delay = 0) {
+  if (state.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime + delay;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) { }
+}
+const SFX = {
+  ok() { tone(880, .12, "triangle"); tone(1320, .18, "triangle", .12, .1); },
+  no() { tone(200, .22, "sawtooth", .08); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, "triangle", .14, i * .12)); },
+  whoosh() { tone(400, .3, "sine", .06); tone(800, .25, "sine", .05, .08); },
+  pop() { tone(660, .08, "square", .06); },
+  bell() { tone(1568, .5, "sine", .1); tone(2093, .6, "sine", .06, .05); }
+};
+
+/* =========================================================
+   THE CHRISTMAS EXPERIENCE
+   ========================================================= */
+function curHome() { return HOMES[state.home] || null; }
+function chapDoneKey(i) { return state.home + "-" + i; }
+function markChapter(i, msg) {
+  state.chapDone = state.chapDone || {};
+  const first = !state.chapDone[chapDoneKey(i)];
+  state.chapDone[chapDoneKey(i)] = true; save();
+  if (first) { SFX.win(); confetti(25); toast(msg || "🏅 Chapter stamp collected!"); }
+  renderChapterNav();
+}
+function chaptersDoneCount() { const s = new Set(Object.keys(state.chapDone || {}).map(k => k.split("-")[1])); return s.size; }
+
+function person(av, name, line, opts = {}) {
+  const p = el("div", { class: "person" + (opts.cls ? " " + opts.cls : "") });
+  p.appendChild(el("div", { class: "p-av" }, av));
+  if (name) p.appendChild(el("div", { class: "p-name" }, name));
+  if (line) { const b = el("div", { class: "p-bubble" }, line); b.addEventListener("click", () => speak(line)); p.appendChild(b); }
+  return p;
+}
+function glossify(text) {
+  let html = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  Object.keys(GLOSS).sort((a, b) => b.length - a.length).forEach(k => {
+    const re = new RegExp("(^|[^\\w>])(" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w<])", "i");
+    html = html.replace(re, `$1<span class="gloss" data-g="${GLOSS[k]}">$2</span>`);
+  });
+  return html;
+}
+function bindGloss(root) {
+  $$(".gloss", root).forEach(g => g.addEventListener("click", e => { e.stopPropagation(); toast("🇫🇷 " + g.textContent + " = " + g.dataset.g); speak(g.textContent); }));
+}
+function fly(stage, from, to, icon, dur = 1300, cb) {
+  const f = el("div", { class: "flyer" }, icon);
+  stage.appendChild(f); SFX.whoosh();
+  const a = f.animate([
+    { left: from[0] + "%", top: from[1] + "%", transform: "scale(.6) rotate(-10deg)" },
+    { left: (from[0] + to[0]) / 2 + "%", top: Math.min(from[1], to[1]) - 30 + "%", transform: "scale(1.4) rotate(10deg)", offset: .5 },
+    { left: to[0] + "%", top: to[1] + "%", transform: "scale(.7) rotate(0)" }
+  ], { duration: dur, easing: "ease-in-out", fill: "forwards" });
+  a.onfinish = () => { f.remove(); cb && cb(); };
+}
+function keyPhrases(i, h) {
+  const j = JOURNEY[i]; if (!j) return el("div");
+  const d = el("details", { class: "key-phrases" });
+  d.appendChild(el("summary", {}, "🗣️ Key phrases for this step (click to open)"));
+  const ul = el("ul", { class: "phr-list" });
+  j.phrases.forEach(p => { const li = el("li"); li.appendChild(sayBtn(p[0])); li.appendChild(el("div", {}, `<b>${p[0]}</b><span class="fr">${p[1]}</span>`)); ul.appendChild(li); });
+  d.appendChild(ul);
+  d.appendChild(el("div", { class: "flag-note" }, `${h.flag} ${j.notes[h.key]}`));
+  return d;
+}
+function miniGameBox(title, instr) {
+  const b = el("div", { class: "mini-game" }, `<div class="mg-head"><span class="mg-badge">🎮 Mini-game</span><h4>${title}</h4></div><p class="ex-instr">${instr}</p>`);
+  return b;
+}
+
+/* ---------- home picker ---------- */
+function renderExperience() {
+  const p = $("#homePicker"); p.innerHTML = "";
+  Object.values(HOMES).forEach(h => {
+    const done = CHAPTERS.filter((c, i) => (state.chapDone || {})[h.key + "-" + i]).length;
+    const c = el("button", { class: "home-card hc-" + h.key, type: "button" });
+    c.innerHTML = `<div class="hc-sky"><span class="hc-moon">🌙</span><div class="hc-house"><div class="hc-roof"></div><div class="hc-chimney"></div><div class="hc-body"><span class="hc-win w1"></span><span class="hc-win w2"></span><span class="hc-door">🚪</span><span class="hc-wreath">🌿</span></div><div class="hc-lights"></div></div><div class="hc-snow"></div></div>
+      <div class="hc-info"><div class="hc-flag">${h.flag}</div><h3>${h.family}</h3><p>${h.city}</p><div class="hc-avs">${h.host.av}${h.partner.av}${h.kids[0].av}${h.kids[1].av}${h.grandma.av}</div>
+      <div class="hc-progress">${done ? "🏅 " + done + "/10 chapters" : "Not visited yet"}</div><span class="btn red">🚪 Knock on the door</span></div>`;
+    c.addEventListener("click", () => enterHome(h.key, c));
+    p.appendChild(c);
+  });
+  if (state.home) showHome(); else { $("#expArea").classList.add("hidden"); $("#homePicker").classList.remove("hidden"); $("#pickerIntro").classList.remove("hidden"); }
+}
+function enterHome(key, card) {
+  SFX.bell();
+  card.classList.add("knock");
+  speak("Knock knock! Merry Christmas!");
+  setTimeout(() => { state.home = key; state.chap = 0; save(); showHome(); $("#panel-experience").scrollIntoView({ behavior: "smooth" }); }, 900);
+}
+function showHome() {
+  const h = curHome();
+  $("#homePicker").classList.add("hidden"); $("#pickerIntro").classList.add("hidden");
+  $("#expArea").classList.remove("hidden");
+  $("#expTop").innerHTML = "";
+  const left = el("div", { class: "exp-family" }, `<span class="ef-flag">${h.flag}</span><div><b>${h.family}</b><small>${h.city} · ${h.host.av} ${h.host.name} · ${h.partner.av} ${h.partner.name} · ${h.kids[0].av} ${h.kids[0].name} · ${h.kids[1].av} ${h.kids[1].name} · ${h.grandma.av} ${h.grandma.name}</small></div>`);
+  const change = el("button", { class: "btn ghost small" }, "🏘️ Visit another home");
+  change.addEventListener("click", () => { state.home = null; save(); renderExperience(); });
+  $("#expTop").append(left, change);
+  renderChapterNav();
+  renderChapter();
+}
+function renderChapterNav() {
+  const n = $("#chapterNav"); if (!n || !curHome()) return; n.innerHTML = "";
+  CHAPTERS.forEach((c, i) => {
+    const done = (state.chapDone || {})[chapDoneKey(i)];
+    const b = el("button", { class: "chap-btn" + (i === state.chap ? " active" : "") + (done ? " done" : ""), type: "button", title: c.title }, `<span class="cb-ic">${done ? "🏅" : c.icon}</span><span class="cb-t">${i + 1}. ${c.title}</span>`);
+    b.addEventListener("click", () => { state.chap = i; save(); renderChapterNav(); renderChapter(); });
+    n.appendChild(b);
+  });
+}
+function renderChapter() {
+  speechSynthesis && speechSynthesis.cancel();
+  const h = curHome(), i = state.chap || 0, s = $("#chapterStage");
+  s.innerHTML = "";
+  const c = CHAPTERS[i];
+  s.appendChild(el("div", { class: "chap-head" }, `<span class="ch-num">Chapter ${i + 1} / 10</span><h3>${c.icon} ${c.title}</h3><span class="ch-where">${h.flag} ${h.family} · ${h.city}</span>`));
+  if (i === 0) s.appendChild(el("div", { class: "welcome" }, `${h.house} ${h.welcome}<span class="fr">${h.welcomeFr}</span>`));
+  const body = el("div", { class: "chap-body" }); s.appendChild(body);
+  CH[i](h, body, i);
+  s.appendChild(keyPhrases(i, h));
+  const nav = el("div", { class: "btn-row chap-nav-foot" });
+  if (i > 0) nav.appendChild(el("button", { class: "btn ghost", onclick: () => { state.chap = i - 1; save(); renderChapterNav(); renderChapter(); $("#chapterNav").scrollIntoView({ behavior: "smooth" }); } }, "◀ " + CHAPTERS[i - 1].title));
+  if (i < 9) nav.appendChild(el("button", { class: "btn gold", onclick: () => { state.chap = i + 1; save(); renderChapterNav(); renderChapter(); $("#chapterNav").scrollIntoView({ behavior: "smooth" }); } }, CHAPTERS[i + 1].title + " ▶"));
+  s.appendChild(nav);
+}
+
+const CH = [];
+
+/* ---------- 1. Invitation ---------- */
+CH[0] = function (h, body, ci) {
+  let medium = "post", answered = false;
+  const stage = el("div", { class: "stage st-room st-inv" });
+  const hostP = person(h.host.av, h.host.name, `I'm writing an invitation to ${h.guest.name}!`, { cls: "pos-left" });
+  const guestP = person(h.guest.av, h.guest.name, "", { cls: "pos-right" });
+  const env = el("div", { class: "envelope" }, `<div class="env-back"></div><div class="env-card"><div class="env-text"></div></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">🎄</div>`);
+  stage.append(hostP, env, guestP);
+  body.appendChild(el("p", { class: "lead" }, `📩 ${h.host.name} is hosting ${h.inv.event} this year. Help ${h.host.name} invite ${h.guest.name}! <b>Click the envelope</b> to open it.`));
+  body.appendChild(stage);
+  const text = $(".env-text", env);
+  const showText = () => { text.innerHTML = glossify(invitationText(h, medium)).replace(/\n/g, "<br>"); bindGloss(text); };
+  showText();
+  env.addEventListener("click", () => { if (!env.classList.contains("open")) { env.classList.add("open"); SFX.pop(); } });
+  const tools = el("div", { class: "card inv-tools" });
+  tools.innerHTML = `<h4>1️⃣ Read the invitation <span class="tiny">(click the <span class="gloss-demo">underlined words</span> for the French)</span></h4>`;
+  const readRow = el("div", { class: "btn-row" });
+  readRow.append(el("button", { class: "btn small", onclick: () => { env.classList.add("open"); speak(invitationText(h, medium).replace("Subject:", "")); } }, "🔊 Read it to me"));
+  tools.appendChild(readRow);
+  tools.appendChild(el("h4", {}, "2️⃣ How do you want to send it?"));
+  const mrow = el("div", { class: "medium-row" }); const tip = el("p", { class: "medium-tip" });
+  MEDIUMS.forEach(m => {
+    const b = el("button", { class: "medium" + (m.id === medium ? " active" : ""), type: "button" }, `<span>${m.icon}</span>${m.name}`);
+    b.addEventListener("click", () => { medium = m.id; $$(".medium", mrow).forEach(x => x.classList.toggle("active", x === b)); env.className = "envelope open fmt-" + m.id; showText(); tip.innerHTML = "💡 " + m.tip; SFX.pop(); });
+    mrow.appendChild(b);
+  });
+  tip.innerHTML = "💡 " + MEDIUMS[0].tip;
+  tools.append(mrow, tip);
+  tools.appendChild(el("h4", {}, "3️⃣ Send it!"));
+  const sendBtn = el("button", { class: "btn red big" }, "📤 Send the invitation");
+  const answerRow = el("div", { class: "btn-row hidden" });
+  const reactBox = el("div", { class: "react-box hidden" });
+  sendBtn.addEventListener("click", () => {
+    env.classList.add("open");
+    const m = MEDIUMS.find(x => x.id === medium);
+    sendBtn.disabled = true;
+    $(".p-bubble", hostP).textContent = "Sent! I hope " + h.guest.name + " can come…";
+    fly(stage, [14, 45], [80, 45], m.fly, 1400, () => {
+      guestP.classList.add("buzz"); SFX.bell();
+      setGuestLine(`Oh! A ${m.id === "post" ? "card" : "message"} from ${h.host.name}! 😮`);
+      answerRow.classList.remove("hidden");
+      setTimeout(() => guestP.classList.remove("buzz"), 900);
+    });
+  });
+  const setGuestLine = (t) => { let b = $(".p-bubble", guestP); if (!b) { b = el("div", { class: "p-bubble" }); guestP.appendChild(b); } b.textContent = t; b.onclick = () => speak(t); };
+  const reply = (yes) => {
+    if (answered) { return; }
+    answered = true;
+    const r = replyText(h, medium, yes);
+    $(".p-av", guestP).textContent = yes ? "🥳" : "😢";
+    setGuestLine(yes ? "Yay! I'd love to come!" : "Oh no… I can't come. 😔");
+    speak(yes ? "Yay! I'd love to come!" : "Oh no. I can't come.");
+    setTimeout(() => fly(stage, [80, 45], [14, 45], MEDIUMS.find(x => x.id === medium).fly, 1300, () => {
+      $(".p-av", hostP).textContent = yes ? "🥰" : "😞";
+      $(".p-bubble", hostP).textContent = yes ? "Great news! I can't wait!" : "Oh, what a shame! Maybe next year…";
+      speak(yes ? "Great news! I can't wait!" : "Oh, what a shame! Maybe next year.", { pitch: 1.1 });
+      reactBox.classList.remove("hidden");
+      reactBox.innerHTML = `<div class="reply-msg"><b>${h.guest.name}'s reply:</b><div>${r.replace(/\n/g, "<br>")}</div></div>
+       <div class="react-phr"><b>${yes ? "😀 Reacting to good news" : "😔 Reacting to bad news"}</b><ul>${(yes ? ["Great news!", "Fantastic! I can't wait!", "Brilliant! See you on the 25th!", "I'm so happy you can come!"] : ["Oh, what a shame!", "Never mind, maybe next year!", "We'll miss you!", "Oh no! Another time, then."]).map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+      const again = el("button", { class: "btn ghost small" }, "↺ Try the other answer");
+      again.addEventListener("click", () => { answered = false; $(".p-av", hostP).textContent = h.host.av; $(".p-av", guestP).textContent = h.guest.av; reactBox.classList.add("hidden"); setGuestLine("Hmm… let me think."); });
+      reactBox.appendChild(again);
+    }), 700);
+  };
+  answerRow.append(el("button", { class: "btn", onclick: () => reply(true) }, `😀 ${h.guest.name} accepts`), el("button", { class: "btn red", onclick: () => reply(false) }, `😔 ${h.guest.name} declines`));
+  tools.append(sendBtn, el("h4", { class: "mt" }, "4️⃣ What does " + h.guest.name + " answer?"), answerRow, reactBox);
+  body.appendChild(tools);
+  // mini-game: formal or informal
+  const mg = miniGameBox("Card / email or text message?", "Is this phrase more typical of a card or an email (formal) or of a text / WhatsApp (informal)?");
+  const items = shuffle([["We would be delighted if you could join us.", "F"], ["Can u come? xx", "I"], ["Please RSVP by December 15th.", "F"], ["Let me know! 😘", "I"], ["Dear Julien,", "F"], ["Hey!! 🎅🎄", "I"], ["Best wishes,", "F"], ["Gr8, see ya! 🥳", "I"], ["Thank you so much for your lovely invitation.", "F"], ["Soz, can't make it 😢", "I"]]);
+  let k = 0, good = 0; const q = el("div", { class: "mg-q" }); const fb = el("div", { class: "fb" });
+  const brow = el("div", { class: "btn-row" });
+  const next = () => {
+    if (k >= items.length) { q.innerHTML = `🎉 ${good}/${items.length}!`; brow.remove(); markChapter(ci); return; }
+    q.innerHTML = `<span class="pill">${k + 1}/${items.length}</span> “${items[k][0]}”`;
+  };
+  const ans = (v) => { const ok = items[k][1] === v; ok ? (good++, SFX.ok()) : SFX.no(); fb.className = "fb " + (ok ? "ok" : "no"); fb.textContent = ok ? "✅ Yes!" : "❌ No: " + (items[k][1] === "F" ? "formal (card / email)." : "informal (text / WhatsApp)."); k++; next(); };
+  brow.append(el("button", { class: "btn", onclick: () => ans("F") }, "📮📧 Card / email"), el("button", { class: "btn gold", onclick: () => ans("I") }, "📱💬 Text / WhatsApp"));
+  mg.append(q, brow, fb); body.appendChild(mg); next();
+};
+
+/* ---------- 2. Shopping ---------- */
+CH[1] = function (h, body, ci) {
+  const P = SHOP_PLACES[h.key];
+  body.appendChild(el("p", { class: "lead" }, `${P.intro}`));
+  body.appendChild(el("p", { class: "fr" }, P.fr));
+  const stage = el("div", { class: "stage st-" + P.bg });
+  stage.appendChild(el("div", { class: "stage-title" }, P.title));
+  const spots = el("div", { class: "hotspots" });
+  const info = el("div", { class: "spot-info" }, "👆 Click on the things you see to discover them.");
+  P.spots.forEach(([e, n, t]) => {
+    const b = el("button", { class: "hotspot", type: "button" }, `<span>${e}</span><small>${n}</small>`);
+    b.addEventListener("click", () => { $$(".hotspot", spots).forEach(x => x.classList.remove("on")); b.classList.add("on"); info.innerHTML = `<b>${e} ${n}</b> · ${t} `; info.appendChild(sayBtn(n + ". " + t)); SFX.pop(); });
+    spots.appendChild(b);
+  });
+  stage.append(spots, person(h.kids[0].av, h.kids[0].name, h.key === "us" ? "Dad, can we get hot cocoa?" : h.key === "uk" ? "Mum, can I have a mince pie?" : "Maman, on peut goûter les bredele ?", { cls: "pos-corner" }));
+  body.append(stage, info);
+  body.appendChild(el("div", { class: "links" }, `<b>📷 See real photos (opens Google Images):</b> ` + P.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")));
+  // choose a tree
+  const tc = el("div", { class: "card" }, `<h4>🌲 Choose your Christmas tree</h4><p class="tiny">Compare the trees: Which one is taller? cheaper? the most popular?</p>`);
+  const trees = el("div", { class: "tree-pick" }); const dlg = el("div", { class: "dialogue-mini" });
+  TREES.forEach(t => {
+    const b = el("button", { class: "tree-opt", type: "button" }, `<span class="tp-tree" style="font-size:${3.4 * t.scale}rem">🌲</span><b>${t.name}</b><small>${t.h[h.key]} · ${t.p[h.key]}</small><small>${t.desc}</small>`);
+    b.addEventListener("click", () => {
+      $$(".tree-opt", trees).forEach(x => x.classList.toggle("on", x === b)); SFX.ok();
+      const lines = [["🧑‍🌾", "Seller", t.pick], [h.partner.av, h.partner.name, `I'll take it! How much is it?`], ["🧑‍🌾", "Seller", `It's ${t.p[h.key]}. Shall I wrap it in netting for you?`], [h.partner.av, h.partner.name, "Yes, please. Thank you!"]];
+      dlg.innerHTML = ""; lines.forEach(([a, n, l]) => { const r = el("div", { class: "dm-line" }, `<span>${a}</span><b>${n}:</b> ${l} `); r.appendChild(sayBtn(l)); dlg.appendChild(r); });
+    });
+    trees.appendChild(b);
+  });
+  tc.append(trees, dlg); body.appendChild(tc);
+  // mini-game: shopping list
+  const mg = miniGameBox("The decoration shop", `Buy <b>exactly</b> what's on the shopping list. Click an item to put it in your basket, click it in the basket to remove it. Then pay!`);
+  const list = shuffle(SHOP_ITEMS).slice(0, 4);
+  const listEl = el("div", { class: "shop-list" }, `📝 <b>Shopping list:</b> ` + list.map(x => `${x[0]} ${x[1]}`).join(" · "));
+  const shelf = el("div", { class: "shelf" }); const basket = el("div", { class: "basket" }, "<b>🧺 My basket:</b> ");
+  const total = el("div", { class: "pill" }, `Total: ${h.cur}0`); const fb = el("div", { class: "fb" });
+  let inBasket = [];
+  const draw = () => {
+    basket.innerHTML = "<b>🧺 My basket:</b> ";
+    inBasket.forEach((it, idx) => { const c = el("span", { class: "chip" }, `${it[0]} ${it[1]}`); c.addEventListener("click", () => { inBasket.splice(idx, 1); draw(); }); basket.appendChild(c); });
+    total.textContent = `Total: ${h.cur}${inBasket.reduce((a, b) => a + b[2], 0)}`;
+  };
+  SHOP_ITEMS.forEach(it => {
+    const b = el("button", { class: "shelf-item", type: "button" }, `<span>${it[0]}</span>${it[1]}<small>${h.cur}${it[2]}</small>`);
+    b.addEventListener("click", () => { if (!inBasket.includes(it)) { inBasket.push(it); SFX.pop(); speak(it[1]); draw(); } });
+    shelf.appendChild(b);
+  });
+  const pay = el("button", { class: "btn red" }, "💳 Pay");
+  pay.addEventListener("click", () => {
+    const ok = inBasket.length === list.length && list.every(x => inBasket.includes(x));
+    if (ok) { const t = inBasket.reduce((a, b) => a + b[2], 0); fb.className = "fb ok"; fb.innerHTML = `✅ Perfect! Shop assistant: “That's ${h.cur}${t}, please.” You: “Here you are.” Shop assistant: “Thank you! Merry Christmas!” `; fb.appendChild(sayBtn(`That's ${t} ${h.cur === "$" ? "dollars" : h.cur === "£" ? "pounds" : "euros"}, please. Here you are. Thank you! Merry Christmas!`)); SFX.ok(); markChapter(ci); }
+    else { SFX.no(); fb.className = "fb no"; fb.textContent = "❌ Check your basket: it doesn't match the shopping list."; }
+  });
+  mg.append(listEl, shelf, basket, el("div", { class: "btn-row" }), fb);
+  $(".btn-row", mg).append(total, pay);
+  mg.appendChild(el("p", { class: "tiny" }, "🗣️ Useful: How much is it? / How much are they? / Can I pay by card? / Could you gift-wrap it, please?"));
+  body.appendChild(mg); draw();
+};
+
+/* ---------- 3. Decorating ---------- */
+function treeSVG() {
+  let lights = ""; const pts = [[50, 28], [42, 40], [58, 42], [36, 55], [50, 52], [64, 57], [30, 70], [44, 68], [58, 70], [70, 72], [26, 84], [40, 83], [54, 85], [68, 86], [76, 84]];
+  const cols = ["#ff4d5e", "#ffd44d", "#59c3ff", "#7dff8a", "#ff9ff3"];
+  pts.forEach((p, i) => lights += `<circle class="light l${i % 3}" cx="${p[0]}" cy="${p[1]}" r="1.8" fill="${cols[i % 5]}"/>`);
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,8 18,46 30,46 12,70 26,70 6,94 94,94 74,70 88,70 70,46 82,46" fill="#1f6b45"/><polygon points="50,8 18,46 30,46 12,70 26,70 6,94 50,94" fill="#185a3a"/><rect x="44" y="94" width="12" height="6" fill="#7a4a24"/><g class="tree-lights">${lights}</g></svg>`;
+}
+CH[2] = function (h, body, ci) {
+  body.appendChild(el("p", { class: "lead" }, `Back home! It's time to decorate. Choose a decoration in the box, then click where you want to put it. Turn on the lights and put on some music! 🎶`));
+  const stage = el("div", { class: "stage st-living" });
+  stage.innerHTML = `<div class="lv-window" data-zone="window"><span class="snowfall">❄️ · ❄ · ❄️ · ❄<br>· ❄️ · ❄ · ❄️</span><span class="snowfall s2">❄ · ❄️ · ❄<br>❄️ · ❄ · ❄️ ·</span></div><div class="lv-door" data-zone="door"></div>
+    <div class="lv-fireplace" data-zone="fireplace"><div class="fire">🔥</div></div>
+    <div class="lv-tree" data-zone="tree">${treeSVG()}<div class="tree-top" data-zone="top"></div></div><div class="lv-under" data-zone="under"></div><div class="music-notes"></div><div class="now-playing hidden"></div>`;
+  stage.appendChild(person(h.kids[1].av, h.kids[1].name, "Can I put the star on top?", { cls: "pos-corner" }));
+  body.appendChild(stage);
+  const box = el("div", { class: "deco-box" });
+  let sel = null, mode = "free", task = null, tasks = [], tScore = 0, tDone = 0, firstTry = true;
+  DECOS.forEach(d => {
+    const b = el("button", { class: "deco", type: "button", title: d.n }, `${d.e}<small>${d.n}</small>`);
+    b.addEventListener("click", () => { sel = d; $$(".deco", box).forEach(x => x.classList.toggle("on", x === b)); SFX.pop(); });
+    box.appendChild(b);
+  });
+  const ctrl = el("div", { class: "btn-row" });
+  const lightsBtn = el("button", { class: "btn gold" }, "💡 Turn on the lights");
+  lightsBtn.addEventListener("click", () => { stage.classList.toggle("lights-on"); lightsBtn.textContent = stage.classList.contains("lights-on") ? "🌑 Turn off the lights" : "💡 Turn on the lights"; SFX.bell(); speak(stage.classList.contains("lights-on") ? "Wow! The lights are on!" : "The lights are off."); });
+  const clearBtn = el("button", { class: "btn ghost" }, "🧹 Take everything down");
+  clearBtn.addEventListener("click", () => $$(".placed", stage).forEach(x => x.remove()));
+  ctrl.append(lightsBtn, clearBtn);
+  body.append(box, ctrl);
+  const say = el("div", { class: "spot-info" }, "👆 Choose a decoration, then click on the tree, the fireplace, the door or the window.");
+  body.appendChild(say);
+  stage.addEventListener("click", e => {
+    const z = e.target.closest("[data-zone]"); if (!z || !sel) return;
+    let zone = z.dataset.zone;
+    const r = stage.getBoundingClientRect();
+    const it = el("span", { class: "placed" }, sel.e);
+    it.style.left = (e.clientX - r.left) / r.width * 100 + "%"; it.style.top = (e.clientY - r.top) / r.height * 100 + "%";
+    stage.appendChild(it); SFX.pop();
+    const verb = ["tree", "fireplace", "door"].includes(zone) ? "hanging" : "putting";
+    const sentence = `I'm ${verb} ${sel.n} ${ZONE_NAMES[zone]}.`;
+    say.innerHTML = `🗣️ <b>${sentence}</b> `; say.appendChild(sayBtn(sentence)); speak(sentence);
+    if (mode === "task" && task) {
+      const ok = sel.e === task[1] && zone === task[2];
+      if (ok) { SFX.ok(); if (firstTry) tScore++; tDone++; nextTask(); }
+      else { SFX.no(); firstTry = false; it.classList.add("wrong-place"); setTimeout(() => it.remove(), 900); tfb.className = "fb no"; tfb.textContent = "❌ Not quite! Listen again."; }
+    }
+  });
+  // mini-game: listen and decorate
+  const mg = miniGameBox("Listen and decorate!", "Listen to the instruction, choose the right decoration and put it in the right place.");
+  const tq = el("div", { class: "mg-q" }); const tfb = el("div", { class: "fb" });
+  const hideT = el("label", { class: "mini-check" }, `<input type="checkbox"> 🙈 Listening challenge (hide the text)`);
+  const startT = el("button", { class: "btn red" }, "▶ Start the challenge");
+  const nextTask = () => {
+    firstTry = true;
+    if (tDone >= tasks.length) { mode = "free"; task = null; tq.innerHTML = `🎉 Well done! ${tScore}/${tasks.length} first time!`; tfb.textContent = ""; markChapter(ci); return; }
+    task = tasks[tDone];
+    const hidden = $("input", hideT).checked;
+    tq.innerHTML = `<span class="pill">${tDone + 1}/${tasks.length}</span> ${hidden ? "🎧 <i>Listen…</i>" : "<b>" + task[0] + "</b>"} `;
+    tq.appendChild(sayBtn(task[0])); speak(task[0]); tfb.textContent = "";
+  };
+  startT.addEventListener("click", () => { mode = "task"; tasks = shuffle(DECO_TASKS).slice(0, 6); tScore = 0; tDone = 0; nextTask(); });
+  mg.append(el("div", { class: "btn-row" }), tq, tfb);
+  $(".btn-row", mg).append(startT, hideT);
+  body.appendChild(mg);
+  // music
+  const mu = el("div", { class: "card jukebox" }, `<h4>🎶 Put on some Christmas music! <span class="tiny">What do the ${h.family.replace("The ", "")}s listen to?</span></h4>`);
+  if (h.key === "uk") mu.appendChild(el("p", { class: "tiny" }, UK_NO1));
+  const songs = el("div", { class: "songs" });
+  const showSongs = (k) => {
+    songs.innerHTML = "";
+    SONGS[k].forEach(([t, a, y, d]) => {
+      const c = el("div", { class: "song" }, `<div class="vinyl">💿</div><div><b>${t}</b><small>${a} · ${y}</small><p>${d}</p></div>`);
+      const row = el("div", { class: "btn-row" });
+      const play = el("button", { class: "btn small" }, "🎵 Put it on");
+      play.addEventListener("click", () => { stage.classList.add("music"); const np = $(".now-playing", stage); np.classList.remove("hidden"); np.textContent = "🎵 Now playing: " + t + " (" + a + ")"; $$(".song", songs).forEach(x => x.classList.remove("on")); c.classList.add("on"); speak("Now playing: " + t + ", by " + a + "."); });
+      row.append(play, el("a", { class: "btn ghost small", href: "https://www.youtube.com/results?search_query=" + encodeURIComponent(t + " " + a), target: "_blank", rel: "noopener" }, "▶ Listen on YouTube"));
+      c.appendChild(row); songs.appendChild(c);
+    });
+  };
+  const tabs = el("div", { class: "level-tabs" });
+  [["us", "🇺🇸 American hits"], ["uk", "🇬🇧 British hits"], ["fr", "🇫🇷 French classics"]].forEach(([k, l]) => {
+    const b = el("button", { class: "level-tab" + (k === h.key ? " active" : "") }, l);
+    b.addEventListener("click", () => { $$(".level-tab", tabs).forEach(x => x.classList.toggle("active", x === b)); showSongs(k); });
+    tabs.appendChild(b);
+  });
+  mu.append(tabs, songs); body.appendChild(mu); showSongs(h.key);
+};
+
+/* ---------- 4. Getting ready ---------- */
+CH[3] = function (h, body, ci) {
+  body.appendChild(el("p", { class: "lead" }, `The days before Christmas are busy! Visit each station: write a card, bake gingerbread, decorate a gingerbread house, design your ${h.sweater} and sing carols.`));
+  const tabs = el("div", { class: "station-tabs" }); const area = el("div", { class: "station-area" });
+  const ST = [["✉️", "Cards", stCards], ["🍪", "Baking", stBaking], ["🏠", "Gingerbread house", stHouse], ["🧶", h.key === "us" ? "Ugly sweater" : "Christmas jumper", stSweater], ["🎶", "Carols", stCarols]];
+  ST.forEach(([ic, n, fn], k) => {
+    const b = el("button", { class: "station" + (k === 0 ? " active" : "") }, `<span>${ic}</span>${n}`);
+    b.addEventListener("click", () => { $$(".station", tabs).forEach(x => x.classList.toggle("active", x === b)); area.innerHTML = ""; fn(h, area, ci); SFX.pop(); });
+    tabs.appendChild(b);
+  });
+  body.append(tabs, area); stCards(h, area, ci);
+};
+function stCards(h, a) {
+  a.appendChild(el("p", {}, "Design a Christmas card for a friend. Choose a picture, a greeting and a message, then open the card!"));
+  const wrap = el("div", { class: "card-designer" });
+  const f = el("div", { class: "builder" });
+  f.innerHTML = `<label>Picture<select class="cd-pic">${CARD_PICS.map(p => `<option>${p}</option>`).join("")}</select></label>
+   <label>Greeting<select class="cd-gr">${CARD_GREETINGS.map(p => `<option>${p}</option>`).join("")}</select></label>
+   <label>Message<select class="cd-msg">${CARD_MESSAGES.map(p => `<option>${p}</option>`).join("")}</select></label>
+   <label>To<input class="cd-to" value="${h.guest.name}"></label><label>From<input class="cd-from" value="${state.name || "me"}"></label>`;
+  const card = el("div", { class: "xcard" }, `<div class="xc-front"><span class="xc-pic"></span><b class="xc-gr"></b></div><div class="xc-inside"></div>`);
+  const upd = () => {
+    $(".xc-pic", card).textContent = $(".cd-pic", f).value; $(".xc-gr", card).textContent = $(".cd-gr", f).value;
+    $(".xc-inside", card).innerHTML = `Dear ${$(".cd-to", f).value},<br><br>${$(".cd-msg", f).value}<br><br>Love,<br>${$(".cd-from", f).value}`;
+  };
+  f.addEventListener("input", upd); f.addEventListener("change", upd); upd();
+  card.addEventListener("click", () => { card.classList.toggle("opened"); SFX.pop(); });
+  const row = el("div", { class: "btn-row" });
+  row.append(el("button", { class: "btn small", onclick: () => card.classList.toggle("opened") }, "📖 Open / close the card"), el("button", { class: "btn ghost small", onclick: () => speak($(".xc-gr", card).textContent + " " + $(".xc-inside", card).innerText) }, "🔊 Read it"));
+  wrap.append(f, card); a.append(wrap, row);
+}
+function stBaking(h, a, ci) {
+  a.appendChild(el("h4", {}, "🍪 Gingerbread men: the recipe"));
+  const ing = el("div", { class: "ingredients" });
+  RECIPE.ingredients.forEach(([e, t, fr]) => { const c = el("div", { class: "ing" }, `<span>${e}</span><div><b>${t}</b><small class="fr">${fr}</small></div>`); c.appendChild(sayBtn(t)); ing.appendChild(c); });
+  a.appendChild(ing);
+  if (h.key === "fr") a.appendChild(el("p", { class: "tiny" }, "🇫🇷 In Alsace, families bake <b>bredele</b>: many kinds of little Christmas biscuits. In English, you can say: 'small Alsatian Christmas biscuits'."));
+  const mg = miniGameBox("Put the steps in order", "Click the steps of the recipe in the right order. 🧑‍🍳 Look at the verbs: preheat, mix, add, stir, roll out, cut out, bake, decorate.");
+  const order = el("ol", { class: "steps-done" }); const pool = el("div", { class: "steps-pool" }); const fb = el("div", { class: "fb" });
+  let n = 0, errors = 0;
+  shuffle(RECIPE.steps.map((s, i) => [s, i])).forEach(([s, i]) => {
+    const b = el("button", { class: "step-chip", type: "button" }, s);
+    b.addEventListener("click", () => {
+      if (i === n) { n++; order.appendChild(el("li", {}, s)); b.remove(); SFX.ok(); speak(s); if (n === RECIPE.steps.length) { fb.className = "fb ok"; fb.textContent = `🎉 Your gingerbread men are ready! (${errors} mistake${errors === 1 ? "" : "s"})`; markChapter(ci); a.querySelector(".oven") && a.querySelector(".oven").classList.add("done"); } }
+      else { errors++; SFX.no(); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); }
+    });
+    pool.appendChild(b);
+  });
+  mg.append(el("div", { class: "oven" }, "♨️🍪🍪🍪"), order, pool, fb); a.appendChild(mg);
+}
+function stHouse(h, a) {
+  a.appendChild(el("p", {}, "Decorate your gingerbread house! Choose a sweet, then click on the house. Then describe it: <i>“There are three candy canes on the roof and…”</i>"));
+  const st = el("div", { class: "stage st-kitchen" }, `<div class="gb-house" data-zone="house"><div class="gb-roof" data-zone="house"></div><div class="gb-body" data-zone="house"><div class="gb-door"></div><div class="gb-win"></div></div></div>`);
+  const pal = el("div", { class: "deco-box" }); let cur = CANDIES[0];
+  CANDIES.forEach((c, k) => { const b = el("button", { class: "deco" + (k === 0 ? " on" : "") }, c); b.addEventListener("click", () => { cur = c; $$(".deco", pal).forEach(x => x.classList.toggle("on", x === b)); }); pal.appendChild(b); });
+  st.addEventListener("click", e => { if (!e.target.closest("[data-zone]")) return; const r = st.getBoundingClientRect(); const it = el("span", { class: "placed small" }, cur); it.style.left = (e.clientX - r.left) / r.width * 100 + "%"; it.style.top = (e.clientY - r.top) / r.height * 100 + "%"; st.appendChild(it); SFX.pop(); });
+  a.append(st, pal, el("p", { class: "tiny" }, "🗣️ Useful: on the roof · next to the door · above the window · around the chimney · There is… / There are…"));
+}
+function stSweater(h, a) {
+  const word = h.key === "us" ? "sweater" : "jumper";
+  a.appendChild(el("p", {}, `Design the ugliest ${h.sweater} in the world! Then read the description aloud.`));
+  const f = el("div", { class: "builder" });
+  const sel = (cls, arr) => `<select class="${cls}">${arr.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("")}</select>`;
+  f.innerHTML = `<label>Colour${sel("sw-c", SWEATER.colors)}</label><label>On the front${sel("sw-m", SWEATER.motifs)}</label><label>Pattern${sel("sw-p", SWEATER.patterns)}</label><label>Extra${sel("sw-e", SWEATER.extras)}</label>`;
+  const view = el("div", { class: "sweater-view" }); const desc = el("div", { class: "spot-info" });
+  const upd = () => {
+    const c = SWEATER.colors[$(".sw-c", f).value], m = SWEATER.motifs[$(".sw-m", f).value], p = SWEATER.patterns[$(".sw-p", f).value], x = SWEATER.extras[$(".sw-e", f).value];
+    const row = p[1] ? `<text x="50" y="22" font-size="7" text-anchor="middle">${(p[1] + " ").repeat(6)}</text><text x="50" y="94" font-size="7" text-anchor="middle">${(p[1] + " ").repeat(6)}</text>` : "";
+    const ex = x[1] ? `<text x="16" y="58" font-size="7">${x[1]}</text><text x="78" y="58" font-size="7">${x[1]}</text>` : "";
+    view.innerHTML = `<svg viewBox="0 0 100 100"><path d="M30 8 L42 8 Q50 16 58 8 L70 8 L96 30 L86 46 L76 38 L76 98 L24 98 L24 38 L14 46 L4 30 Z" fill="${c[1]}" stroke="#0003" stroke-width="1"/><rect x="24" y="90" width="52" height="8" fill="#fff3"/>${row}${ex}<text x="50" y="66" font-size="26" text-anchor="middle">${m[1]}</text></svg>`;
+    const s = `My ${word} is ${c[0]}. There's ${m[0]} on the front` + (p[1] ? `, with ${p[0]} all over it` : "") + (x[1] ? `, and it has ${x[0]}` : "") + `. I think it's hilarious!`;
+    desc.innerHTML = `🗣️ <b>${s}</b> `; desc.appendChild(sayBtn(s));
+  };
+  f.addEventListener("change", upd); upd();
+  a.append(f, view, desc);
+}
+function stCarols(h, a, ci) {
+  a.appendChild(el("p", {}, "Carol singers go from door to door, or sing in the street and at church. Complete the lyrics of these traditional carols!"));
+  const sel = el("select", { class: "gap-select" }, CAROLS.map((c, i) => `<option value="${i}">🎶 ${c.title}</option>`).join(""));
+  const box = el("div");
+  const show = () => {
+    const c = CAROLS[sel.value]; box.innerHTML = "";
+    const lyr = el("div", { class: "lyrics" }, `<small>${c.origin}</small>`);
+    const selects = [];
+    c.lines.forEach(([line, opts]) => {
+      const p = el("div", { class: "lyr-line" });
+      if (!opts) { p.textContent = line; }
+      else {
+        const [pre, rest] = line.split("{"); const [ans, post] = rest.split("}");
+        const s = el("select", { class: "gap-select" }, `<option value="">…</option>` + shuffle(opts).map(o => `<option>${o}</option>`).join(""));
+        s._a = ans; selects.push(s);
+        p.append(document.createTextNode(pre), s, document.createTextNode(post));
+      }
+      lyr.appendChild(p);
+    });
+    const fb = el("div", { class: "fb" });
+    const row = el("div", { class: "btn-row" });
+    row.append(el("button", { class: "btn", onclick: () => {
+      let good = 0; selects.forEach(s => { const ok = s.value === s._a; s.style.borderColor = ok ? "var(--ok)" : "var(--bad)"; if (ok) good++; });
+      fb.className = "fb " + (good === selects.length ? "ok" : "no"); fb.textContent = good === selects.length ? "🎉 Perfect! Now sing it! 🎤" : `${good}/${selects.length}, try again!`;
+      if (good === selects.length) { SFX.win(); markChapter(ci); } else SFX.no();
+    } }, "✔ Check"), el("button", { class: "btn ghost", onclick: () => speak(c.lines.map(l => l[0].replace(/[{}]/g, "")).join(" ")) }, "🔊 Read the lyrics"),
+      el("a", { class: "btn ghost", href: "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.title.replace(/\(.*\)/, "") + " carol lyrics"), target: "_blank", rel: "noopener" }, "▶ Sing along on YouTube"));
+    box.append(lyr, row, fb);
+  };
+  sel.addEventListener("change", show); a.append(sel, box); show();
+}
+
+/* ---------- 5. Christmas Eve ---------- */
+CH[4] = function (h, body, ci) {
+  body.appendChild(el("p", { class: "lead" }, `It's December 24th. Take a tour! Click a place on the map to go there.`));
+  const map = el("div", { class: "stage st-map" });
+  const places = [...EVE_PLACES[h.key], SANTA_PLACE];
+  const pos = [[14, 58], [42, 30], [68, 62], [86, 18]];
+  const walker = el("div", { class: "walker" }, "🚶"); walker.style.left = "4%"; walker.style.top = "80%";
+  map.appendChild(walker);
+  const scene = el("div", { class: "eve-scene" });
+  places.forEach((p, k) => {
+    const b = el("button", { class: "pin", type: "button" }, `<span>${p.icon}</span><small>${p.name}</small>`);
+    b.style.left = pos[k][0] + "%"; b.style.top = pos[k][1] + "%";
+    b.addEventListener("click", () => {
+      $$(".pin", map).forEach(x => x.classList.toggle("on", x === b));
+      walker.animate([{ left: walker.style.left, top: walker.style.top }, { left: pos[k][0] + "%", top: (pos[k][1] + 12) + "%" }], { duration: 900, easing: "ease-in-out", fill: "forwards" });
+      walker.style.left = pos[k][0] + "%"; walker.style.top = (pos[k][1] + 12) + "%";
+      SFX.whoosh();
+      setTimeout(() => showPlace(p, p === SANTA_PLACE), 700);
+    });
+    map.appendChild(b);
+  });
+  map.appendChild(el("div", { class: "stage-title" }, "🗺️ Christmas Eve tour"));
+  body.append(map, scene);
+  const showPlace = (p, isSanta) => {
+    scene.innerHTML = "";
+    const st = el("div", { class: "stage st-" + p.bg });
+    st.appendChild(el("div", { class: "stage-title" }, `${p.icon} ${p.name}`));
+    const row = el("div", { class: "people-row" });
+    p.chars.forEach(([a, l]) => row.appendChild(person(a, "", l)));
+    st.appendChild(row);
+    const t = el("p", { class: "lead" }, p.text + " "); t.appendChild(sayBtn(p.text));
+    scene.append(st, t, el("p", { class: "fr" }, p.fr));
+    if (isSanta) {
+      const mg = miniGameBox("Santa's busy schedule", "Choose the right verb for each task on Santa's to-do list.");
+      const fb = el("div", { class: "fb" }); const sels = [];
+      SANTA_SCHEDULE.forEach(([time, task, opts]) => {
+        const r = el("div", { class: "sched" }, `<span class="pill">${time}</span>`);
+        const s = el("select", { class: "gap-select" }, `<option value="">…</option>` + shuffle(opts).map(o => `<option>${o}</option>`).join(""));
+        s._a = opts[0]; sels.push(s);
+        const [pre, post] = task.split("___");
+        r.append(document.createTextNode(" " + pre), s, document.createTextNode(post)); mg.appendChild(r);
+      });
+      mg.append(el("button", { class: "btn", onclick: () => {
+        let g = 0; sels.forEach(s => { const ok = s.value === s._a; s.style.borderColor = ok ? "var(--ok)" : "var(--bad)"; g += ok; });
+        fb.className = "fb " + (g === sels.length ? "ok" : "no"); fb.textContent = g === sels.length ? "🎅 Ho ho ho! Santa is ready to go!" : `${g}/${sels.length}: try again!`;
+        if (g === sels.length) markChapter(ci); else SFX.no();
+      } }, "✔ Check"), fb);
+      scene.appendChild(mg);
+    } else scene.appendChild(el("p", { class: "tiny" }, "🎅 Don't forget to visit the North Pole: Santa needs your help!"));
+    scene.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  showPlace(places[0], false);
+};
+
+/* ---------- 6. Santa's night ---------- */
+CH[5] = function (h, body, ci) {
+  const story = santaStory(h); let step = 0, past = false, auto = false;
+  body.appendChild(el("p", { class: "lead" }, `Shhh… it's the night of the 24th. Watch what happens! Click <b>Next</b>, or play the whole story. Then switch to the <b>past simple</b> to tell the story the next morning.`));
+  const st = el("div", { class: "stage st-night santa-stage s0" });
+  const snack = h.key === "us" ? "🥛🍪🥕" : h.key === "uk" ? "🍷🥧🥕" : "🥛🍪";
+  st.innerHTML = `<div class="moon">🌕</div><div class="stars">✦ · ✧ · ✦ · ✧ · ✦</div>
+   <div class="sn-house"><div class="sn-roof"></div><div class="sn-chimney"></div><div class="sn-room"><div class="sn-fire">🔥</div><div class="sn-stock">${h.key === "fr" ? "👞👞" : "🧦🧦"}</div><div class="sn-tree">🎄</div><div class="sn-gifts">🎁🎁🎁</div><div class="sn-snack">${snack}</div><div class="sn-bed">🛏️<span class="zz">💤</span></div></div></div>
+   <div class="sn-sleigh">🦌🦌🛷</div><div class="sn-santa">🎅</div>`;
+  const narr = el("div", { class: "narration" });
+  const ctrl = el("div", { class: "btn-row" });
+  const prev = el("button", { class: "btn ghost" }, "◀ Back"), next = el("button", { class: "btn" }, "Next ▶");
+  const play = el("button", { class: "btn red" }, "▶ Play the whole story");
+  const tense = el("button", { class: "btn gold" }, "⏪ Switch to the past simple");
+  const draw = () => {
+    st.className = "stage st-night santa-stage s" + step;
+    const t = story[step][past ? 1 : 0];
+    narr.innerHTML = `<span class="pill">${step + 1}/8 · ${past ? "Past simple" : "Present simple"}</span><p>${t}</p>`;
+    narr.appendChild(sayBtn(t));
+  };
+  prev.addEventListener("click", () => { if (step > 0) { step--; draw(); } });
+  next.addEventListener("click", () => { if (step < 7) { step++; draw(); speak(story[step][past ? 1 : 0]); } });
+  tense.addEventListener("click", () => { past = !past; tense.textContent = past ? "⏩ Switch to the present simple" : "⏪ Switch to the past simple"; draw(); });
+  play.addEventListener("click", () => {
+    step = 0; auto = true; draw();
+    const go = () => { if (!auto) return; speak(story[step][past ? 1 : 0], { onend: () => setTimeout(() => { if (step < 7 && auto) { step++; draw(); go(); } else auto = false; }, 900) }); };
+    go();
+  });
+  ctrl.append(prev, next, play, tense);
+  body.append(st, narr, ctrl); draw();
+  const mg = miniGameBox("What happened last night?", "The next morning, the children tell the story. Click the sentences in the right order (past simple!).");
+  const pool = el("div", { class: "steps-pool" }), done = el("ol", { class: "steps-done" }), fb = el("div", { class: "fb" }); let n = 0;
+  shuffle(story.map((s, i) => [s[1], i])).forEach(([s, i]) => {
+    const b = el("button", { class: "step-chip" }, s);
+    b.addEventListener("click", () => { if (i === n) { n++; done.appendChild(el("li", {}, s)); b.remove(); SFX.ok(); if (n === 8) { fb.className = "fb ok"; fb.textContent = "🎉 What a magical night!"; markChapter(ci); } } else { SFX.no(); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); } });
+    pool.appendChild(b);
+  });
+  mg.append(done, pool, fb); body.appendChild(mg);
+};
+
+/* ---------- 7. Christmas morning ---------- */
+CH[6] = function (h, body, ci) {
+  const when = h.key === "fr" ? "🕛 Midnight on the 24th… or 8 am on the 25th: it depends on the family!" : "⏰ 6.30 am, December 25th. The kids are already awake!";
+  body.appendChild(el("p", { class: "lead" }, `${when} Click on each present to open it, then choose the <b>polite</b> reaction.`));
+  const st = el("div", { class: "stage st-morning" });
+  st.appendChild(el("div", { class: "big-tree" }, "🎄"));
+  st.appendChild(person(h.kids[0].av, h.kids[0].name, h.key === "uk" ? "Wake up! Father Christmas came!" : h.key === "fr" ? "Le Père Noël est passé !" : "Wake up! Santa came!", { cls: "pos-left" }));
+  const gifts = el("div", { class: "gifts-row" });
+  const panel = el("div", { class: "gift-panel" }, "🎁 Click a present!");
+  const colors = ["#c0283a", "#1f7a4a", "#d4a73c", "#22315e", "#6b3fa0", "#2aa1b8"];
+  let opened = 0;
+  GIFTS.forEach((g, k) => {
+    const b = el("button", { class: "present", type: "button", style: `--c:${colors[k]}` }, `<span class="lid"></span><span class="box"></span><span class="inside">${g.e}</span><span class="tag">From ${g.from}</span>`);
+    b.addEventListener("click", () => {
+      if (!b.classList.contains("open")) { b.classList.add("open"); SFX.pop(); }
+      panel.innerHTML = `<div class="gp-head"><span class="gp-emoji">${g.e}</span><div><small>From ${g.from}</small><b>${g.n}</b><span class="fr">${g.fr}</span></div></div><p><b>What do you say?</b></p>`;
+      const o = el("div", { class: "opts col" }); const fb = el("div", { class: "fb" }); let first = true;
+      shuffle(g.r).forEach(([t, ok]) => {
+        const ob = el("button", { class: "opt" }, t);
+        ob.addEventListener("click", () => {
+          if (ok) { ob.classList.add("right"); SFX.ok(); speak(t); fb.className = "fb ok"; fb.textContent = `✅ Lovely! ${g.from === "Santa" ? "🎅 Ho ho ho!" : g.from + " is so happy! 🥰"}`; $$(".opt", o).forEach(x => x.disabled = true); if (!b.dataset.done) { b.dataset.done = 1; opened++; if (opened === GIFTS.length) markChapter(ci, "🎁 All the presents are open!"); } }
+          else { ob.classList.add("wrongpick"); SFX.no(); first = false; fb.className = "fb no"; fb.textContent = "😬 Oops! That's not very polite. Try again!"; }
+        });
+        o.appendChild(ob);
+      });
+      panel.append(o, fb);
+    });
+    gifts.appendChild(b);
+  });
+  st.appendChild(gifts);
+  body.append(st, panel);
+  body.appendChild(el("p", { class: "tiny" }, "🗣️ Useful: You shouldn't have! · How thoughtful! · It's exactly what I wanted! · I love it! · Thank you so much!"));
+};
+
+/* ---------- 8. Christmas dinner ---------- */
+CH[7] = function (h, body, ci) {
+  const dishes = DISHES[h.key];
+  body.appendChild(el("p", { class: "lead" }, `${h.key === "fr" ? "The réveillon is served!" : "Dinner is ready!"} Click on the dishes to discover what's in them.`));
+  const st = el("div", { class: "stage st-dining" });
+  const top = el("div", { class: "table-people" }), bot = el("div", { class: "table-people" });
+  const ppl = [h.host, h.partner, h.grandma, h.kids[0], h.kids[1], h.guest];
+  ppl.slice(0, 3).forEach(p => top.appendChild(person(p.av, p.name, "")));
+  ppl.slice(3).forEach(p => bot.appendChild(person(p.av, p.name, "")));
+  const table = el("div", { class: "table" });
+  const info = el("div", { class: "spot-info" }, "👆 Click a dish.");
+  let passTarget = null, passN = 0, passGood = 0, firstTry = true;
+  dishes.forEach(d => {
+    const b = el("button", { class: "dish", type: "button" }, `<span>${d[0]}</span><small>${d[1]}</small>`);
+    b.addEventListener("click", () => {
+      SFX.pop();
+      if (d[1] === "crackers") { const c = CRACKERS[Math.floor(Math.random() * CRACKERS.length)]; info.innerHTML = `💥 <b>BANG!</b> You get a paper crown 👑! <b>Joke:</b> ${c[0]} … <i>${c[1]}</i> `; speak(c[0] + " " + c[1]); return; }
+      if (passTarget) {
+        if (d === passTarget) { if (firstTry) passGood++; SFX.ok(); speak("Here you are!"); passN++; nextPass(true); } else { SFX.no(); firstTry = false; b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); }
+        return;
+      }
+      const offer = `Would you like some ${d[1]}?`;
+      info.innerHTML = `<b>${d[0]} ${d[1]}</b> <span class="fr">(${d[2]})</span> · ${d[3]} <br>🗣️ <i>${offer}</i> · <i>Yes, please! / Just a little, thank you.</i> `;
+      info.appendChild(sayBtn(d[1] + ". " + d[3] + " " + offer));
+    });
+    table.appendChild(b);
+  });
+  st.append(top, table, bot); body.append(st, info);
+  const row = el("div", { class: "btn-row" });
+  row.appendChild(el("button", { class: "btn gold", onclick: () => { st.classList.add("toast-anim"); SFX.bell(); speak(TOASTS[h.key]); info.innerHTML = "🥂 " + TOASTS[h.key]; setTimeout(() => st.classList.remove("toast-anim"), 1500); } }, "🥂 Make a toast"));
+  body.appendChild(row);
+  const mg = miniGameBox("Pass the dish, please!", "Someone at the table asks you for a dish. Listen and click on the right dish!");
+  const q = el("div", { class: "mg-q" }); const fb = el("div", { class: "fb" });
+  const hide = el("label", { class: "mini-check" }, `<input type="checkbox"> 🙈 Listening challenge (hide the text)`);
+  let order = [];
+  const nextPass = (afterOk) => {
+    firstTry = true;
+    if (afterOk) { fb.className = "fb ok"; fb.textContent = "✅ “Here you are!” “Thank you!”"; }
+    if (passN >= 6) { passTarget = null; q.innerHTML = `🎉 Everybody has everything! ${passGood}/6 first time.`; markChapter(ci); return; }
+    passTarget = order[passN];
+    const asker = ppl[Math.floor(Math.random() * ppl.length)];
+    const line = `Could you pass the ${passTarget[1]}, please?`;
+    q.innerHTML = `<span class="pill">${passN + 1}/6</span> ${asker.av} <b>${asker.name}:</b> ${$("input", hide).checked ? "🎧 <i>Listen…</i>" : line} `;
+    q.appendChild(sayBtn(line)); speak(line);
+  };
+  const start = el("button", { class: "btn red" }, "▶ Start");
+  start.addEventListener("click", () => { order = shuffle(dishes.filter(d => d[1] !== "crackers")).slice(0, 6); passN = 0; passGood = 0; nextPass(false); });
+  mg.append(el("div", { class: "btn-row" }), q, fb); $(".btn-row", mg).append(start, hide);
+  body.appendChild(mg);
+};
+
+/* ---------- 9. The day after ---------- */
+CH[8] = function (h, body, ci) {
+  const A = AFTER[h.key];
+  body.appendChild(el("h4", {}, A.title));
+  const t = el("p", { class: "lead" }, A.text + " "); t.appendChild(sayBtn(A.text));
+  body.append(t, el("p", { class: "fr" }, A.fr));
+  const st = el("div", { class: "stage st-" + (h.key === "uk" ? "walk" : h.key === "us" ? "mall" : "room") });
+  const youP = person("🙂", "You", "", { cls: "pos-left" }), other = person(A.other, "", "", { cls: "pos-right" });
+  st.append(youP, other); body.appendChild(st);
+  const mg = miniGameBox("Choose the right answer", "Read (or listen to) the other person, then choose the most natural and correct answer.");
+  const o = el("div", { class: "opts col" }); const fb = el("div", { class: "fb" }); const log = el("div", { class: "dialogue-mini" });
+  let k = 0;
+  const setB = (p, t) => { let b = $(".p-bubble", p); if (!b) { b = el("div", { class: "p-bubble" }); p.appendChild(b); } b.textContent = t; };
+  const turn = () => {
+    if (k >= A.turns.length) { o.innerHTML = ""; fb.className = "fb ok"; fb.textContent = "🎉 Great conversation!"; markChapter(ci); return; }
+    const [line, opts] = A.turns[k];
+    setB(other, line); speak(line, { pitch: .9 }); log.appendChild(el("div", { class: "dm-line" }, `<span>${A.other}</span> ${line}`));
+    o.innerHTML = "";
+    shuffle(opts.map((x, i) => [x, i === 0])).forEach(([x, ok]) => {
+      const b = el("button", { class: "opt" }, x);
+      b.addEventListener("click", () => {
+        if (ok) { SFX.ok(); setB(youP, x); speak(x); log.appendChild(el("div", { class: "dm-line you" }, `<span>🙂</span> ${x}`)); fb.textContent = ""; k++; setTimeout(turn, 1200); }
+        else { SFX.no(); b.classList.add("wrongpick"); fb.className = "fb no"; fb.textContent = "❌ That's not correct English. Try another answer!"; }
+      });
+      o.appendChild(b);
+    });
+  };
+  mg.append(log, o, fb); body.appendChild(mg); turn();
+  const lo = el("div", { class: "card" }, `<h4>🥪 Leftover ideas</h4><p>${h.key === "us" ? "Turkey sandwiches with cranberry sauce, turkey soup, pie for breakfast!" : h.key === "uk" ? "Turkey sandwiches, 'bubble and squeak' (fried leftover vegetables), cold meat with pickles." : "Cold capon, the last oysters, cheese… and the end of the Yule log!"}</p>`);
+  body.appendChild(lo);
+};
+
+/* ---------- 10. Thank you ---------- */
+CH[9] = function (h, body, ci) {
+  const guest = h.guest, host = h.host;
+  body.appendChild(el("p", { class: "lead" }, `You are ${guest.name}. Write a thank-you note to ${host.name} and send it!`));
+  const f = el("div", { class: "builder" });
+  const opt = (cls, arr) => `<select class="${cls}">${arr.map(x => `<option>${x}</option>`).join("")}</select>`;
+  f.innerHTML = `<label>Thank you for…${opt("ty-for", ["having us", "inviting us", "the wonderful dinner", "a magical Christmas"])}</label>
+   <label>We had…${opt("ty-time", ["a wonderful time", "such a lovely evening", "so much fun", "an unforgettable Christmas"])}</label>
+   <label>The best dish was…${opt("ty-dish", DISHES[h.key].filter(d => d[1] !== "crackers").map(d => d[1]))}</label>
+   <label>It was…${opt("ty-adj", ["absolutely delicious", "amazing", "the best I've ever had"])}</label>
+   <label>My favourite moment was…${opt("ty-mom", ["opening the presents", "singing carols together", "the toast", "playing games with the kids", "the conversation at the table"])}</label>
+   <label>Ending${opt("ty-end", ["Happy New Year!", "See you very soon!", "Next year, it's our turn!"])}</label>`;
+  const note = el("div", { class: "letter" });
+  const upd = () => { note.textContent = `Dear ${host.name},\n\nThank you so much for ${$(".ty-for", f).value}. We had ${$(".ty-time", f).value}!\n\nThe ${$(".ty-dish", f).value} was ${$(".ty-adj", f).value}, and my favourite moment was ${$(".ty-mom", f).value}.\n\n${$(".ty-end", f).value}\n\nWith love,\n${guest.name}`; };
+  f.addEventListener("change", upd); upd();
+  body.append(f, note);
+  const st = el("div", { class: "stage st-room small-stage" });
+  const gP = person(guest.av, guest.name, "", { cls: "pos-left" }), hP = person(host.av, host.name, "", { cls: "pos-right" });
+  st.append(gP, hP); body.appendChild(st);
+  const mrow = el("div", { class: "medium-row" }); let medium = MEDIUMS[0];
+  MEDIUMS.forEach((m, k) => { const b = el("button", { class: "medium" + (k === 0 ? " active" : "") }, `<span>${m.icon}</span>${m.name}`); b.addEventListener("click", () => { medium = m; $$(".medium", mrow).forEach(x => x.classList.toggle("active", x === b)); }); mrow.appendChild(b); });
+  const send = el("button", { class: "btn red big" }, "📤 Send my thank-you note");
+  send.addEventListener("click", () => {
+    fly(st, [14, 40], [80, 40], medium.fly, 1300, () => {
+      $(".p-av", hP).textContent = "🥰";
+      const line = "Aww, how lovely! Thank you for coming. Happy New Year!";
+      let b = $(".p-bubble", hP); if (!b) { b = el("div", { class: "p-bubble" }); hP.appendChild(b); } b.textContent = line; speak(line, { pitch: 1.1 });
+      markChapter(ci, "💌 Note sent! Christmas is complete!");
+      fin.classList.remove("hidden");
+    });
+  });
+  const fin = el("div", { class: "finale hidden" }, `<h3>🎉 Congratulations! You lived a Christmas in ${h.country}!</h3><p>Now visit another home and compare the traditions.</p>`);
+  fin.appendChild(el("button", { class: "btn gold", onclick: () => { state.home = null; save(); renderExperience(); $("#panel-experience").scrollIntoView({ behavior: "smooth" }); } }, "🏘️ Visit another home"));
+  body.append(el("h4", {}, "How do you want to send it?"), mrow, send, fin);
+};
+
+/* =========================================================
+   3 CHRISTMASES (new interactive version)
+   ========================================================= */
+function renderCulture() {
+  const root = $("#cultureArea"); root.innerHTML = "";
+  // --- Christmas clock
+  const ck = el("div", { class: "card clock-card" }, `<h3>🕰️ The Christmas Clock</h3><p>Move the clock: what is happening in each home at this moment?</p><p class="fr">Déplacez l’horloge : que se passe-t-il dans chaque maison à ce moment-là ?</p>`);
+  const slider = el("input", { type: "range", min: 0, max: CLOCK.length - 1, value: 0, class: "clock-range" });
+  const label = el("div", { class: "clock-label" });
+  const ticks = el("div", { class: "clock-ticks" }, CLOCK.map((c, i) => `<span data-i="${i}">${c[0].replace(" · ", "<br>")}</span>`).join(""));
+  const cols = el("div", { class: "clock-cols" });
+  const homes = [HOMES.us, HOMES.uk, HOMES.fr];
+  const cards = homes.map(h => { const c = el("div", { class: "clock-col cc-" + h.key }, `<div class="cc-top">${h.flag} ${h.family}</div><div class="cc-body"></div>`); cols.appendChild(c); return c; });
+  const upd = () => {
+    const r = CLOCK[slider.value];
+    label.textContent = "🕰️ " + r[0];
+    cards.forEach((c, k) => { const b = $(".cc-body", c); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); b.innerHTML = ""; b.appendChild(el("p", {}, r[k + 1])); b.appendChild(sayBtn(r[k + 1])); });
+    $$("span", ticks).forEach(s => s.classList.toggle("on", s.dataset.i === slider.value));
+  };
+  slider.addEventListener("input", () => { upd(); SFX.pop(); });
+  $$("span", ticks).forEach(s => s.addEventListener("click", () => { slider.value = s.dataset.i; upd(); }));
+  let playT = null;
+  const play = el("button", { class: "btn red small" }, "▶ Play the clock");
+  play.addEventListener("click", () => { clearInterval(playT); slider.value = 0; upd(); playT = setInterval(() => { if (+slider.value >= CLOCK.length - 1 || !document.body.contains(play)) { clearInterval(playT); return; } slider.value = +slider.value + 1; upd(); SFX.bell(); }, 3500); });
+  ck.append(label, slider, ticks, el("div", { class: "btn-row" }), cols);
+  $(".btn-row", ck).appendChild(play);
+  root.appendChild(ck); upd();
+  // --- Passport
+  state.passport = state.passport || {};
+  const pp = el("div", { class: "card passport" }, `<h3>🛂 Your Christmas Passport</h3><p>For each topic, flip the three cards to discover the answer. When you have flipped all three, you get a stamp! <span class="pill" id="stampCount"></span></p>`);
+  const grid = el("div", { class: "pp-grid" });
+  const countStamps = () => { $("#stampCount").textContent = `🏅 ${Object.keys(state.passport).length}/${COMPARE.length} stamps`; };
+  COMPARE.forEach((row, ti) => {
+    const r = el("div", { class: "pp-row" + (state.passport[ti] ? " stamped" : "") }, `<div class="pp-topic">${row[0]}<span class="stamp">🏅</span></div>`);
+    const flipped = new Set();
+    homes.forEach((h, k) => {
+      const f = el("button", { class: "flip", type: "button" }, `<div class="flip-in"><div class="flip-front">${h.flag}<small>Click!</small></div><div class="flip-back">${row[k + 1]}</div></div>`);
+      f.addEventListener("click", () => { f.classList.toggle("on"); SFX.pop(); if (f.classList.contains("on")) speak(row[k + 1]); flipped.add(k); if (flipped.size === 3 && !state.passport[ti]) { state.passport[ti] = true; r.classList.add("stamped"); SFX.ok(); save(); countStamps(); if (Object.keys(state.passport).length === COMPARE.length) { confetti(); toast("🛂 Your passport is complete!"); } } });
+      r.appendChild(f);
+    });
+    grid.appendChild(r);
+  });
+  pp.appendChild(grid); root.appendChild(pp); countStamps();
+  // --- Quiz
+  const qz = el("div", {}); root.appendChild(el("h3", { class: "sub-h" }, "🧩 Quiz: USA, UK or France?"));
+  root.appendChild(qz);
+  const opts = ["USA 🇺🇸", "UK 🇬🇧", "France 🇫🇷"];
+  renderExercise(qz, { id: "culture", title: "Which country is it?", level: 1, instr: "Read each sentence and choose the country.", type: "mcq", items: CULTURE_QUIZ.map(([q, a]) => [q, [a, ...opts.filter(o => o !== a)], "Look at your passport and the clock!"]) });
+  // --- summaries + cheat sheet
+  const det = el("details", { class: "key-phrases" }, `<summary>📖 Read the summaries for each country</summary>`);
+  const cc = el("div", { class: "country-cards" });
+  COUNTRIES.forEach(c => { const card = el("div", { class: "country " + c.cls }, `<div class="country-top"><h3>${c.flag} ${c.name}</h3><div>${c.sub}</div></div><ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>`); cc.appendChild(card); });
+  det.appendChild(cc); root.appendChild(det);
+  const det2 = el("details", { class: "key-phrases" }, `<summary>📋 Cheat sheet: the full comparison table</summary><div class="table-wrap"><table class="compare"><tr><th></th><th>🇺🇸 USA</th><th>🇬🇧 UK</th><th>🇫🇷 France</th></tr>${COMPARE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>`);
+  root.appendChild(det2);
+}
+
+/* =========================================================
+   SPEAKING DICE (end of each grammar unit)
+   ========================================================= */
+function speakDice(u, a) {
+  const box = el("div", { class: "dice-box" }, `<div class="mg-head"><span class="mg-badge live">👩‍🏫 Play together</span><h4>🎲 Speaking dice: ${u.title}</h4></div><p class="ex-instr">Roll the dice and answer out loud, using the grammar of this unit. Your teacher can roll too!</p>`);
+  const die = el("button", { class: "die", type: "button" }, "🎲");
+  const out = el("div", { class: "dice-out" }, "Click the dice!");
+  const timer = el("span", { class: "pill red" }, "");
+  let t = null;
+  die.addEventListener("click", () => {
+    die.classList.remove("roll"); void die.offsetWidth; die.classList.add("roll"); SFX.pop();
+    const p = SPEAK_DICE[u.id]; const n = Math.floor(Math.random() * p.length);
+    setTimeout(() => {
+      die.textContent = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][n];
+      out.innerHTML = `<b>${p[n]}</b> `; out.appendChild(sayBtn(p[n]));
+      clearInterval(t); let s = 45; timer.textContent = "⏱ " + s;
+      t = setInterval(() => { s--; timer.textContent = s > 0 ? "⏱ " + s : "⏰ Time!"; if (s <= 0 || !document.body.contains(timer)) { clearInterval(t); if (s <= 0) SFX.bell(); } }, 1000);
+    }, 600);
+  });
+  const row = el("div", { class: "dice-row" }); row.append(die, out, timer);
+  box.appendChild(row); a.appendChild(box);
+}
+
+/* =========================================================
+   GAME LOBBY
+   ========================================================= */
+const LIVE_GAMES = [
+  { id: "quizshow", icon: "🏆", name: "Christmas Quiz Show", sub: "Teams · 25 questions", fn: liveQuizShow },
+  { id: "wheel", icon: "🎡", name: "Spin the Wheel", sub: "Speaking topics", fn: liveWheel },
+  { id: "taboo", icon: "🤐", name: "Christmas Taboo", sub: "Describe without saying…", fn: liveTaboo },
+  { id: "rather", icon: "🤔", name: "Would You Rather?", sub: "Give your opinion", fn: liveRather },
+  { id: "gift", icon: "🎁", name: "Guess the Gift", sub: "20 questions", fn: liveGift },
+  { id: "truths", icon: "🤥", name: "Two Truths & a Lie", sub: "Find the lie!", fn: liveTruths },
+  { id: "bingo", icon: "🎯", name: "Christmas Bingo", sub: "Listen and mark", fn: liveBingo },
+  { id: "minute", icon: "⏱️", name: "Just a Minute", sub: "Speak for 60 seconds", fn: liveMinute }
+];
+function renderGameMenu() {
+  const m = $("#gameMenu"); m.innerHTML = "";
+  const sec = (title, sub, list, cls) => {
+    m.appendChild(el("div", { class: "lobby-head" }, `<h3>${title}</h3><p>${sub}</p>`));
+    const g = el("div", { class: "lobby-grid" });
+    list.forEach((x, i) => {
+      const b = el("button", { class: "game-tile " + cls + " gt" + (i % 9), "data-game": x.id }, `<span class="gstars"></span><span class="gi">${x.icon}</span><b>${x.name}</b><small>${x.sub}</small><span class="play-now">▶ Play</span>`);
+      b.addEventListener("click", () => { $$(".game-tile").forEach(t => t.classList.toggle("active", t === b)); SFX.pop(); x.fn(); $("#gameArea").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      g.appendChild(b);
+    });
+    m.appendChild(g);
+  };
+  sec("🧑‍🎄 Play on your own", "Practise alone, between lessons. Win up to 3 stars ⭐ in each game.", GAMES, "solo");
+  sec("👩‍🏫 Play together in class", "Games to play live with your teacher (perfect on Google Meet: share the screen!).", LIVE_GAMES, "live");
+}
+function liveShell(title, how) {
+  const s = gameShell(title, "");
+  s.card.classList.add("live-card");
+  s.card.insertBefore(el("div", { class: "how-to" }, "👩‍🏫 <b>How to play:</b> " + how), s.card.children[1]);
+  return s;
+}
+
+/* ---- Quiz show ---- */
+let QS = null;
+function liveQuizShow() {
+  const { card, pills } = liveShell("🏆 The Christmas Quiz Show", "Two teams (teacher vs learner, or two learners). Choose a category and a value. Answer correctly to win the points! The teacher clicks 'Show the answer' and gives the points.");
+  QS = QS || { a: "Team Santa 🎅", b: "Team Rudolph 🦌", sa: 0, sb: 0, used: {} };
+  const sc = el("div", { class: "scoreboard" });
+  const drawScore = () => { sc.innerHTML = ""; [["a", "sa"], ["b", "sb"]].forEach(([n, s]) => { const t = el("div", { class: "team" }); const inp = el("input", { value: QS[n] }); inp.addEventListener("input", () => QS[n] = inp.value); t.append(inp, el("b", {}, QS[s])); sc.appendChild(t); }); };
+  const board = el("div", { class: "qs-board" });
+  QUIZ_SHOW.forEach(c => board.appendChild(el("div", { class: "qs-cat" }, c.cat)));
+  for (let v = 0; v < 5; v++) QUIZ_SHOW.forEach((c, ci) => {
+    const key = ci + "-" + v; const b = el("button", { class: "qs-cell" + (QS.used[key] ? " used" : "") }, String((v + 1) * 100));
+    b.addEventListener("click", () => {
+      if (QS.used[key]) return;
+      const [q, a] = c.qs[v]; SFX.bell();
+      const m = el("div", { class: "modal" }); const box = el("div", { class: "modal-box qs-modal" }, `<small>${c.cat} · ${(v + 1) * 100} points</small><h3>${q}</h3>`);
+      box.appendChild(sayBtn(q)); const ans = el("p", { class: "qs-ans hidden" }, "✅ " + a);
+      const row = el("div", { class: "btn-row" });
+      const give = (s) => { if (s) QS[s] += (v + 1) * 100; QS.used[key] = true; b.classList.add("used"); drawScore(); m.remove(); s ? SFX.win() : SFX.no(); if (Object.keys(QS.used).length === 25) { award("quizshow", 3); card.appendChild(el("div", { class: "result-big" }, `🏆 ${QS.sa === QS.sb ? "It's a draw!" : (QS.sa > QS.sb ? QS.a : QS.b) + " wins!"}`)); confetti(60); } else award("quizshow", 1); };
+      row.append(el("button", { class: "btn ghost", onclick: () => ans.classList.remove("hidden") }, "👀 Show the answer"), el("button", { class: "btn", onclick: () => give("sa") }, "+ " + QS.a), el("button", { class: "btn red", onclick: () => give("sb") }, "+ " + QS.b), el("button", { class: "btn ghost", onclick: () => give(null) }, "Nobody"));
+      box.append(ans, row); m.appendChild(box); document.body.appendChild(m);
+    });
+    board.appendChild(b);
+  });
+  pills.appendChild(el("button", { class: "btn ghost small", onclick: () => { QS = null; liveQuizShow(); } }, "♻️ New game"));
+  card.append(sc, board); drawScore();
+}
+
+/* ---- Wheel ---- */
+let wheelRot = 0;
+function liveWheel() {
+  const { card } = liveShell("🎡 Spin the Wheel", "Spin the wheel. Answer the question out loud for 30 seconds. Then the teacher asks a follow-up question. Take turns!");
+  const wrap = el("div", { class: "wheel-wrap" });
+  const cv = el("canvas", { width: 380, height: 380, class: "wheel" });
+  const ptr = el("div", { class: "wheel-ptr" }, "▼");
+  const out = el("div", { class: "wheel-out" }, "Click SPIN!");
+  const spin = el("button", { class: "btn red big" }, "🎡 SPIN!");
+  const ctx = cv.getContext("2d"); const n = WHEEL_SEGMENTS.length, A = Math.PI * 2 / n;
+  const draw = () => {
+    ctx.clearRect(0, 0, 380, 380);
+    WHEEL_SEGMENTS.forEach((s, i) => {
+      ctx.beginPath(); ctx.moveTo(190, 190); ctx.arc(190, 190, 180, wheelRot + i * A, wheelRot + (i + 1) * A); ctx.fillStyle = s.color; ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.save(); ctx.translate(190, 190); ctx.rotate(wheelRot + (i + .5) * A); ctx.fillStyle = "#fff"; ctx.font = "bold 15px Nunito, sans-serif"; ctx.textAlign = "right"; ctx.fillText(s.name, 168, 5); ctx.restore();
+    });
+    ctx.beginPath(); ctx.arc(190, 190, 26, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.font = "26px serif"; ctx.textAlign = "center"; ctx.fillText("⭐", 190, 199);
+  };
+  draw();
+  let spinning = false, timer = null;
+  spin.addEventListener("click", () => {
+    if (spinning) return; spinning = true; clearInterval(timer);
+    const start = wheelRot, extra = Math.PI * 2 * (4 + Math.random() * 3), t0 = performance.now(), D = 4200;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 4);
+      wheelRot = start + extra * e; draw();
+      if (Math.floor(p * 40) !== Math.floor(((t - 16 - t0) / D) * 40)) tone(900, .02, "square", .03);
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        spinning = false;
+        const ang = ((-Math.PI / 2 - wheelRot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const seg = WHEEL_SEGMENTS[Math.floor(ang / A)];
+        const qs = seg.src(); const q = qs[Math.floor(Math.random() * qs.length)];
+        SFX.bell(); out.innerHTML = `<span class="pill" style="background:${seg.color};color:#fff">${seg.name}</span><h3>${q}</h3>`; out.appendChild(sayBtn(q));
+        const tp = el("div", { class: "big-timer" }, "30"); out.appendChild(tp); let s = 30;
+        timer = setInterval(() => { s--; tp.textContent = s > 0 ? s : "⏰"; if (s <= 0 || !document.body.contains(tp)) { clearInterval(timer); if (s <= 0) SFX.bell(); } }, 1000);
+        award("wheel", 1);
+      }
+    };
+    requestAnimationFrame(step);
+  });
+  const left = el("div", { class: "wheel-left" }); left.append(ptr, cv);
+  wrap.append(left, el("div", { class: "wheel-right" })); $(".wheel-right", wrap).append(spin, out);
+  card.appendChild(wrap);
+}
+
+/* ---- Taboo ---- */
+function liveTaboo() {
+  const { card, pills } = liveShell("🤐 Christmas Taboo", "One person sees the card and describes the word WITHOUT saying it or the 4 taboo words. The other person guesses. 60 seconds per round! (On Google Meet: the learner describes, or the teacher hides the card for the guesser.)");
+  const deck = shuffle(TABOO); let i = 0, score = 0, time = 60, t = null, hidden = false;
+  const sp = pill("✅ 0"), tp = pill("⏱ 60", "red"); pills.append(sp, tp);
+  const cardEl = el("div", { class: "taboo-card" });
+  const draw = () => { const [w, f] = deck[i % deck.length]; cardEl.innerHTML = hidden ? `<div class="tb-word">🙈</div><p>Card hidden: listen and guess!</p>` : `<div class="tb-word">${w}</div><div class="tb-no">${f.map(x => `<span>🚫 ${x}</span>`).join("")}</div>`; };
+  const row = el("div", { class: "btn-row", style: "justify-content:center" });
+  const start = el("button", { class: "btn red" }, "▶ Start (60 s)");
+  start.addEventListener("click", () => { clearInterval(t); time = 60; score = 0; sp.textContent = "✅ 0"; t = setInterval(() => { time--; tp.textContent = "⏱ " + time; if (time <= 0 || !document.body.contains(tp)) { clearInterval(t); if (time <= 0) { SFX.win(); cardEl.innerHTML = `<div class="tb-word">⏰ ${score} words!</div>`; award("taboo", score >= 6 ? 3 : score >= 3 ? 2 : 1); } } }, 1000); });
+  row.append(start,
+    el("button", { class: "btn", onclick: () => { score++; sp.textContent = "✅ " + score; SFX.ok(); i++; draw(); } }, "✅ Got it!"),
+    el("button", { class: "btn ghost", onclick: () => { i++; draw(); } }, "⏭ Skip"),
+    el("button", { class: "btn ghost", onclick: () => { SFX.no(); score = Math.max(0, score - 1); sp.textContent = "✅ " + score; i++; draw(); } }, "🚫 Taboo word said!"),
+    el("button", { class: "btn ghost", onclick: () => { hidden = !hidden; draw(); } }, "🙈 Hide / show the card"));
+  card.append(cardEl, row); draw();
+}
+
+/* ---- Would you rather ---- */
+function liveRather() {
+  const { card } = liveShell("🤔 Would You Rather…?", "Choose one option and explain why. Then ask your teacher! Use: I'd rather… because… / I'd prefer to… / Personally, I'd choose…");
+  const deck = shuffle(WOULD_RATHER); let i = 0;
+  const area = el("div");
+  const draw = () => {
+    area.innerHTML = ""; const [a, b] = deck[i % deck.length];
+    area.appendChild(el("h3", { class: "center" }, "Would you rather…"));
+    const r = el("div", { class: "rather" });
+    const frame = el("div", { class: "spot-info" }, "👆 Choose!");
+    [a, b].forEach((o, k) => {
+      const btn = el("button", { class: "rather-opt ro" + k }, o);
+      btn.addEventListener("click", () => { $$(".rather-opt", r).forEach(x => x.classList.toggle("on", x === btn)); SFX.pop(); const s = `I'd rather ${o.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").trim()} because…`; frame.innerHTML = `🗣️ <b>${s}</b> <br><span class="tiny">Then ask: “What about you? Would you rather… or…?”</span>`; });
+      r.appendChild(btn); if (k === 0) r.appendChild(el("div", { class: "or" }, "OR"));
+    });
+    area.append(r, frame);
+    const q = `Would you rather ${a} or ${b}?`; area.appendChild(sayBtn(q));
+    area.appendChild(el("button", { class: "btn gold", style: "margin-left:8px", onclick: () => { i++; draw(); award("rather", 1); } }, "Next question ▶"));
+  };
+  card.appendChild(area); draw();
+}
+
+/* ---- Guess the gift ---- */
+function liveGift() {
+  const { card } = liveShell("🎁 Guess the Gift (20 questions)", "The teacher (or the learner) secretly looks at the mystery gift with 'Peek'. The other person asks yes/no questions to guess it. Maximum 20 questions!");
+  let gift = null, n = 0;
+  const box = el("div", { class: "mystery" }, "🎁"); const info = el("div", { class: "center" });
+  const counter = pill("Questions: 0/20");
+  const log = el("div", { class: "gift-log" });
+  const row = el("div", { class: "btn-row", style: "justify-content:center" });
+  const wrapBtn = el("button", { class: "btn red" }, "🎁 Wrap a new mystery gift");
+  const peek = el("button", { class: "btn ghost" }, "👀 Peek (secret!)");
+  wrapBtn.addEventListener("click", () => { gift = MYSTERY_GIFTS[Math.floor(Math.random() * MYSTERY_GIFTS.length)]; n = 0; counter.textContent = "Questions: 0/20"; log.innerHTML = ""; box.textContent = "🎁"; box.classList.remove("open"); info.textContent = "A new mystery gift is ready!"; SFX.pop(); });
+  peek.addEventListener("click", () => { if (!gift) return; box.textContent = gift[0]; info.textContent = gift[1]; setTimeout(() => { box.textContent = "🎁"; info.textContent = "Shhh! 🤫"; }, 1600); });
+  const ans = (yes) => { if (!gift) return; n++; counter.textContent = `Questions: ${n}/20`; log.prepend(el("span", { class: "chip " + (yes ? "ok" : "no") }, `${n}. ${yes ? "Yes ✅" : "No ❌"}`)); yes ? SFX.ok() : SFX.no(); if (n >= 20) { info.innerHTML = "⏰ 20 questions! Last guess…"; } };
+  const reveal = el("button", { class: "btn gold" }, "🎉 Reveal the gift");
+  reveal.addEventListener("click", () => { if (!gift) return; box.textContent = gift[0]; box.classList.add("open"); info.innerHTML = `It's <b>${gift[1]}</b>! Found in ${n} questions.`; speak("It's " + gift[1] + "!"); SFX.win(); award("gift", n <= 10 ? 3 : n <= 15 ? 2 : 1); });
+  row.append(wrapBtn, peek, el("button", { class: "btn", onclick: () => ans(true) }, "✅ Yes"), el("button", { class: "btn red", onclick: () => ans(false) }, "❌ No"), reveal);
+  const helpers = el("div", { class: "card" }, "<h4>💡 Questions you can ask</h4>");
+  const hl = el("div", { class: "opts" });
+  GIFT_QUESTIONS.forEach(q => { const b = el("button", { class: "opt" }, q); b.addEventListener("click", () => speak(q)); hl.appendChild(b); });
+  helpers.appendChild(hl);
+  const cRow = el("div", { class: "btn-row", style: "justify-content:center" }); cRow.appendChild(counter);
+  card.append(box, info, cRow, row, log, helpers);
+}
+
+/* ---- Two truths ---- */
+function liveTruths() {
+  const { card } = liveShell("🤥 Two Truths and a Lie", "Read the three sentences: two are true, one is a lie. Find the lie! Then play with your teacher: say 3 sentences about YOUR Christmas (2 true, 1 false) and let the other person guess.");
+  const deck = shuffle(TWO_TRUTHS); let i = 0, score = 0;
+  const area = el("div");
+  const draw = () => {
+    area.innerHTML = "";
+    if (i >= deck.length) { area.innerHTML = `<div class="result-big">🎉 ${score}/${deck.length}</div>`; award("truths", score >= 5 ? 3 : score >= 3 ? 2 : 1); area.appendChild(yourTurn()); return; }
+    const s = deck[i]; const o = el("div", { class: "opts col" }); const fb = el("div", { class: "fb" });
+    area.appendChild(el("p", {}, `<span class="pill">${i + 1}/${deck.length}</span> Which one is the lie? 🤥`));
+    [0, 1, 2].forEach(k => {
+      const b = el("button", { class: "opt big-opt" }, s[k]);
+      b.addEventListener("click", () => {
+        const ok = k === s[3]; if (ok) score++;
+        $$(".opt", o).forEach((x, j) => { x.disabled = true; if (j === s[3]) x.classList.add("wrongpick"); else x.classList.add("right"); });
+        ok ? SFX.ok() : SFX.no(); fb.className = "fb " + (ok ? "ok" : "no"); fb.textContent = ok ? "✅ Well spotted! The red one is the lie." : "❌ No! The red one is the lie; the green ones are true.";
+        setTimeout(() => { i++; draw(); }, 2200);
+      });
+      o.appendChild(b);
+    });
+    area.append(o, fb);
+  };
+  const yourTurn = () => el("div", { class: "card" }, `<h4>🗣️ Your turn!</h4><p>Tell your teacher three sentences about your Christmas. Two are true, one is false!</p><ul><li>Every year, I… / When I was a child, I…</li><li>Last Christmas, I… / I've never…</li><li>My family always… / On the 24th, we…</li></ul><p><b>Guesser:</b> “I think number 2 is the lie, because…”</p>`);
+  card.append(area, yourTurn()); draw();
+}
+
+/* ---- Bingo ---- */
+function liveBingo() {
+  const { card, pills } = liveShell("🎯 Christmas Bingo", "Each player has a card. The caller (the teacher, or the computer 🔊) reads a DEFINITION. If you have the word, click it! Line, column or diagonal = BINGO!");
+  const seen = new Set(), pool = [];
+  shuffle(allWords()).forEach(w => { if (!seen.has(w[0]) && pool.length < 24 && !/^to /i.test(w[1]) && shortEn(w).length <= 16) { seen.add(w[0]); pool.push(w); } });
+  const cardWords = shuffle(pool).slice(0, 16); const called = new Set(); let order = shuffle(pool);
+  const grid = el("div", { class: "bingo" });
+  cardWords.forEach(w => { const c = el("button", { class: "bingo-cell" }, `<span>${w[0]}</span>${shortEn(w)}`); c._w = w; c.addEventListener("click", () => { c.classList.toggle("marked"); SFX.pop(); }); grid.appendChild(c); });
+  const caller = el("div", { class: "caller" }, "📣 Click 'Call' to start!");
+  const callBtn = el("button", { class: "btn red" }, "📣 Call a word");
+  const reveal = el("button", { class: "btn ghost small" }, "👀 Show the word");
+  let cur = null;
+  callBtn.addEventListener("click", () => {
+    if (!order.length) { caller.textContent = "All words called!"; return; }
+    cur = order.pop(); called.add(cur); SFX.bell();
+    caller.innerHTML = `<span class="pill">${called.size}</span> <b>${cur[3]}</b> `; caller.appendChild(sayBtn(cur[3])); speak(cur[3]);
+  });
+  reveal.addEventListener("click", () => { if (cur) { caller.innerHTML += ` → <b>${cur[1]}</b> ${cur[0]}`; } });
+  const check = el("button", { class: "btn gold" }, "🎉 BINGO!");
+  check.addEventListener("click", () => {
+    const cells = $$(".bingo-cell", grid); const ok = i => cells[i].classList.contains("marked") && called.has(cells[i]._w);
+    const lines = []; for (let r = 0; r < 4; r++) { lines.push([0, 1, 2, 3].map(c => r * 4 + c)); lines.push([0, 1, 2, 3].map(c => c * 4 + r)); }
+    lines.push([0, 5, 10, 15], [3, 6, 9, 12]);
+    const win = lines.find(l => l.every(ok));
+    if (win) { win.forEach(i => cells[i].classList.add("win")); SFX.win(); confetti(60); award("bingo", 3); toast("🎯 BINGO!"); }
+    else { SFX.no(); toast("Not yet! Check your words…"); }
+  });
+  pills.appendChild(el("button", { class: "btn ghost small", onclick: liveBingo }, "🔀 New card"));
+  const row = el("div", { class: "btn-row" }); row.append(callBtn, reveal, check);
+  card.append(caller, row, grid);
+}
+
+/* ---- Just a minute ---- */
+function liveMinute() {
+  const { card } = liveShell("⏱️ Just a Minute", "Speak for 60 seconds about the topic, without stopping! The listener counts the hesitations (‘euh…’) and the repetitions. Then swap!");
+  const sel = el("select", { class: "gap-select" }, MINUTE_TOPICS.map(t => `<option>${t}</option>`).join(""));
+  const rnd = el("button", { class: "btn ghost small" }, "🎲 Random topic");
+  rnd.addEventListener("click", () => { sel.selectedIndex = Math.floor(Math.random() * MINUTE_TOPICS.length); topic.textContent = sel.value; SFX.pop(); });
+  const topic = el("h3", { class: "center minute-topic" }, MINUTE_TOPICS[0]);
+  sel.addEventListener("change", () => topic.textContent = sel.value);
+  const big = el("div", { class: "big-timer huge" }, "60");
+  let t = null, s = 60, hes = 0, rep = 0;
+  const hp = pill("😶 Hesitations: 0"), rp = pill("🔁 Repetitions: 0");
+  const start = el("button", { class: "btn red big" }, "▶ Start");
+  start.addEventListener("click", () => { clearInterval(t); s = 60; hes = 0; rep = 0; hp.textContent = "😶 Hesitations: 0"; rp.textContent = "🔁 Repetitions: 0"; big.textContent = s; SFX.bell(); t = setInterval(() => { s--; big.textContent = s; if (s <= 10) big.classList.add("hot"); if (s <= 0 || !document.body.contains(big)) { clearInterval(t); big.classList.remove("hot"); if (s <= 0) { big.textContent = "⏰"; SFX.win(); award("minute", hes + rep <= 2 ? 3 : hes + rep <= 5 ? 2 : 1); } } }, 1000); });
+  const row = el("div", { class: "btn-row", style: "justify-content:center" });
+  row.append(start, el("button", { class: "btn ghost", onclick: () => { hes++; hp.textContent = "😶 Hesitations: " + hes; SFX.no(); } }, "+ 😶 Hesitation"), el("button", { class: "btn ghost", onclick: () => { rep++; rp.textContent = "🔁 Repetitions: " + rep; SFX.no(); } }, "+ 🔁 Repetition"), el("button", { class: "btn ghost", onclick: () => { clearInterval(t); } }, "⏸ Pause"));
+  const top = el("div", { class: "btn-row", style: "justify-content:center" }); top.append(sel, rnd);
+  const counts = el("div", { class: "btn-row", style: "justify-content:center" }); counts.append(hp, rp);
+  card.append(top, topic, big, row, counts);
+}
+
+/* ---------- dialogue avatars ---------- */
+const AVATARS = { Emma: "👩🏼", Julien: "🧔🏻", Lily: "👧🏼", Mark: "👨🏻", Seller: "🧑‍🌾", Mum: "👩🏻‍🦰", Tom: "👦🏻", Dad: "👨🏽", Sophie: "👧🏽", Max: "👦🏼", Anna: "👧🏻", Grandma: "👵🏼", "Mrs Wilson": "👩🏻‍🦰", "Mr Wilson": "👨🏼", Sarah: "👩🏻‍🦰", Claire: "👩🏽" };
+function avatarFor(n) { return AVATARS[n] || "🙂"; }
+
+/* =========================================================
    6. GAMES
    ========================================================= */
 const GAMES = [
@@ -1529,14 +2967,6 @@ const GAMES = [
   { id: "cracker", icon: "🧨", name: "Christmas Crackers", sub: "Jokes + speaking", fn: gameCracker },
   { id: "sleigh", icon: "🛷", name: "Santa's Sleigh Race", sub: "True or false?", fn: gameSleigh }
 ];
-function renderGameMenu() {
-  const m = $("#gameMenu");
-  GAMES.forEach((g, i) => {
-    const b = el("button", { class: "game-tile gt" + i, "data-game": g.id }, `<span class="gstars"></span><span class="gi">${g.icon}</span>${g.name}<small>${g.sub}</small>`);
-    b.addEventListener("click", () => { $$(".game-tile").forEach(x => x.classList.toggle("active", x === b)); g.fn(); $("#gameArea").scrollIntoView({ behavior: "smooth", block: "start" }); });
-    m.appendChild(b);
-  });
-}
 function gameShell(title, info) {
   const a = $("#gameArea"); a.innerHTML = "";
   const c = el("div", { class: "game-card" });
@@ -1941,7 +3371,10 @@ function resultsText() {
   const c = state.ex.culture; lines.push("");
   lines.push("CULTURE QUIZ: " + (c ? Object.values(c.res).filter(Boolean).length : 0) + "/" + CULTURE_QUIZ.length);
   lines.push(""); lines.push("GAMES");
-  GAMES.forEach(g => lines.push(`  ${g.name}: ${state.stars[g.id] !== undefined ? state.stars[g.id] + " star(s)" : "not played"}`));
+  GAMES.concat(LIVE_GAMES).forEach(g => lines.push(`  ${g.name}: ${state.stars[g.id] !== undefined ? state.stars[g.id] + " star(s)" : "not played"}`));
+  lines.push(""); lines.push("CHRISTMAS EXPERIENCE");
+  Object.values(HOMES).forEach(h => lines.push(`  ${h.family} (${h.city}): ${CHAPTERS.filter((c, i) => (state.chapDone || {})[h.key + "-" + i]).length}/10 chapters`));
+  lines.push(`  Culture passport: ${Object.keys(state.passport || {}).length}/${COMPARE.length} stamps`);
   lines.push(""); lines.push(`TOTAL: ${score} correct answers · ${done}/${TOTAL_EX} exercises completed · ${Object.values(state.stars).reduce((a, b) => a + b, 0)} game stars`);
   lines.push(""); lines.push("SATISFACTION (1 to 5)");
   SURVEY_Q.forEach((q, i) => lines.push(`  ${q} ${state.survey[i] ? state.survey[i] + "/5" : "-"}`));
@@ -1957,7 +3390,9 @@ function renderSummary() {
   });
   const c = state.ex.culture;
   r.appendChild(el("div", { class: "sum-row" }, `<span>🌍 Culture quiz</span><b>${c ? Object.values(c.res).filter(Boolean).length : 0}/${CULTURE_QUIZ.length}</b>`));
-  r.appendChild(el("div", { class: "sum-row" }, `<span>🎮 Game stars</span><b>${Object.values(state.stars).reduce((a, b) => a + b, 0)} / ${TOTAL_GAMES * 3}</b>`));
+  Object.values(HOMES).forEach(h => r.appendChild(el("div", { class: "sum-row" }, `<span>${h.flag} ${h.family}</span><b>${CHAPTERS.filter((c, i) => (state.chapDone || {})[h.key + "-" + i]).length}/10 chapters</b>`)));
+  r.appendChild(el("div", { class: "sum-row" }, `<span>🛂 Culture passport</span><b>${Object.keys(state.passport || {}).length}/${COMPARE.length}</b>`));
+  r.appendChild(el("div", { class: "sum-row" }, `<span>🎮 Game stars</span><b>${Object.values(state.stars).reduce((a, b) => a + b, 0)}</b>`));
 }
 $("#copyResults").addEventListener("click", () => copyText(resultsText()));
 $("#downloadResults").addEventListener("click", () => {
@@ -1997,7 +3432,8 @@ $("#resetAll").addEventListener("click", () => {
 /* =========================================================
    INIT
    ========================================================= */
-renderJourney();
+renderExperience();
+$("#muteToggle").checked = !state.mute;
 renderVocabSelect(); renderVocab();
 renderCulture();
 renderGrammar();

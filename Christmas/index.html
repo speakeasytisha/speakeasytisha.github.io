@@ -37,6 +37,11 @@
         <span class="slider"></span>
         <span class="switch-label">🇫🇷 FR</span>
       </label>
+      <label class="switch" title="Sound effects on / off">
+        <input type="checkbox" id="muteToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">🔔</span>
+      </label>
       <label class="switch" title="Snow on / off">
         <input type="checkbox" id="snowToggle" checked />
         <span class="slider"></span>
@@ -55,6 +60,7 @@
       <div class="hero-stats">
         <div class="stat"><span id="statScore">0</span><small>points</small></div>
         <div class="stat"><span id="statDone">0</span><small>exercises done</small></div>
+        <div class="stat"><span id="statChapters">0</span><small>🏅 chapters lived</small></div>
         <div class="stat"><span id="statStars">0</span><small>⭐ game stars</small></div>
       </div>
       <div class="progress-wrap" aria-label="Lesson progress">
@@ -69,7 +75,7 @@
 
   <!-- ===== NAV ===== -->
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="journey">🗺️ <span>The Journey</span></button>
+    <button class="tab active" data-tab="experience">🏡 <span>The Experience</span></button>
     <button class="tab" data-tab="vocab">📚 <span>Vocabulary</span></button>
     <button class="tab" data-tab="culture">🌍 <span>3 Christmases</span></button>
     <button class="tab" data-tab="grammar">✏️ <span>Grammar</span></button>
@@ -79,14 +85,19 @@
   </nav>
 
   <main>
-    <!-- ===== 1. JOURNEY ===== -->
-    <section class="panel active" id="panel-journey">
-      <div class="section-head">
-        <h2>🗺️ The Christmas Journey</h2>
-        <p>Follow Christmas step by step, from the first invitation to the last thank-you. Click a step to open it. 🔊 = listen.</p>
-        <p class="fr">Suivez Noël étape par étape. Cliquez sur une étape pour l’ouvrir. 🔊 = écouter.</p>
+    <!-- ===== 1. THE EXPERIENCE ===== -->
+    <section class="panel active" id="panel-experience">
+      <div class="section-head" id="pickerIntro">
+        <h2>🏡 Live a Christmas!</h2>
+        <p>Choose a family and knock on the door. You will live Christmas with them, step by step: from the invitation to the thank-you note!</p>
+        <p class="fr">Choisissez une famille et frappez à la porte. Vous allez vivre Noël avec elle, étape par étape : de l’invitation au mot de remerciement !</p>
       </div>
-      <div class="timeline" id="timeline"></div>
+      <div class="home-picker" id="homePicker"></div>
+      <div id="expArea" class="hidden">
+        <div class="exp-top" id="expTop"></div>
+        <div class="chapter-nav" id="chapterNav"></div>
+        <div class="chapter-stage" id="chapterStage"></div>
+      </div>
     </section>
 
     <!-- ===== 2. VOCAB ===== -->
@@ -136,13 +147,7 @@
         <p>Every family is different, but here is what <b>many</b> families do. Compare with your own Christmas!</p>
         <p class="fr">Chaque famille est différente, mais voici ce que font <b>beaucoup</b> de familles. Comparez avec votre Noël !</p>
       </div>
-      <div class="country-cards" id="countryCards"></div>
-      <h3 class="sub-h">📊 Side by side</h3>
-      <div class="table-wrap"><table class="compare" id="compareTable"></table></div>
-      <h3 class="sub-h">🧩 Quiz: USA, UK or France?</h3>
-      <div class="ex-box" id="cultureQuiz"></div>
-      <h3 class="sub-h">🗓️ The 24th vs the 25th</h3>
-      <div class="day-split" id="daySplit"></div>
+      <div id="cultureArea"></div>
     </section>
 
     <!-- ===== 4. GRAMMAR ===== -->
