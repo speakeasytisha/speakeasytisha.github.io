@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noël de A à Z · SpeakEasyTisha</title>
+  <meta name="description" content="Une leçon de français interactive (A2 → B1) : vivez Noël dans six maisons francophones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-star">✦</span>
+      <span>SpeakEasy<b>Tisha</b></span>
+    </div>
+    <div class="controls">
+      <button class="voice-btn" id="voiceBtn" type="button" title="Install or change the French voice"><span class="vg-dot"></span> 🔊 Voix</button>
+      <label class="ctrl">Accent
+        <select id="accentSel">
+          <option value="fr-FR">🇫🇷 France</option>
+          <option value="fr-CA">🍁 Québec</option>
+          <option value="fr-BE">🇧🇪 Belgique</option>
+          <option value="fr-CH">🇨🇭 Suisse</option>
+        </select>
+      </label>
+      <label class="ctrl">🐢 Vitesse
+        <select id="rateSel">
+          <option value="0.95">Normale</option>
+          <option value="0.75">Lente</option>
+          <option value="0.6">Très lente</option>
+        </select>
+      </label>
+      <label class="switch" title="Show / hide English help">
+        <input type="checkbox" id="enToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">🇬🇧 EN</span>
+      </label>
+      <label class="switch" title="Effets sonores">
+        <input type="checkbox" id="muteToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">🔔</span>
+      </label>
+      <label class="switch" title="Neige">
+        <input type="checkbox" id="snowToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">❄️</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Une leçon complète de français · A2 → B1</p>
+      <h1>Noël <em>de A à Z</em></h1>
+      <p class="hero-sub">De l’invitation au mot de remerciement : le vocabulaire, la grammaire et les traditions de six maisons, en France métropolitaine, en outre-mer et dans la francophonie… et plein de jeux ! 🎄</p>
+      <p class="hero-fr en">From the invitation to the thank-you note: visit six French-speaking homes, from Strasbourg to Guadeloupe, Quebec and Abidjan, and live Christmas in French!</p>
+      <div class="hero-stats">
+        <div class="stat"><span id="statScore">0</span><small>points</small></div>
+        <div class="stat"><span id="statDone">0</span><small>exercices finis</small></div>
+        <div class="stat"><span id="statChapters">0</span><small>🏅 chapitres vécus</small></div>
+        <div class="stat"><span id="statStars">0</span><small>⭐ étoiles</small></div>
+      </div>
+      <div class="progress-wrap" aria-label="Progression">
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <span id="progressText">0%</span>
+      </div>
+    </div>
+    <div class="hero-ornaments" aria-hidden="true">
+      <span class="orn o1">🎄</span><span class="orn o2">🎁</span><span class="orn o3">⭐</span><span class="orn o4">🦌</span><span class="orn o5">🔔</span>
+    </div>
+  </section>
+
+  <!-- ===== STEP 0: THE FRENCH VOICE ===== -->
+  <section class="voice-guide" id="voiceGuide" aria-label="Installer la voix française"></section>
+
+  <!-- ===== NAV ===== -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="experience">🏡 <span>L’expérience</span></button>
+    <button class="tab" data-tab="vocab">📚 <span>Vocabulaire</span></button>
+    <button class="tab" data-tab="culture">🌍 <span>Six Noëls</span></button>
+    <button class="tab" data-tab="grammar">✏️ <span>Grammaire</span></button>
+    <button class="tab" data-tab="speak">💬 <span>Parler &amp; écrire</span></button>
+    <button class="tab" data-tab="games">🎮 <span>Jeux</span></button>
+    <button class="tab" data-tab="review">🏁 <span>Résultats</span></button>
+  </nav>
+
+  <main>
+    <!-- ===== 1. THE EXPERIENCE ===== -->
+    <section class="panel active" id="panel-experience">
+      <div class="section-head" id="pickerIntro">
+        <h2>🏡 Vivez un Noël en français !</h2>
+        <p>Choisissez une famille et frappez à la porte. Vous allez vivre Noël avec elle, étape par étape : de l’invitation au mot de remerciement !</p>
+        <p class="en">Choose a family and knock on the door. You will live Christmas with them, step by step, from the invitation to the thank-you note!</p>
+      </div>
+      <div class="home-picker" id="homePicker"></div>
+      <div id="expArea" class="hidden">
+        <div class="exp-top" id="expTop"></div>
+        <div class="chapter-nav" id="chapterNav"></div>
+        <div class="chapter-stage" id="chapterStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== 2. VOCAB ===== -->
+    <section class="panel" id="panel-vocab">
+      <div class="section-head">
+        <h2>📚 Le vocabulaire de Noël</h2>
+        <p>Choisissez une catégorie. Écoutez, lisez l’exemple, puis testez-vous avec les cartes.</p>
+        <p class="en">Choose a category. Listen, read the example, then test yourself with the flashcards.</p>
+      </div>
+      <div class="vocab-toolbar">
+        <label class="big-select">Catégorie
+          <select id="vocabCat"></select>
+        </label>
+        <div class="seg">
+          <button class="seg-btn active" data-mode="list">📋 Liste</button>
+          <button class="seg-btn" data-mode="cards">🃏 Cartes</button>
+        </div>
+        <input type="search" id="vocabSearch" placeholder="🔎 Chercher un mot (français ou anglais)" aria-label="Chercher un mot" />
+      </div>
+      <p class="cat-intro" id="catIntro"></p>
+      <div id="vocabList" class="vocab-grid"></div>
+      <div id="flashArea" class="flash-area hidden">
+        <div class="flashcard" id="flashcard" tabindex="0">
+          <div class="flash-inner">
+            <div class="flash-front"><span class="flash-icon" id="fIcon"></span><span id="fFront"></span><small>Cliquez pour retourner la carte</small></div>
+            <div class="flash-back"><b id="fWord"></b><span id="fDef"></span><i id="fEx"></i></div>
+          </div>
+        </div>
+        <div class="flash-ctrl">
+          <button class="btn ghost" id="fPrev">◀ Précédent</button>
+          <button class="btn" id="fSay">🔊 Écouter</button>
+          <span id="fCount"></span>
+          <button class="btn ghost" id="fNext">Suivant ▶</button>
+        </div>
+        <label class="mini-check"><input type="checkbox" id="fEnFirst" /> Montrer l’anglais d’abord (EN → FR)</label>
+      </div>
+      <div class="note-box">
+        <h3>🇫🇷 / 🍁 La même chose, d’autres mots</h3>
+        <p class="en">Same thing, different words: French from France and French from Quebec.</p>
+        <div class="uk-us" id="frQcTable"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3. CULTURE ===== -->
+    <section class="panel" id="panel-culture">
+      <div class="section-head">
+        <h2>🌍 Six Noëls en français</h2>
+        <p>Chaque famille est différente, mais voici ce que font <b>beaucoup</b> de familles. Comparez avec votre Noël !</p>
+        <p class="en">Every family is different, but here is what <b>many</b> families do. Compare with your own Christmas!</p>
+      </div>
+      <div id="cultureArea"></div>
+    </section>
+
+    <!-- ===== 4. GRAMMAR ===== -->
+    <section class="panel" id="panel-grammar">
+      <div class="section-head">
+        <h2>✏️ La grammaire de Noël</h2>
+        <p>Dans chaque unité : une règle courte, puis 4 niveaux d’exercices, du plus facile ⭐ au plus difficile ⭐⭐⭐⭐.</p>
+        <p class="en">Each unit: a short rule, then 4 levels of practice, from easy to harder.</p>
+      </div>
+      <div class="unit-picker" id="unitPicker"></div>
+      <div id="unitArea"></div>
+    </section>
+
+    <!-- ===== 5. SPEAK & WRITE ===== -->
+    <section class="panel" id="panel-speak">
+      <div class="section-head">
+        <h2>💬 Parler &amp; écrire</h2>
+        <p>De vraies conversations, des messages modèles et des questions pour discuter. Enregistrez-vous et réécoutez-vous !</p>
+        <p class="en">Real conversations, model messages and discussion questions. Record yourself and listen again!</p>
+      </div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="dialogues">🎭 Dialogues</button>
+        <button class="sub-tab" data-sub="phrases">🗣️ Phrases utiles</button>
+        <button class="sub-tab" data-sub="writing">✉️ L’atelier d’écriture</button>
+        <button class="sub-tab" data-sub="discuss">💭 Discussion</button>
+      </div>
+      <div class="sub-panel active" id="sub-dialogues">
+        <label class="big-select">Scène
+          <select id="dialogueSel"></select>
+        </label>
+        <div id="dialogueArea"></div>
+      </div>
+      <div class="sub-panel" id="sub-phrases"><div id="phraseArea"></div></div>
+      <div class="sub-panel" id="sub-writing"><div id="writingArea"></div></div>
+      <div class="sub-panel" id="sub-discuss">
+        <label class="big-select">Sujet
+          <select id="discussSel"></select>
+        </label>
+        <div id="discussArea"></div>
+        <div class="recorder card" id="recorder">
+          <h3>🎙️ Enregistrez votre réponse</h3>
+          <p>Répondez à voix haute, réécoutez-vous et téléchargez l’enregistrement si vous le souhaitez.</p>
+          <p class="en">Answer out loud, listen to yourself and download the recording if you want.</p>
+          <div class="rec-ctrl">
+            <button class="btn red" id="recStart">⏺ Commencer</button>
+            <button class="btn ghost" id="recStop" disabled>⏹ Arrêter</button>
+            <span id="recTimer">00:00</span>
+          </div>
+          <div id="recList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. GAMES ===== -->
+    <section class="panel" id="panel-games">
+      <div class="section-head">
+        <h2>🎮 Les jeux de Noël</h2>
+        <p>Gagnez des étoiles ⭐ dans chaque jeu. Combien allez-vous en gagner ?</p>
+        <p class="en">Win stars in every game. How many can you collect?</p>
+      </div>
+      <div class="game-menu" id="gameMenu"></div>
+      <div id="gameArea" class="game-area"></div>
+    </section>
+
+    <!-- ===== 7. REVIEW ===== -->
+    <section class="panel" id="panel-review">
+      <div class="section-head">
+        <h2>🏁 Vos résultats et votre avis</h2>
+        <p>Regardez votre score, donnez votre avis, puis copiez ou téléchargez vos résultats.</p>
+        <p class="en">See your score, tell me what you thought, then copy or download your results.</p>
+      </div>
+      <div class="review-grid">
+        <div class="card">
+          <h3>📈 Ma progression</h3>
+          <label class="field">Votre prénom <input type="text" id="learnerName" placeholder="Prénom" /></label>
+          <div id="resultsSummary"></div>
+          <div class="btn-row">
+            <button class="btn" id="copyResults">📋 Copier mes résultats</button>
+            <button class="btn ghost" id="downloadResults">⬇️ Télécharger (.txt)</button>
+            <button class="btn ghost" id="printPage">🖨️ Imprimer</button>
+          </div>
+          <p class="tiny">Le fichier .txt s’ouvre avec le Bloc-notes (Windows) ou TextEdit (Mac). Vous pouvez aussi coller le texte copié dans un e-mail à votre formatrice.</p>
+          <p class="tiny en">The .txt file opens with Notepad (Windows) or TextEdit (Mac). You can also paste the copied text into an email to your trainer.</p>
+        </div>
+        <div class="card">
+          <h3>⭐ Questionnaire de satisfaction</h3>
+          <div id="survey"></div>
+          <label class="field">Commentaires <textarea id="comments" rows="4" placeholder="Qu’est-ce que vous avez aimé ? Qu’est-ce que vous voulez pratiquer encore ?"></textarea></label>
+          <button class="btn" id="resetAll">♻️ Recommencer toute la leçon</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="qualiopi">
+    <div class="q-inner">
+      <div>
+        <b>SpeakEasyTisha</b> · Formation de français · Tisha Douty-Dosiere, formatrice<br />
+        <span>Module : « Noël de A à Z » · Niveau visé : A2 → B1 (CECRL) · Compétences : compréhension et expression orales et écrites</span>
+      </div>
+      <div class="q-eval">
+        <b>Évaluation des acquis</b> : exercices auto-corrigés, score et résultats téléchargeables · <b>Satisfaction</b> : questionnaire en fin de module · Démarche qualité Qualiopi
+      </div>
+    </div>
+  </footer>
+
+  <div class="accent-bar" id="accentBar" role="toolbar" aria-label="Accents français"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
