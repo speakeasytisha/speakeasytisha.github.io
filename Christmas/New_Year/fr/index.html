@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!--
+  Bonne année ! Le Nouvel An autour du monde · Leçon de français A2 → B1
+  © 2026-2027 Tisha Douty · SpeakEasyTisha · Tous droits réservés.
+  Toute reproduction, modification ou diffusion sans l’accord écrit de Tisha Douty est interdite.
+  All rights reserved. Do not copy, modify or share without permission.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bonne année ! Le Nouvel An autour du monde · SpeakEasyTisha</title>
+  <meta name="author" content="Tisha Douty" />
+  <meta name="copyright" content="© 2026-2027 Tisha Douty. Tous droits réservés." />
+  <meta name="description" content="Une leçon de français interactive (A2 → B1) : vivez le Nouvel An dans six villes francophones." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎆%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Josefin+Sans:wght@600;700&family=Limelight&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-star">✦</span>
+      <span>SpeakEasy<b>Tisha</b></span>
+    </div>
+    <div class="controls">
+      <button class="voice-btn" id="voiceBtn" type="button" title="Install or change the French voice"><span class="vg-dot"></span> 🔊 Voix</button>
+      <label class="ctrl">Accent
+        <select id="accentSel">
+          <option value="fr-FR">France</option>
+          <option value="fr-CA">Québec</option>
+          <option value="fr-BE">Belgique</option>
+          <option value="fr-CH">Suisse</option>
+        </select>
+      </label>
+      <label class="ctrl">🐢 Vitesse
+        <select id="rateSel">
+          <option value="0.95">Normale</option>
+          <option value="0.75">Lente</option>
+          <option value="0.6">Très lente</option>
+        </select>
+      </label>
+      <label class="switch" title="Show / hide English help">
+        <input type="checkbox" id="enToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">English</span>
+      </label>
+      <label class="switch" title="Effets sonores">
+        <input type="checkbox" id="muteToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">🔔</span>
+      </label>
+      <label class="switch" title="Feux d’artifice dans l’en-tête">
+        <input type="checkbox" id="skyToggle" checked />
+        <span class="slider"></span>
+        <span class="switch-label">🎆</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <canvas id="heroSky" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow">Une leçon complète de français · A2 → B1</p>
+      <h1><span class="h-big">Bonne année !</span><span class="h-sub">Le Nouvel An autour du monde</span></h1>
+      <p class="hero-sub">Partez dans six villes où l’on parle français et vivez le réveillon avec une famille : l’invitation, les préparatifs, le repas, le compte à rebours, le jour de l’An et vos bonnes résolutions.</p>
+      <p class="hero-fr en">Fly to six French-speaking places and live New Year’s Eve with a local family, from the invitation to your resolutions.</p>
+      <div class="hero-stats">
+        <div class="stat"><span id="statScore">0</span><small>points</small></div>
+        <div class="stat"><span id="statDone">0</span><small>exercices finis</small></div>
+        <div class="stat"><span id="statChapters">0</span><small>chapitres vécus</small></div>
+        <div class="stat"><span id="statStars">0</span><small>étoiles</small></div>
+      </div>
+      <div class="progress-wrap" aria-label="Progression"><div class="progress-bar"><div id="progressFill"></div></div><span id="progressText">0%</span></div>
+    </div>
+    <svg class="skyline" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#0d0829" d="M0 84H1200V120H0z"/><path fill="#0d0829" d="M0 120V84h40V60h30v24h30V44h14V30h6v14h14v40h34V66h26v18h40V50h44v34h30V72h20V20l6-14 6 14v52h30v12h50V58h40v26h20c40-46 130-46 170 0h30V54h36v30h26V38h24V24h4v14h24v46h40V64h46v20h26V46h16V12h4v34h16v38h40V70h34v14h44V52h30v32h36V62h40v22h30v36z"/></svg>
+  </section>
+
+  <!-- ===== STEP 0: THE FRENCH VOICE ===== -->
+  <section class="voice-guide" id="voiceGuide" aria-label="Installer la voix française"></section>
+
+  <!-- ===== NAV ===== -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="experience">✈️ <span>Voyage</span></button>
+    <button class="tab" data-tab="culture">🌐 <span>Carte<i class="lg"> et fêtes</i></span></button>
+    <button class="tab" data-tab="vocab">📚 <span>Mots</span></button>
+    <button class="tab" data-tab="grammar">✏️ <span>Gram<i class="lg">maire</i><i class="sm">.</i></span></button>
+    <button class="tab" data-tab="speak">💬 <span>Parler<i class="lg"> &amp; écrire</i></span></button>
+    <button class="tab" data-tab="games">🎮 <span>Jeux</span></button>
+    <button class="tab" data-tab="review">🏁 <span>Bilan</span></button>
+  </nav>
+
+  <main>
+    <!-- ===== 1. THE EXPERIENCE ===== -->
+    <section class="panel active" id="panel-experience">
+      <div id="pickerIntro">
+        <div class="section-head">
+          <h2>Où serez-vous à minuit ?</h2>
+          <p>Choisissez une ville. Une famille vous attend, et vous allez vivre toute l’histoire avec elle, de l’invitation au mot de remerciement.</p>
+          <p class="en">Choose a city. A family is waiting for you, and you will live the whole story with them, from the invitation to the thank-you note.</p>
+        </div>
+        <div class="whatis-banner">
+          <span aria-hidden="true">ⓘ</span>
+          <div><b>Un mot est <span class="info-demo">souligné comme ceci</span> ? Cliquez dessus !</b> Une fiche vous explique la fête, le plat ou la tradition, avec un lien pour en savoir plus.<span class="en">Click any word underlined like this: a card explains the celebration, dish or custom, with a link to find out more.</span></div>
+          <button class="btn gold small" type="button" data-guide>📖 Le guide des fêtes</button>
+        </div>
+        <div class="traveller">
+          <label>Votre prénom <input type="text" id="travName" placeholder="Prénom" autocomplete="off" /></label>
+          <div><span class="trav-l">Choisissez votre visage</span><div class="av-row" id="travAv"></div></div>
+        </div>
+      </div>
+      <div class="home-picker" id="homePicker"></div>
+      <div id="expArea" class="hidden">
+        <div class="exp-top" id="expTop"></div>
+        <div class="chapter-nav" id="chapterNav"></div>
+        <div class="chapter-stage" id="chapterStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== 2. VOCAB ===== -->
+    <section class="panel" id="panel-vocab">
+      <div class="section-head">
+        <h2>Le vocabulaire du Nouvel An</h2>
+        <p>Choisissez une catégorie. Écoutez, lisez l’exemple, puis testez-vous avec les cartes.</p>
+        <p class="en">Choose a category. Listen, read the example, then test yourself with the flashcards.</p>
+      </div>
+      <div class="vocab-toolbar">
+        <label class="big-select">Catégorie
+          <select id="vocabCat"></select>
+        </label>
+        <div class="seg">
+          <button class="seg-btn active" data-mode="list">📋 Liste</button>
+          <button class="seg-btn" data-mode="cards">🃏 Cartes</button>
+        </div>
+        <input type="search" id="vocabSearch" placeholder="🔎 Chercher un mot (français ou anglais)" aria-label="Chercher un mot" />
+      </div>
+      <p class="cat-intro" id="catIntro"></p>
+      <div id="vocabList" class="vocab-grid"></div>
+      <div id="flashArea" class="flash-area hidden">
+        <div class="flashcard" id="flashcard" tabindex="0">
+          <div class="flash-inner">
+            <div class="flash-front"><span class="flash-icon" id="fIcon"></span><span id="fFront"></span><small>Cliquez pour retourner la carte</small></div>
+            <div class="flash-back"><b id="fWord"></b><span id="fDef"></span><i id="fEx"></i></div>
+          </div>
+        </div>
+        <div class="flash-ctrl">
+          <button class="btn ghost" id="fPrev">◀ Précédent</button>
+          <button class="btn" id="fSay">🔊 Écouter</button>
+          <span id="fCount"></span>
+          <button class="btn ghost" id="fNext">Suivant ▶</button>
+        </div>
+        <label class="mini-check"><input type="checkbox" id="fEnFirst" /> Montrer l’anglais d’abord (EN → FR)</label>
+      </div>
+      <div class="note-box">
+        <h3>La même chose, d’autres mots : France et Québec</h3>
+        <p class="en">Same thing, different words: French from France and French from Quebec.</p>
+        <div class="uk-us" id="frQcTable"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3. CULTURE ===== -->
+    <section class="panel" id="panel-culture">
+      <div class="section-head">
+        <h2>La carte de minuit et le guide des fêtes</h2>
+        <p>Suivez le Nouvel An du Pacifique jusqu’en Amérique, découvrez les fêtes du monde francophone et collectionnez les tampons.</p>
+        <p class="en">Follow the New Year from the Pacific to America, explore the celebrations of the French-speaking world and collect passport stamps.</p>
+      </div>
+      <div id="cultureArea"></div>
+    </section>
+
+    <!-- ===== 4. GRAMMAR ===== -->
+    <section class="panel" id="panel-grammar">
+      <div class="section-head">
+        <h2>La grammaire du Nouvel An</h2>
+        <p>Dans chaque unité : une règle courte, puis 4 niveaux d’exercices, du plus facile ⭐ au plus difficile ⭐⭐⭐⭐.</p>
+        <p class="en">Each unit: a short rule, then 4 levels of practice, from easy to harder.</p>
+      </div>
+      <div class="unit-picker" id="unitPicker"></div>
+      <div id="unitArea"></div>
+    </section>
+
+    <!-- ===== 5. SPEAK & WRITE ===== -->
+    <section class="panel" id="panel-speak">
+      <div class="section-head">
+        <h2>Parler &amp; écrire</h2>
+        <p>De vraies conversations, des messages modèles et des questions pour discuter. Enregistrez-vous et réécoutez-vous !</p>
+        <p class="en">Real conversations, model messages and discussion questions. Record yourself and listen again!</p>
+      </div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="dialogues">🎭 Dialogues</button>
+        <button class="sub-tab" data-sub="phrases">🗣️ Phrases utiles</button>
+        <button class="sub-tab" data-sub="writing">✉️ L’atelier d’écriture</button>
+        <button class="sub-tab" data-sub="discuss">💭 Discussion</button>
+      </div>
+      <div class="sub-panel active" id="sub-dialogues">
+        <label class="big-select">Scène
+          <select id="dialogueSel"></select>
+        </label>
+        <div id="dialogueArea"></div>
+      </div>
+      <div class="sub-panel" id="sub-phrases"><div id="phraseArea"></div></div>
+      <div class="sub-panel" id="sub-writing"><div id="writingArea"></div></div>
+      <div class="sub-panel" id="sub-discuss">
+        <label class="big-select">Sujet
+          <select id="discussSel"></select>
+        </label>
+        <div id="discussArea"></div>
+        <div class="recorder card" id="recorder">
+          <h3>🎙️ Enregistrez votre réponse</h3>
+          <p>Répondez à voix haute, réécoutez-vous et téléchargez l’enregistrement si vous le souhaitez.</p>
+          <p class="en">Answer out loud, listen to yourself and download the recording if you want.</p>
+          <div class="rec-ctrl">
+            <button class="btn red" id="recStart">⏺ Commencer</button>
+            <button class="btn ghost" id="recStop" disabled>⏹ Arrêter</button>
+            <span id="recTimer">00:00</span>
+          </div>
+          <div id="recList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. GAMES ===== -->
+    <section class="panel" id="panel-games">
+      <div class="section-head">
+        <h2>Les jeux du Nouvel An</h2>
+        <p>Gagnez des étoiles ⭐ dans chaque jeu : dix jeux à faire seul(e) et dix à faire en direct avec votre professeur.</p>
+        <p class="en">Win stars in every game: ten games to play alone and ten to play live with your teacher.</p>
+      </div>
+      <div class="game-menu" id="gameMenu"></div>
+      <div id="gameArea" class="game-area"></div>
+    </section>
+
+    <!-- ===== 7. REVIEW ===== -->
+    <section class="panel" id="panel-review">
+      <div class="section-head">
+        <h2>Vos résultats et votre avis</h2>
+        <p>Regardez votre score, donnez votre avis, puis copiez ou téléchargez vos résultats.</p>
+        <p class="en">See your score, tell me what you thought, then copy or download your results.</p>
+      </div>
+      <div class="review-grid">
+        <div class="card">
+          <h3>📈 Ma progression</h3>
+          <label class="field">Votre prénom <input type="text" id="learnerName" placeholder="Prénom" /></label>
+          <div id="resultsSummary"></div>
+          <div class="btn-row">
+            <button class="btn" id="copyResults">📋 Copier mes résultats</button>
+            <button class="btn ghost" id="downloadResults">⬇️ Télécharger (.txt)</button>
+            <button class="btn ghost" id="printPage">🖨️ Imprimer</button>
+          </div>
+          <p class="tiny">Le fichier .txt s’ouvre avec le Bloc-notes (Windows) ou TextEdit (Mac). Vous pouvez aussi coller le texte copié dans un e-mail à votre formatrice.</p>
+          <p class="tiny en">The .txt file opens with Notepad (Windows) or TextEdit (Mac). You can also paste the copied text into an email to your trainer.</p>
+        </div>
+        <div class="card">
+          <h3>⭐ Questionnaire de satisfaction</h3>
+          <div id="survey"></div>
+          <label class="field">Commentaires <textarea id="comments" rows="4" placeholder="Qu’est-ce que vous avez aimé ? Qu’est-ce que vous voulez pratiquer encore ?"></textarea></label>
+          <button class="btn" id="resetAll">♻️ Recommencer toute la leçon</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="qualiopi">
+    <div class="q-inner">
+      <div>
+        <b>SpeakEasyTisha</b> · Formation de français · Tisha Douty, formatrice<br />
+        <span>Module : « Bonne année ! Le Nouvel An autour du monde » · Niveau visé : A2 → B1 (CECRL) · Compétences : compréhension et expression orales et écrites</span>
+      </div>
+      <div class="q-eval">
+        <b>Évaluation des acquis</b> : exercices auto-corrigés, score et résultats téléchargeables · <b>Satisfaction</b> : questionnaire en fin de module · Démarche qualité Qualiopi
+      </div>
+    </div>
+    <p class="copyright">© <span data-copy>2026-2027</span> <b>Tisha Douty</b> · SpeakEasyTisha · Tous droits réservés.<br /><span>Cette leçon est une création originale de Tisha Douty. Toute reproduction, modification ou diffusion sans son accord écrit est interdite.</span></p>
+  </footer>
+
+  <div class="accent-bar" id="accentBar" role="toolbar" aria-label="Accents français"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
